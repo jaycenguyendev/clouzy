@@ -72,10 +72,10 @@ export function TrackPicker() {
               key={track}
               type="button"
               onClick={() => choose(track)}
-              className={`relative flex h-[300px] cursor-pointer flex-col justify-end overflow-hidden rounded-t-[28px] rounded-b-xl border-2 bg-surface p-7 text-left transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 focus-visible:-translate-y-1.5 sm:h-[380px] ${tone}`}
+              className={`relative flex min-h-[300px] cursor-pointer flex-col justify-end overflow-hidden rounded-t-[28px] rounded-b-xl border-2 bg-surface p-7 text-left transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 focus-visible:-translate-y-1.5 sm:h-[380px] ${tone}`}
             >
               <Art />
-              <span aria-hidden className={`absolute right-[22px] top-[52%] h-3 w-3 rounded-full ${knob}`} />
+              <span aria-hidden className={`absolute right-[22px] top-[52%] hidden h-3 w-3 rounded-full sm:block ${knob}`} />
               <h2 className="mb-1.5 text-2xl font-semibold">{landing.doors[track].title}</h2>
               <small className="text-[15px] leading-normal text-muted">{landing.doors[track].description}</small>
             </button>
