@@ -10,14 +10,14 @@ export const scalingContent: ScalingContent = {
       single: "Kéo thanh khách lên từ từ. Khi bếp làm không kịp, khách bỏ về: đó là những chấm bị rớt.",
       placeLb: "Đặt một người đứng cửa vào ô trống. Họ không nấu ăn, chỉ chia khách cho các bếp.",
       addInstance: "Thuê thêm một bếp nữa và đặt vào ô trống. Giờ người đứng cửa có hai bếp để chia khách.",
-      autoscale: "Bật chế độ tự thêm bếp. Quán phải thấy khách đông một lúc, rồi mới gọi thêm bếp, và bếp mới cần thời gian dọn dẹp, nhóm lửa.",
+      autoscale: "Bật chế độ tự thêm bếp, rồi kéo lượng khách lên thật cao (60 trở lên). Quán phải thấy khách đông một lúc mới gọi thêm bếp, và bếp mới cần thời gian dọn dẹp, nhóm lửa.",
       done: "Bếp mới sẵn sàng thì khách mới được chia sang. Khách vắng đi, quán từ từ đóng bớt bếp.",
     },
     tech: {
       single: "Tăng traffic cho tới khi instance duy nhất quá tải và bắt đầu rớt request.",
       placeLb: "Đặt Application Load Balancer vào ô trống. Nó nhận request từ client và chuyển cho các target trong target group.",
       addInstance: "Thêm instance thứ hai vào target group. ALB chia request cho các target đang healthy.",
-      autoscale: "Bật Auto Scaling group với target tracking scaling policy. Chờ metric vượt mục tiêu, instance mới launch, boot, qua health check của ALB rồi mới nhận request.",
+      autoscale: "Bật Auto Scaling group với target tracking scaling policy, rồi đẩy traffic lên cao (60 request/giây trở lên). Chờ metric vượt mục tiêu, instance mới launch, boot, qua health check của ALB rồi mới nhận request.",
       done: "Instance mới qua health check thì bắt đầu nhận request. Khi traffic giảm, Auto Scaling bớt instance, chậm hơn lúc thêm.",
     },
   },
@@ -29,7 +29,7 @@ export const scalingContent: ScalingContent = {
     ],
     tech: [
       "Application Load Balancer gửi health check định kỳ tới từng target trong target group và chỉ chuyển request cho target healthy. Nó chỉ chia request, không tự tạo instance.",
-      "Auto Scaling group với target tracking scaling policy giữ một metric (ví dụ CPU trung bình, hoặc số request mỗi target) gần giá trị mục tiêu. Auto Scaling tự tạo và quản lý các CloudWatch alarm: metric vượt mục tiêu thì thêm instance, thấp hơn thì bớt. Instance mới có thể được cấu hình thời gian warmup, trong lúc đó metric của nó chưa được tính vào số liệu chung của group.",
+      "Auto Scaling group với target tracking scaling policy giữ một metric (ví dụ CPU trung bình, hoặc số request mỗi target) gần giá trị mục tiêu. Auto Scaling tự tạo và quản lý các CloudWatch alarm: metric vượt mục tiêu thì thêm instance, thấp hơn thì bớt. Auto Scaling group cũng chạy được mà không cần load balancer; ở đây ta dùng hai thứ cùng nhau. Instance mới có thể được cấu hình thời gian warmup, trong lúc đó metric của nó chưa được tính vào số liệu chung của group.",
       "Việc này không tức thì. Metric phải được thu thập (metric EC2 mặc định 5 phút một điểm, bật detailed monitoring thì 1 phút), alarm phải báo, rồi instance mới phải launch, boot, được đăng ký vào target group và qua health check đầu tiên mới nhận được request. Cả chuỗi mất vài phút, nên khi traffic tăng đột ngột vẫn rớt một số request. Scale-in thì chậm hơn có chủ đích, để ưu tiên tính sẵn sàng.",
     ],
   },
@@ -124,6 +124,10 @@ export const scalingContent: ScalingContent = {
     success: {
       nontech: "Quán đã chịu được khách đông rồi!",
       tech: "Hệ thống đã co giãn theo traffic!",
+    },
+    lowTrafficHint: {
+      nontech: "Khách đang ít, hai bếp vẫn làm kịp nên quán chưa cần thêm bếp. Kéo lượng khách lên cao hơn nữa xem.",
+      tech: "Traffic còn thấp: metric chưa vượt mục tiêu nên Auto Scaling chưa thêm instance. Đẩy traffic lên cao hơn nữa xem.",
     },
     next: "Chương tiếp theo",
   },

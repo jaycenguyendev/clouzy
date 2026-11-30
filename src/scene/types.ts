@@ -18,9 +18,12 @@ export interface SceneEdge {
   active: boolean;
 }
 
+export type Orientation = 'wide' | 'tall';
+
 export interface SceneModel {
-  width: 800;
-  height: 500;
+  orientation: Orientation;
+  width: number;
+  height: number;
   nodes: SceneNode[];
   edges: SceneEdge[];
 }

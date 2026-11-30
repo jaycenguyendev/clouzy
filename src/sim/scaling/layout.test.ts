@@ -6,7 +6,7 @@ import {
   setTraffic,
   tick,
 } from './engine';
-import { INSTANCE_GRID, layoutScaling } from './layout';
+import { INSTANCE_GRID, TALL_INSTANCE_GRID, layoutScaling } from './layout';
 
 function withLb() {
   return placeLoadBalancer(createInitialState());
@@ -83,5 +83,35 @@ describe('layoutScaling', () => {
 
     const ready = layoutScaling(tick(s, 120), 'addInstance');
     expect(ready.edges.find((e) => e.to === 'i-2')!.active).toBe(true);
+  });
+
+  it('tall layout stacks clients, load balancer and instances top to bottom', () => {
+    const s = tick(addInstance(withLb()), 120);
+    const m = layoutScaling(s, 'autoscale', 'tall');
+    const at = (id: string) => m.nodes.find((n) => n.id === id)!;
+    expect(m.orientation).toBe('tall');
+    expect(at('clients').y).toBeLessThan(at('lb').y);
+    expect(at('lb').y).toBeLessThan(at('i-1').y);
+    expect({ x: at('i-1').x, y: at('i-1').y }).toEqual(TALL_INSTANCE_GRID[0]);
+    expect({ x: at('i-2').x, y: at('i-2').y }).toEqual(TALL_INSTANCE_GRID[1]);
+    for (const n of m.nodes) {
+      expect(n.x).toBeGreaterThan(0);
+      expect(n.x).toBeLessThan(m.width);
+      expect(n.y).toBeLessThan(m.height);
+    }
+  });
+
+  it('wide is the default orientation', () => {
+    expect(layoutScaling(withLb(), 'single').orientation).toBe('wide');
+  });
+
+  it('never places an instance outside the grid', () => {
+    let s = withLb();
+    for (let k = 0; k < 10; k++) s = addInstance(s);
+    const m = layoutScaling(s, 'autoscale');
+    for (const n of m.nodes) {
+      expect(Number.isFinite(n.x)).toBe(true);
+      expect(Number.isFinite(n.y)).toBe(true);
+    }
   });
 });

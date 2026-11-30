@@ -31,6 +31,7 @@ export interface ScalingContent {
     paletteLb: PerLens<string>;
     paletteInstance: PerLens<string>;
     success: PerLens<string>;
+    lowTrafficHint: PerLens<string>;
     next: string;
   };
 }

@@ -13,12 +13,14 @@ import type { Scheduler } from '@/lib/scheduler';
 import type { Lens } from '@/lib/types';
 import { Scene } from '@/scene/Scene';
 import { MAX_TRAFFIC_RPS } from '@/sim/scaling/constants';
+import { desiredCapacity, inServiceCount } from '@/sim/scaling/engine';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 import { layoutScaling, type ScalingStep } from '@/sim/scaling/layout';
 import { Palette, type PaletteItem, type SlotKind } from './Palette';
 import { useScalingSim } from './useScalingSim';
 
-// Crops the 800×500 model to where the scaling layout actually draws, so nodes read larger on phones.
-const SCENE_VIEWBOX = '24 60 736 390';
+// Crops each frame to where the scaling layout actually draws, so nodes read as large as possible.
+const SCENE_VIEWBOX = { wide: '24 60 736 390', tall: '16 14 368 506' } as const;
 
 const SLOT_KIND: Record<string, SlotKind> = { 'slot-lb': 'loadBalancer', 'slot-instance': 'instance' };
 
@@ -30,11 +32,12 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
   const { state } = sim;
   const { progress, complete } = useProgress();
   const reduced = useReducedMotion();
+  const orientation = useMediaQuery('(max-width: 639px)') ? 'tall' : 'wide';
 
   if (step === 'single' && state.flow.droppedRps > 0) setStep('placeLb');
   if (step === 'autoscale' && state.autoScaling && state.scaledOutOnce) setStep('done');
 
-  const model = useMemo(() => layoutScaling(state, step), [state, step]);
+  const model = useMemo(() => layoutScaling(state, step, orientation), [state, step, orientation]);
 
   const place = (kind: SlotKind, slotId: string) => {
     setSelected(null);
@@ -58,11 +61,13 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
   const showAutoScaling = step === 'autoscale' || step === 'done';
   const pending = state.instances.filter((i) => i.status === 'pending').length;
   const chapterDone = progress.completed.includes('scaling');
+  const needsMoreTraffic =
+    step === 'autoscale' && state.autoScaling && pending === 0 && desiredCapacity(state) <= inServiceCount(state);
 
   const play = (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <LensToggle lens={lens} onChange={setLens} label={C.ui.toggleLabel[lens]} />
+        <LensToggle lens={lens} onChange={setLens} label={C.ui.toggleLabel.tech} />
         <SpeedBadge />
       </div>
 
@@ -82,7 +87,7 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
         data-testid="scaling-scene"
         data-sim-time={Math.floor(state.time)}
         data-pending={pending}
-        className="overflow-x-auto overflow-y-hidden rounded-3xl border border-white/5 bg-surface [scrollbar-color:var(--surface-2)_transparent]"
+        className="mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-white/5 bg-surface sm:max-w-none"
       >
         <Scene
           model={model}
@@ -91,7 +96,7 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
           selectedSlotKind={selected}
           onSlotActivate={(slotId) => selected && place(selected, slotId)}
           onBackgroundActivate={() => setSelected(null)}
-          viewBox={SCENE_VIEWBOX}
+          viewBox={SCENE_VIEWBOX[orientation]}
         />
       </div>
 
@@ -131,6 +136,12 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
           </button>
         )}
       </div>
+
+      {needsMoreTraffic && (
+        <p role="status" className="rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-sm text-warn">
+          {C.ui.lowTrafficHint[lens]}
+        </p>
+      )}
 
       {paletteItems.length > 0 && (
         <Palette items={paletteItems} lens={lens} selected={selected} onSelect={setSelected} onDrop={place} />

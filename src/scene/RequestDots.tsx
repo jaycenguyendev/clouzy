@@ -24,7 +24,7 @@ export function RequestDots({ model, flow }: { model: SceneModel; flow: FlowStat
         const from = byId.get(edge.from);
         const to = byId.get(edge.to);
         if (!edge.active || !from || !to) return null;
-        const d = edgePath(from, to);
+        const d = edgePath(from, to, model.orientation);
         const count = dotCount(edgeRps(to, flow), RPS_PER_DOT, MAX_DOTS_PER_EDGE);
         return Array.from({ length: count }, (_, i) => (
           <circle key={`${edge.id}-${count}-${i}-${d}`} r={4} className="fill-glow" style={{ filter: 'drop-shadow(0 0 4px var(--glow))' }}>

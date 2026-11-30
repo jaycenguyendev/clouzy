@@ -12,6 +12,7 @@ vi.mock('motion/react', async (importOriginal) => {
 });
 
 const model: SceneModel = {
+  orientation: 'wide',
   width: 800,
   height: 500,
   nodes: [
@@ -93,5 +94,18 @@ describe('Scene', () => {
     const { queryByTestId, container } = render(<Scene model={model} lens="tech" flow={flow} />);
     expect(queryByTestId('request-dots')).toBeNull();
     expect(container.querySelectorAll('[data-testid="load-bar"]')).toHaveLength(2);
+  });
+
+  it('tapping a non-slot node also cancels', () => {
+    const onBackgroundActivate = vi.fn();
+    const onSlotActivate = vi.fn();
+    const { container } = render(
+      <Scene model={model} lens="tech" flow={flow} onSlotActivate={onSlotActivate} onBackgroundActivate={onBackgroundActivate} />,
+    );
+    fireEvent.click(container.querySelector('[data-node-id="clients"]')!);
+    expect(onBackgroundActivate).toHaveBeenCalledTimes(1);
+    fireEvent.click(container.querySelector('[data-node-id="slot-lb"] [role="button"]')!);
+    expect(onBackgroundActivate).toHaveBeenCalledTimes(1);
+    expect(onSlotActivate).toHaveBeenCalledWith('slot-lb');
   });
 });

@@ -97,9 +97,11 @@ describe('ScalingChapter', () => {
     const pendingBefore = scene().getAttribute('data-pending');
     expect(Number(pendingBefore)).toBeGreaterThan(0);
 
-    fireEvent.click(screen.getByRole('switch', { name: C.ui.toggleLabel.tech }));
+    const lensSwitch = screen.getByRole('switch', { name: C.ui.toggleLabel.tech });
+    expect(lensSwitch).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(lensSwitch);
 
-    expect(screen.getByRole('switch', { name: C.ui.toggleLabel.nontech })).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByRole('switch', { name: C.ui.toggleLabel.tech })).toHaveAttribute('aria-checked', 'false');
     expect(ids()).toEqual(idsBefore);
     expect(scene().getAttribute('data-sim-time')).toBe(timeBefore);
     expect(scene().getAttribute('data-pending')).toBe(pendingBefore);
@@ -123,5 +125,39 @@ describe('ScalingChapter', () => {
 
     expect(screen.getByTestId('completed')).toHaveTextContent('scaling');
     expect(screen.getByRole('link', { name: C.ui.next })).toHaveAttribute('href', expect.stringMatching(/^\/journey\/?$/));
+  });
+
+  it('guides the learner when traffic is too low to scale out', () => {
+    const { run } = setup();
+    raiseTraffic(21);
+    fireEvent.click(screen.getByRole('button', { name: C.ui.paletteLb.tech }));
+    fireEvent.click(slotButton('slot-lb'));
+    placeSecondInstance();
+    fireEvent.click(screen.getByRole('switch', { name: C.ui.autoScalingLabel.tech }));
+    run(120);
+    expect(screen.getByText(C.ui.lowTrafficHint.tech)).toBeInTheDocument();
+    expect(screen.queryByText(C.ui.success.tech)).toBeNull();
+
+    raiseTraffic(60);
+    expect(screen.queryByText(C.ui.lowTrafficHint.tech)).toBeNull();
+    run(250);
+    expect(screen.getByText(C.ui.success.tech)).toBeInTheDocument();
+  });
+
+  it('the lens switch keeps one name in both lenses', () => {
+    setup('nontech');
+    const lensSwitch = screen.getByRole('switch', { name: C.ui.toggleLabel.tech });
+    expect(lensSwitch).toHaveAttribute('aria-checked', 'false');
+  });
+
+  it('no low-traffic hint while new instances are still starting', () => {
+    const { run } = setup();
+    placeLoadBalancer();
+    raiseTraffic(60);
+    placeSecondInstance();
+    fireEvent.click(screen.getByRole('switch', { name: C.ui.autoScalingLabel.tech }));
+    run(75);
+    expect(Number(screen.getByTestId('scaling-scene').getAttribute('data-pending'))).toBeGreaterThan(0);
+    expect(screen.queryByText(C.ui.lowTrafficHint.tech)).toBeNull();
   });
 });

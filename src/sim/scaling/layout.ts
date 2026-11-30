@@ -1,4 +1,4 @@
-import type { SceneEdge, SceneModel, SceneNode, NodeStatus } from '@/scene/types';
+import type { NodeStatus, Orientation, SceneEdge, SceneModel, SceneNode } from '@/scene/types';
 import { INSTANCE_CAPACITY_RPS } from './constants';
 import type { Instance, ScalingState } from './types';
 
@@ -13,8 +13,19 @@ export const INSTANCE_GRID: ReadonlyArray<{ x: number; y: number }> = [
   { x: 680, y: 370 },
 ];
 
-const CLIENTS = { x: 80, y: 250 };
-const LB = { x: 300, y: 250 };
+export const TALL_INSTANCE_GRID: ReadonlyArray<{ x: number; y: number }> = [
+  { x: 200, y: 330 },
+  { x: 80, y: 330 },
+  { x: 320, y: 330 },
+  { x: 200, y: 450 },
+  { x: 80, y: 450 },
+  { x: 320, y: 450 },
+];
+
+const FRAMES = {
+  wide: { width: 800, height: 500, clients: { x: 80, y: 250 }, lb: { x: 300, y: 250 }, grid: INSTANCE_GRID },
+  tall: { width: 400, height: 520, clients: { x: 200, y: 60 }, lb: { x: 200, y: 190 }, grid: TALL_INSTANCE_GRID },
+} as const;
 
 function instanceStatus(i: Instance, load: number): NodeStatus {
   if (i.status !== 'healthy') return i.status;
@@ -22,7 +33,10 @@ function instanceStatus(i: Instance, load: number): NodeStatus {
   return load > 0 ? 'busy' : 'idle';
 }
 
-export function layoutScaling(s: ScalingState, step: ScalingStep): SceneModel {
+export function layoutScaling(s: ScalingState, step: ScalingStep, orientation: Orientation = 'wide'): SceneModel {
+  const frame = FRAMES[orientation];
+  const CLIENTS = frame.clients;
+  const LB = frame.lb;
   const nodes: SceneNode[] = [
     { id: 'clients', kind: 'clients', ...CLIENTS, status: 'idle', load: 0 },
   ];
@@ -46,7 +60,7 @@ export function layoutScaling(s: ScalingState, step: ScalingStep): SceneModel {
     nodes.push({
       id: inst.id,
       kind: 'instance',
-      ...INSTANCE_GRID[k],
+      ...frame.grid[k],
       status: instanceStatus(inst, load),
       load,
     });
@@ -57,7 +71,7 @@ export function layoutScaling(s: ScalingState, step: ScalingStep): SceneModel {
       id: 'slot-instance',
       kind: 'slot',
       slotFor: 'instance',
-      ...INSTANCE_GRID[s.instances.length],
+      ...frame.grid[s.instances.length],
       status: 'idle',
       load: 0,
     });
@@ -82,5 +96,5 @@ export function layoutScaling(s: ScalingState, step: ScalingStep): SceneModel {
     });
   }
 
-  return { width: 800, height: 500, nodes, edges };
+  return { orientation, width: frame.width, height: frame.height, nodes, edges };
 }

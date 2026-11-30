@@ -164,4 +164,18 @@ describe('scaling engine', () => {
     const hot = deepFreeze(run(withAsg(60), 61));
     expect(() => tick(setTraffic(hot, 5), 700)).not.toThrow();
   });
+
+  it('turning auto scaling off resets detection timers', () => {
+    let s = withAsg(60);
+    s = tick(s, 30);
+    expect(s.highSince).not.toBeNull();
+    s = setAutoScaling(s, false);
+    expect(s.highSince).toBeNull();
+    expect(s.lowSince).toBeNull();
+    s = tick(s, 100);
+    s = setAutoScaling(s, true);
+    s = tick(s, 1);
+    expect(s.instances).toHaveLength(1);
+    expect(s.highSince).toBe(s.time);
+  });
 });

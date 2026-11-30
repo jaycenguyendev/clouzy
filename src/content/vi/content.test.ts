@@ -53,4 +53,15 @@ describe("chapters", () => {
     expect(chapters.map((c) => c.order)).toEqual([1, 2, 3, 4, 5, 6]);
     expect(chapters.filter((c) => c.available).map((c) => c.slug)).toEqual(["scaling"]);
   });
+
+  it("tech explanation says Auto Scaling also works without a load balancer", () => {
+    expect(scalingContent.explanation.tech.join(" ")).toMatch(/không cần load balancer/i);
+  });
+
+  it("autoscale step tells the learner to push traffic high", () => {
+    for (const lens of ["nontech", "tech"] as const) {
+      expect(scalingContent.steps[lens].autoscale).toMatch(/60/);
+      expect(scalingContent.ui.lowTrafficHint[lens].trim().length).toBeGreaterThan(0);
+    }
+  });
 });

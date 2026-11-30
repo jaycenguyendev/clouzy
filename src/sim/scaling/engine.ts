@@ -82,18 +82,23 @@ export function addInstance(s: ScalingState): ScalingState {
 
 export function setAutoScaling(s: ScalingState, on: boolean): ScalingState {
   if (!s.hasLoadBalancer) return s;
-  return withFlow({ ...s, autoScaling: on });
+  return withFlow({ ...s, autoScaling: on, highSince: null, lowSince: null });
+}
+
+export function desiredCapacity(s: ScalingState): number {
+  return Math.min(
+    MAX_INSTANCES,
+    Math.max(MIN_INSTANCES, Math.ceil(s.trafficRps / (INSTANCE_CAPACITY_RPS * TARGET_UTILIZATION))),
+  );
+}
+
+export function inServiceCount(s: ScalingState): number {
+  return s.instances.filter((i) => i.status !== 'draining').length;
 }
 
 function applyAutoScaling(s: ScalingState): ScalingState {
-  const desired = Math.min(
-    MAX_INSTANCES,
-    Math.max(
-      MIN_INSTANCES,
-      Math.ceil(s.trafficRps / (INSTANCE_CAPACITY_RPS * TARGET_UTILIZATION)),
-    ),
-  );
-  const inService = s.instances.filter((i) => i.status !== 'draining').length;
+  const desired = desiredCapacity(s);
+  const inService = inServiceCount(s);
 
   if (desired > inService) {
     const highSince = s.highSince ?? s.time;

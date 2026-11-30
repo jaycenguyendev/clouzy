@@ -93,9 +93,10 @@ export function Scene({ model, lens, flow, selectedSlotKind = null, onSlotActiva
   return (
     <svg
       viewBox={viewBox ?? `0 0 ${model.width} ${model.height}`}
-      className="block h-auto w-full min-w-[600px] select-none touch-manipulation"
+      className="block h-auto w-full select-none touch-manipulation"
+      onClick={onBackgroundActivate}
     >
-      <rect data-testid="scene-background" width={model.width} height={model.height} fill="transparent" onClick={onBackgroundActivate} />
+      <rect data-testid="scene-background" width={model.width} height={model.height} fill="transparent" />
 
       {model.edges.map((edge) => {
         const from = byId.get(edge.from);
@@ -105,7 +106,7 @@ export function Scene({ model, lens, flow, selectedSlotKind = null, onSlotActiva
           <motion.path
             key={edge.id}
             initial={false}
-            animate={{ d: edgePath(from, to) }}
+            animate={{ d: edgePath(from, to, model.orientation) }}
             transition={{ duration: reduced ? 0 : 0.5 }}
             fill="none"
             className={edge.active ? 'stroke-glow' : 'stroke-muted'}
