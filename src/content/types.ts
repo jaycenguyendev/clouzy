@@ -1,4 +1,7 @@
 import type { ChapterSlug, Lens } from "@/lib/types";
+import type { InstanceType } from "@/sim/ec2/constants";
+import type { Ec2Step } from "@/sim/ec2/layout";
+import type { Ec2Status } from "@/sim/ec2/types";
 import type { ScalingStep } from "@/sim/scaling/layout";
 
 export type PerLens<T> = Record<Lens, T>;
@@ -53,5 +56,33 @@ export interface CloudContent extends BaseChapterContent<CloudStep> {
     dropped: PerLens<(n: number) => string>;
     adjusting: PerLens<string>;
     meter: PerLens<string>;
+  };
+}
+
+export type { Ec2Step } from "@/sim/ec2/layout";
+
+export interface Ec2Content extends BaseChapterContent<Ec2Step> {
+  ui: {
+    sizePickerLabel: PerLens<string>;
+    sizeName: PerLens<Record<InstanceType, string>>;
+    vcpu: PerLens<(n: number) => string>;
+    memory: PerLens<(n: number) => string>;
+    relativePrice: PerLens<(n: number) => string>;
+    actions: PerLens<{ launch: string; stop: string; start: string }>;
+    statusLabel: PerLens<string>;
+    status: PerLens<Record<Ec2Status, string>>;
+    trafficLabel: PerLens<string>;
+    costLabel: PerLens<string>;
+    pricingLink: PerLens<string>;
+    pricingUrl: string;
+    clients: PerLens<string>;
+    emptySlot: PerLens<string>;
+    served: PerLens<(n: number) => string>;
+    dropped: PerLens<(n: number) => string>;
+    remaining: PerLens<(sec: number) => string>;
+    needBigger: PerLens<(traffic: number, capacity: number) => string>;
+    pickBigger: PerLens<string>;
+    tooMuchTraffic: PerLens<(maxCapacity: number) => string>;
+    oversized: PerLens<string>;
   };
 }

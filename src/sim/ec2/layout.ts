@@ -2,9 +2,9 @@ import type { NodeStatus, Orientation, SceneModel } from '@/scene/types';
 import { INSTANCE_SPECS } from './constants';
 import type { Ec2State } from './types';
 
-export type Ec2Step = 'launch' | 'resize' | 'done';
+export type Ec2Step = 'choose' | 'launch' | 'traffic' | 'resize' | 'done';
 
-const FRAMES = {
+export const EC2_FRAMES = {
   wide: { width: 800, height: 500, clients: { x: 120, y: 250 }, instance: { x: 560, y: 250 } },
   tall: { width: 400, height: 520, clients: { x: 200, y: 90 }, instance: { x: 200, y: 360 } },
 } as const;
@@ -18,7 +18,7 @@ function instanceStatus(s: Ec2State): NodeStatus {
 }
 
 export function layoutEc2(s: Ec2State, _step: Ec2Step, orientation: Orientation = 'wide'): SceneModel {
-  const frame = FRAMES[orientation];
+  const frame = EC2_FRAMES[orientation];
   const nodes: SceneModel['nodes'] = [
     { id: 'clients', kind: 'clients', ...frame.clients, status: 'idle', load: 0 },
   ];

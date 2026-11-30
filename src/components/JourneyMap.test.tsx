@@ -43,8 +43,9 @@ describe("JourneyMap", () => {
   it("links available stops and leaves unavailable ones as plain text", async () => {
     await renderMap();
     expect(within(stopFor("scaling")).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/chapters\/scaling\/?$/));
-    expect(within(stopFor("ec2")).queryByRole("link")).toBeNull();
-    expect(stopFor("ec2")).toHaveTextContent(siteContent.journey.comingSoon);
+    expect(within(stopFor("ec2")).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/chapters\/ec2\/?$/));
+    expect(within(stopFor("s3")).queryByRole("link")).toBeNull();
+    expect(stopFor("s3")).toHaveTextContent(siteContent.journey.comingSoon);
   });
 
   it("uses the saved track's lens for titles", async () => {
