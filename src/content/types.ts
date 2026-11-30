@@ -6,6 +6,8 @@ import type { ScalingStep } from "@/sim/scaling/layout";
 import type { RdsStep } from "@/sim/rds/layout";
 import type { S3Step } from "@/sim/s3/layout";
 import type { S3File } from "@/sim/s3/types";
+import type { AzStep } from "@/sim/az/layout";
+import type { ZoneId } from "@/sim/az/types";
 
 export type PerLens<T> = Record<Lens, T>;
 
@@ -140,6 +142,44 @@ export interface RdsContent extends BaseChapterContent<RdsStep> {
       missing: PerLens<(server: string, order: string) => string>;
       replaced: PerLens<(oldServer: string, newServer: string, lost: number) => string>;
       moved: PerLens<(count: number) => string>;
+    };
+  };
+}
+
+export type { AzStep } from "@/sim/az/layout";
+
+export type AzAction = "fail" | "restore";
+
+export interface AzRegionStop {
+  code: string;
+  name: PerLens<string>;
+}
+
+export interface AzContent extends BaseChapterContent<AzStep> {
+  ui: {
+    actions: PerLens<Record<AzAction, string>>;
+    acknowledge: PerLens<string>;
+    trayLabel: PerLens<string>;
+    hints: PerLens<{ restore: string; pickFirst: string; oneZone: string }>;
+    goals: PerLens<[string, string]>;
+    slotLabel: PerLens<Record<ZoneId, string>>;
+    zoneName: PerLens<Record<ZoneId, string>>;
+    instanceName: PerLens<(id: string) => string>;
+    zoneDown: PerLens<string>;
+    regionName: PerLens<string>;
+    lbName: PerLens<string>;
+    flow: PerLens<(served: number, total: number) => string>;
+    event: {
+      failed: PerLens<(zone: ZoneId, served: number, total: number) => string>;
+      restored: PerLens<(zone: ZoneId) => string>;
+      moved: PerLens<(id: string, zone: ZoneId) => string>;
+      sameZone: PerLens<(id: string, zone: ZoneId) => string>;
+    };
+    regionMap: {
+      title: PerLens<string>;
+      note: PerLens<string>;
+      here: PerLens<string>;
+      regions: AzRegionStop[];
     };
   };
 }

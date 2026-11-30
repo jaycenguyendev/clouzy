@@ -1,13 +1,14 @@
 import { render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
+import type { ChapterMeta } from "@/content/types";
 import { chapters } from "@/content/vi/chapters";
 import { siteContent } from "@/content/vi/site";
 import { ProgressProvider } from "@/lib/ProgressProvider";
 import { saveProgress, type Progress } from "@/lib/progress";
 import { JourneyMap } from "./JourneyMap";
 
-async function renderMap(progress?: Progress) {
+async function renderMap(progress?: Progress, list?: ChapterMeta[]) {
   const { saveProgress } = await import("@/lib/progress");
   const data = new Map<string, string>();
   const storage = {
@@ -17,7 +18,7 @@ async function renderMap(progress?: Progress) {
   if (progress) saveProgress(progress, storage);
   return render(
     <ProgressProvider storage={storage}>
-      <JourneyMap />
+      <JourneyMap chapters={list} />
     </ProgressProvider>,
   );
 }
@@ -40,14 +41,23 @@ describe("JourneyMap", () => {
     expect(stopFor("ec2")).not.toHaveAttribute("data-state", "done");
   });
 
-  it("links available stops and leaves unavailable ones as plain text", async () => {
+  it("links every available stop", async () => {
     await renderMap();
-    expect(within(stopFor("scaling")).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/chapters\/scaling\/?$/));
-    expect(within(stopFor("ec2")).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/chapters\/ec2\/?$/));
-    expect(within(stopFor("s3")).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/chapters\/s3\/?$/));
-    expect(within(stopFor("rds")).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/chapters\/rds\/?$/));
+    for (const chapter of chapters) {
+      expect(within(stopFor(chapter.slug)).getByRole("link")).toHaveAttribute(
+        "href",
+        expect.stringMatching(new RegExp(`^/chapters/${chapter.slug}/?$`)),
+      );
+      expect(stopFor(chapter.slug)).not.toHaveTextContent(siteContent.journey.comingSoon);
+    }
+  });
+
+  it("leaves an unavailable stop as plain text marked coming soon", async () => {
+    await renderMap(undefined, chapters.map((c) => (c.slug === "az" ? { ...c, available: false } : c)));
     expect(within(stopFor("az")).queryByRole("link")).toBeNull();
     expect(stopFor("az")).toHaveTextContent(siteContent.journey.comingSoon);
+    expect(stopFor("az")).toHaveAttribute("data-state", "locked");
+    expect(within(stopFor("rds")).getByRole("link")).toBeInTheDocument();
   });
 
   it("uses the saved track's lens for titles", async () => {

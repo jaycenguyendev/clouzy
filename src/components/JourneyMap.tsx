@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { chapters } from "@/content/vi/chapters";
+import type { ChapterMeta } from "@/content/types";
+import { chapters as allChapters } from "@/content/vi/chapters";
 import { siteContent } from "@/content/vi/site";
 import { useProgress } from "@/lib/ProgressProvider";
 
-export function JourneyMap() {
+export function JourneyMap({ chapters = allChapters }: { chapters?: ChapterMeta[] }) {
   const { progress, hydrated } = useProgress();
   const lens = progress.track ?? "nontech";
   const stops = [...chapters].sort((a, b) => a.order - b.order);

@@ -2,7 +2,7 @@ import type { Orientation, SceneEdge, SceneModel, SceneNode } from '@/scene/type
 import { INSTANCE_CAPACITY_RPS } from './constants';
 import type { AzState, ZoneId } from './types';
 
-export type AzStep = 'spread' | 'fail' | 'done';
+export type AzStep = 'concentrated' | 'spread' | 'failAgain' | 'region' | 'done';
 
 const ZONES: readonly ZoneId[] = ['a', 'b', 'c'];
 

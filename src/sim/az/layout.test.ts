@@ -50,7 +50,7 @@ describe('layoutAz', () => {
   });
 
   it('a failed zone and the instances in it are flagged, and their edges go inactive', () => {
-    const m = layoutAz(failZone(spread(), 'a'), 'fail', 'wide');
+    const m = layoutAz(failZone(spread(), 'a'), 'failAgain', 'wide');
     expect(m.nodes.find((n) => n.id === 'zone-a')!.status).toBe('overloaded');
     expect(m.nodes.find((n) => n.id === 'zone-b')!.status).toBe('idle');
     expect(m.nodes.find((n) => n.id === 'i-1')!.status).toBe('overloaded');

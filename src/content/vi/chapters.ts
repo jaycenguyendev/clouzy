@@ -6,5 +6,5 @@ export const chapters: ChapterMeta[] = [
   { slug: "s3", order: 3, available: true, title: { nontech: "Kho gửi đồ không đáy", tech: "S3: bucket và object" } },
   { slug: "rds", order: 4, available: true, title: { nontech: "Cất sổ sách riêng", tech: "RDS: database được quản lý" } },
   { slug: "scaling", order: 5, available: true, title: { nontech: "Khách đông thì thêm bếp", tech: "Load Balancer và Auto Scaling" } },
-  { slug: "az", order: 6, available: false, title: { nontech: "Nhiều bếp ở nhiều toà nhà", tech: "Availability Zone và Region" } },
+  { slug: "az", order: 6, available: true, title: { nontech: "Nhiều bếp ở nhiều toà nhà", tech: "Availability Zone và Region" } },
 ];
