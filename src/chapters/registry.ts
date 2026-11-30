@@ -3,6 +3,7 @@ import type { Scheduler } from '@/lib/scheduler';
 import type { ChapterSlug, Lens } from '@/lib/types';
 import { CloudChapter } from './cloud/CloudChapter';
 import { Ec2Chapter } from './ec2/Ec2Chapter';
+import { S3Chapter } from './s3/S3Chapter';
 import { ScalingChapter } from './scaling/ScalingChapter';
 
 export type ChapterComponent = ComponentType<{ initialLens: Lens; scheduler?: Scheduler }>;
@@ -10,7 +11,7 @@ export type ChapterComponent = ComponentType<{ initialLens: Lens; scheduler?: Sc
 export const chapterRegistry: Partial<Record<ChapterSlug, ChapterComponent>> = {
   cloud: CloudChapter,
   ec2: Ec2Chapter,
-  s3: undefined,
+  s3: S3Chapter,
   rds: undefined,
   scaling: ScalingChapter,
   az: undefined,

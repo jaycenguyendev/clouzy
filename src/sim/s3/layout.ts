@@ -1,7 +1,7 @@
 import type { Orientation, SceneEdge, SceneModel, SceneNode } from '@/scene/types';
 import type { S3File, S3State } from './types';
 
-export type S3Step = 'upload' | 'overwrite' | 'retrieve' | 'done';
+export type S3Step = 'upload' | 'retrieve' | 'done';
 
 const COLUMNS = 3;
 

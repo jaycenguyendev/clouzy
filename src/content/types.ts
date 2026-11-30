@@ -3,6 +3,8 @@ import type { InstanceType } from "@/sim/ec2/constants";
 import type { Ec2Step } from "@/sim/ec2/layout";
 import type { Ec2Status } from "@/sim/ec2/types";
 import type { ScalingStep } from "@/sim/scaling/layout";
+import type { S3Step } from "@/sim/s3/layout";
+import type { S3File } from "@/sim/s3/types";
 
 export type PerLens<T> = Record<Lens, T>;
 
@@ -84,5 +86,27 @@ export interface Ec2Content extends BaseChapterContent<Ec2Step> {
     pickBigger: PerLens<string>;
     tooMuchTraffic: PerLens<(maxCapacity: number) => string>;
     oversized: PerLens<string>;
+  };
+}
+
+export type { S3Step } from "@/sim/s3/layout";
+
+export interface S3Content extends BaseChapterContent<S3Step> {
+  ui: {
+    files: S3File[];
+    fileName: PerLens<Record<string, string>>;
+    trayLabel: PerLens<string>;
+    bucketName: PerLens<string>;
+    bucketTarget: PerLens<string>;
+    ticketsLabel: PerLens<string>;
+    noTickets: PerLens<string>;
+    keyLabel: PerLens<string>;
+    urlLabel: PerLens<string>;
+    privateNote: PerLens<string>;
+    overwritten: PerLens<(writes: number) => string>;
+    retrieve: PerLens<(name: string) => string>;
+    retrieved: PerLens<(name: string) => string>;
+    lockedTickets: PerLens<string>;
+    retrieveButton: PerLens<string>;
   };
 }
