@@ -37,3 +37,21 @@ export interface ScalingContent extends BaseChapterContent<ScalingStep> {
     slotLabels: PerLens<Record<"loadBalancer" | "instance", string>>;
   };
 }
+
+export type CloudStep = "quiet" | "busy" | "done";
+
+export type CloudSide = "onprem" | "cloud";
+
+export interface CloudContent extends BaseChapterContent<CloudStep> {
+  ui: {
+    demandLabel: PerLens<string>;
+    costLabel: PerLens<string>;
+    sideTitle: PerLens<Record<CloudSide, string>>;
+    clients: PerLens<string>;
+    capacity: PerLens<(n: number) => string>;
+    idle: PerLens<(n: number) => string>;
+    dropped: PerLens<(n: number) => string>;
+    adjusting: PerLens<string>;
+    meter: PerLens<string>;
+  };
+}
