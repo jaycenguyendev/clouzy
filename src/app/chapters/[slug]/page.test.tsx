@@ -1,0 +1,43 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { siteContent } from "@/content/vi/site";
+import { ProgressProvider } from "@/lib/ProgressProvider";
+import { ChapterView } from "./ChapterView";
+import { dynamicParams, generateStaticParams } from "./page";
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/chapters/scaling/" }));
+
+describe("chapter route", () => {
+  it("generateStaticParams returns only the available chapters", () => {
+    expect(generateStaticParams()).toEqual([{ slug: "scaling" }]);
+    expect(dynamicParams).toBe(false);
+  });
+
+  it("chapter without track defaults to nontech", async () => {
+    render(
+      <ProgressProvider storage={null}>
+        <ChapterView />
+      </ProgressProvider>,
+    );
+    const toggle = await screen.findByRole("switch");
+    expect(toggle).toHaveAttribute("aria-checked", "false");
+    expect(screen.getByRole("link", { name: siteContent.chapter.chooseTrack })).toHaveAttribute("href", "/");
+  });
+
+  it("starts in the saved track's lens", async () => {
+    const data = new Map<string, string>();
+    const { saveProgress } = await import("@/lib/progress");
+    const storage = {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, v),
+    } as unknown as Storage;
+    saveProgress({ track: "tech", completed: [] }, storage);
+    render(
+      <ProgressProvider storage={storage}>
+        <ChapterView />
+      </ProgressProvider>,
+    );
+    expect(await screen.findByRole("switch")).toHaveAttribute("aria-checked", "true");
+    expect(screen.queryByRole("link", { name: siteContent.chapter.chooseTrack })).toBeNull();
+  });
+});

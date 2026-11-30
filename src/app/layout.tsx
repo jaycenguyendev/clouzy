@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
+import { SiteHeader } from "@/components/SiteHeader";
+import { siteContent } from "@/content/vi/site";
+import { ProgressProvider } from "@/lib/ProgressProvider";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -9,14 +12,19 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Cloud Playground",
-  description: "Cloud Playground",
+  title: siteContent.siteName,
+  description: siteContent.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="vi" className={`${beVietnamPro.variable} h-full antialiased`}>
-      <body className="min-h-dvh flex flex-col">{children}</body>
+      <body className="min-h-dvh flex flex-col">
+        <ProgressProvider>
+          <SiteHeader />
+          {children}
+        </ProgressProvider>
+      </body>
     </html>
   );
 }

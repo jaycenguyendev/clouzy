@@ -1,3 +1,5 @@
+import { TrackPicker } from "@/components/TrackPicker";
+
 export default function Home() {
-  return <main className="flex-1" />;
+  return <TrackPicker />;
 }
