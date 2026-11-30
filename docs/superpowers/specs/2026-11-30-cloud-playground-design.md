@@ -102,6 +102,7 @@ Hai nhánh là **cùng một câu chuyện** nên tương tác chính của mỗ
 - Nhánh non-tech dùng minh hoạ ấm và tròn trịa (bếp, kho, cửa hàng). Nhánh tech dùng phong cách sơ đồ kỹ thuật (blueprint). Hai nhánh chung một hệ màu và font để công tắc biến hình trông liền mạch.
 - Màu và hướng minh hoạ cụ thể sẽ chốt bằng mockup cho chủ dự án xem trước khi build.
 - *Đề xuất của người viết:* minh hoạ do người build tự vẽ bằng SVG, theo phong cách phẳng và hình khối đơn giản (không dùng ảnh stock hay ảnh raster). Các bộ phận của hình phải khớp vị trí với node bên tech thì mới biến hình được.
+- **Chủ dự án đã chọn Hướng A (2026-11-30):** hình khối phẳng, tông ấm (`design/mockups/direction-a.html`). Màu nằm trong `src/app/globals.css`.
 - Mockup chỉ chặn phần hình ảnh. Phần logic mô phỏng của chương 5 làm song song được.
 
 ## 6. Ràng buộc kỹ thuật

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng A — Phẳng, ấm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1020; --surface: #141a2e; --surface-2: #1c2440; --text: #eef1fb; --muted: #8e97b8;
+    --glow: #5eead4; --ok: #4ade80; --warn: #fbbf24; --danger: #ff5d73;
+    --nontech-accent: #ffb454; --tech-accent: #7aa2ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+  .label { padding: 24px 16px 8px; max-width: 1240px; margin: 0 auto; color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .landing { min-height: 92dvh; display: grid; place-items: center; padding: 32px 16px;
+    background: radial-gradient(60% 50% at 50% 35%, #1b2a55 0%, transparent 70%), var(--bg); }
+  .landing h1 { font-size: clamp(32px, 6vw, 64px); font-weight: 800; margin: 0 0 8px; text-align: center; letter-spacing: -.02em; }
+  .landing h1 span { background: linear-gradient(90deg, var(--nontech-accent), var(--glow), var(--tech-accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .landing p { color: var(--muted); text-align: center; margin: 0 0 40px; font-size: 18px; }
+  .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 24px; justify-content: center; }
+  .door { position: relative; height: 380px; border-radius: 28px 28px 12px 12px; padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer;
+    background: var(--surface); border: 2px solid transparent; transition: transform .3s, box-shadow .3s; overflow: hidden; }
+  .door:hover { transform: translateY(-6px); }
+  .door.nt { border-color: color-mix(in srgb, var(--nontech-accent) 60%, transparent); box-shadow: 0 0 60px -10px color-mix(in srgb, var(--nontech-accent) 45%, transparent); }
+  .door.te { border-color: color-mix(in srgb, var(--tech-accent) 60%, transparent); box-shadow: 0 0 60px -10px color-mix(in srgb, var(--tech-accent) 45%, transparent); }
+  .door svg { position: absolute; inset: 24px 24px auto; width: calc(100% - 48px); height: 210px; }
+  .door h2 { margin: 0 0 6px; font-size: 24px; }
+  .door small { color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .knob { position: absolute; right: 22px; top: 52%; width: 12px; height: 12px; border-radius: 50%; }
+  .nt .knob { background: var(--nontech-accent); } .te .knob { background: var(--tech-accent); }
+  .scenes { max-width: 1240px; margin: 0 auto; padding: 8px 16px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .panel { background: var(--surface); border-radius: 20px; padding: 16px; }
+  .panel header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 600; }
+  .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+  .panel svg { width: 100%; height: auto; display: block; }
+  @media (max-width: 760px) { .doors, .scenes { grid-template-columns: 1fr; } .door { height: 300px; } .door svg { height: 150px; } }
+</style>
+</head>
+<body>
+<div class="label">Hướng A · Phẳng, hình khối, tông ấm — 1. Lối vào</div>
+<section class="landing">
+  <div>
+    <h1>Cloud, <span>dễ như bán bánh mì</span></h1>
+    <p>Chọn cánh cửa của bạn. Đổi lại lúc nào cũng được.</p>
+    <div class="doors">
+      <div class="door nt">
+        <svg viewBox="0 0 240 200" aria-hidden="true">
+          <rect x="40" y="70" width="160" height="110" rx="18" fill="#2a1f17" stroke="#ffb454" stroke-width="3"/>
+          <path d="M28 76 L120 22 L212 76 Z" fill="#ffb454"/>
+          <rect x="66" y="104" width="108" height="40" rx="8" fill="#3b2a1f"/>
+          <circle cx="94" cy="124" r="9" fill="#ffb454"/><circle cx="146" cy="124" r="9" fill="#ffb454" opacity=".6"/>
+          <path d="M120 150 c-14 0 -22 10 -22 22 h44 c0 -12 -8 -22 -22 -22z" fill="#ffd9a0"/>
+        </svg>
+        <span class="knob"></span>
+        <h2>🏠 Tôi không làm kỹ thuật</h2>
+        <small>Quán bánh mì của bạn sẽ giải thích cloud bằng chuyện đời thường.</small>
+      </div>
+      <div class="door te">
+        <svg viewBox="0 0 240 200" aria-hidden="true">
+          <rect x="30" y="40" width="70" height="44" rx="10" fill="none" stroke="#7aa2ff" stroke-width="3"/>
+          <rect x="140" y="20" width="70" height="44" rx="10" fill="none" stroke="#7aa2ff" stroke-width="3"/>
+          <rect x="140" y="80" width="70" height="44" rx="10" fill="none" stroke="#7aa2ff" stroke-width="3"/>
+          <rect x="140" y="140" width="70" height="44" rx="10" fill="none" stroke="#5eead4" stroke-width="3"/>
+          <path d="M100 62 C 120 62 120 42 140 42 M100 62 C 120 62 120 102 140 102 M100 62 C 120 62 120 162 140 162" stroke="#5eead4" stroke-width="2" fill="none" opacity=".7"/>
+          <text x="65" y="67" text-anchor="middle" fill="#7aa2ff" font-size="14" font-weight="700">ALB</text>
+        </svg>
+        <span class="knob"></span>
+        <h2>💻 Tôi là dev</h2>
+        <small>App của bạn đi từ 1 server tới hàng nghìn người dùng.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="label">2. Chương 5 — cùng một cảnh, hai lớp da (Bếp 1 / i-1 đang quá tải)</div>
+<div class="scenes">
+  <div class="panel"><header>Kiểu đời thường <span class="badge">⏩ ×30</span></header><div id="nontech"></div></div>
+  <div class="panel"><header>Kiểu kỹ thuật <span class="badge">⏩ ×30</span></header><div id="tech"></div></div>
+</div>
+
+<script>
+const C = { glow:'#5eead4', danger:'#ff5d73', ok:'#4ade80', nt:'#ffb454', te:'#7aa2ff', muted:'#8e97b8', text:'#eef1fb' };
+const nodes = [
+  { id:'clients', kind:'clients', x:80, y:250 },
+  { id:'lb', kind:'lb', x:300, y:250 },
+  { id:'i-1', kind:'instance', x:560, y:250, status:'overloaded', load:1.6 },
+  { id:'i-2', kind:'instance', x:560, y:130, status:'busy', load:.7 },
+  { id:'i-3', kind:'instance', x:560, y:370, status:'pending', load:0 },
+];
+const edges = [
+  ['e0','M120 250 L262 250', true],
+  ['e1','M338 250 C 440 250 440 250 512 250', true],
+  ['e2','M338 250 C 430 250 450 130 512 130', true],
+  ['e3','M338 250 C 430 250 450 370 512 370', false],
+];
+const statusColor = s => s==='overloaded'?C.danger: s==='pending'?C.muted: s==='busy'?C.ok: C.glow;
+
+const nontech = {
+  clients: () => `
+    ${[-22,0,22].map((dx,i)=>`<g transform="translate(${dx},${i===1?-6:4})"><circle r="10" cy="-18" fill="#ffd9a0"/><rect x="-11" y="-6" width="22" height="30" rx="10" fill="${['#ff8f6b','#ffb454','#f6d365'][i]}"/></g>`).join('')}
+    <text y="52" text-anchor="middle" fill="${C.muted}" font-size="14">Khách</text>`,
+  lb: () => `
+    <rect x="-30" y="-44" width="60" height="88" rx="10" fill="#2a1f17" stroke="${C.nt}" stroke-width="3"/>
+    <circle cy="-14" r="11" fill="#ffd9a0"/><rect x="-14" y="-28" width="28" height="7" rx="3" fill="${C.nt}"/>
+    <rect x="-13" y="-2" width="26" height="30" rx="9" fill="${C.nt}"/>
+    <text y="64" text-anchor="middle" fill="${C.muted}" font-size="14">Người đứng cửa</text>`,
+  instance: n => {
+    const col = statusColor(n.status);
+    const flame = n.status==='overloaded' ? `<path d="M0 -78 C 14 -64 14 -52 0 -44 C -14 -52 -14 -64 0 -78Z" fill="${C.danger}" filter="url(#glow)"><animateTransform attributeName="transform" type="scale" values="1;1.15;1" dur=".6s" repeatCount="indefinite"/></path>` : '';
+    const dim = n.status==='pending' ? 'opacity=".45" stroke-dasharray="6 6"' : '';
+    return `${flame}
+      <g ${dim}><path d="M-48 -28 L0 -52 L48 -28 Z" fill="${n.status==='pending'?'none':C.nt}" stroke="${C.nt}" stroke-width="2"/>
+      <rect x="-42" y="-28" width="84" height="56" rx="10" fill="#2a1f17" stroke="${col}" stroke-width="3"/>
+      <rect x="-26" y="-12" width="52" height="22" rx="5" fill="#3b2a1f"/>
+      <circle cx="-12" cy="-1" r="6" fill="${col}"/><circle cx="12" cy="-1" r="6" fill="${col}" opacity=".6"/></g>
+      <text y="48" text-anchor="middle" fill="${n.status==='overloaded'?C.danger:C.muted}" font-size="14">${n.status==='pending'?'Đang dựng bếp…':n.status==='overloaded'?'Quá tải!':'Bếp '+n.id.slice(2)}</text>`;
+  },
+};
+const tech = {
+  clients: () => `
+    <rect x="-38" y="-30" width="76" height="60" rx="14" fill="#16203d" stroke="${C.te}" stroke-width="2"/>
+    <circle r="14" fill="none" stroke="${C.te}" stroke-width="2"/><path d="M-14 0 H14 M0 -14 C 8 -6 8 6 0 14 C -8 6 -8 -6 0 -14" stroke="${C.te}" stroke-width="2" fill="none"/>
+    <text y="50" text-anchor="middle" fill="${C.muted}" font-size="14" font-family="ui-monospace,monospace">Users</text>`,
+  lb: () => `
+    <rect x="-38" y="-38" width="76" height="76" rx="14" fill="#16203d" stroke="${C.te}" stroke-width="2"/>
+    <path d="M-18 0 H4 M4 0 L18 -14 M4 0 L18 0 M4 0 L18 14" stroke="${C.te}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text y="58" text-anchor="middle" fill="${C.text}" font-size="14" font-weight="700" font-family="ui-monospace,monospace">ALB</text>`,
+  instance: n => {
+    const col = statusColor(n.status);
+    const pct = n.status==='pending' ? 'pending' : Math.round(Math.min(n.load,1)*100)+'% CPU';
+    return `<rect x="-48" y="-32" width="96" height="64" rx="12" fill="#16203d" stroke="${col}" stroke-width="2.5" ${n.status==='pending'?'stroke-dasharray="6 6" opacity=".6"':''} ${n.status==='overloaded'?'filter="url(#glow)"':''}/>
+      <rect x="-36" y="-20" width="22" height="22" rx="4" fill="none" stroke="${C.te}" stroke-width="2"/>
+      <text x="-6" y="-4" fill="${C.text}" font-size="13" font-weight="700" font-family="ui-monospace,monospace">EC2</text>
+      <text x="-6" y="12" fill="${C.muted}" font-size="11" font-family="ui-monospace,monospace">${n.id}</text>
+      <rect x="-36" y="18" width="72" height="5" rx="2.5" fill="#26304f"/><rect x="-36" y="18" width="${72*Math.min(n.load,1)}" height="5" rx="2.5" fill="${col}"/>
+      <text y="48" text-anchor="middle" fill="${n.status==='overloaded'?C.danger:C.muted}" font-size="12" font-family="ui-monospace,monospace">${n.status==='overloaded'?'dropping requests':pct}</text>`;
+  },
+};
+
+function scene(skin, accent) {
+  const dots = edges.filter(e=>e[2]).map(([id,d],k)=>[0,1,2].map(j=>`<circle r="4" fill="${C.glow}" filter="url(#glow)"><animateMotion dur="1.6s" begin="${(j*0.53+k*0.2).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`).join('')).join('');
+  const drops = [0,1,2].map(j=>`<circle cx="${520+j*14}" cy="290" r="4" fill="${C.danger}"><animate attributeName="cy" values="290;340" dur="1s" begin="${j*0.33}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1s" begin="${j*0.33}s" repeatCount="indefinite"/></circle>`).join('');
+  return `<svg viewBox="0 0 800 500" role="img">
+    <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    ${edges.map(([id,d,act])=>`<path d="${d}" stroke="${act?C.glow:C.muted}" stroke-opacity="${act?.35:.25}" stroke-width="${act?3:2}" fill="none" ${act?'':'stroke-dasharray="6 8"'}/>`).join('')}
+    ${dots}${drops}
+    ${nodes.map(n=>`<g transform="translate(${n.x},${n.y})">${skin[n.kind](n)}</g>`).join('')}
+  </svg>`;
+}
+document.getElementById('nontech').innerHTML = scene(nontech);
+document.getElementById('tech').innerHTML = scene(tech);
+</script>
+</body>
+</html>
