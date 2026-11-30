@@ -18,20 +18,22 @@ export interface QuizQuestion {
   feedback: { correct: PerLens<string>; wrong: PerLens<string> };
 }
 
-export interface ScalingContent {
+export interface BaseChapterContent<Step extends string> {
   hook: PerLens<string>;
-  steps: PerLens<Record<ScalingStep, string>>;
+  steps: PerLens<Record<Step, string>>;
+  hints: PerLens<Partial<Record<Step, string>>>;
   explanation: PerLens<string[]>;
   quiz: QuizQuestion[];
   sources: string[];
+  success: PerLens<string>;
+}
+
+export interface ScalingContent extends BaseChapterContent<ScalingStep> {
   ui: {
-    toggleLabel: PerLens<string>;
     trafficLabel: PerLens<string>;
     autoScalingLabel: PerLens<string>;
     paletteLb: PerLens<string>;
     paletteInstance: PerLens<string>;
-    success: PerLens<string>;
-    lowTrafficHint: PerLens<string>;
-    next: string;
+    slotLabels: PerLens<Record<"loadBalancer" | "instance", string>>;
   };
 }

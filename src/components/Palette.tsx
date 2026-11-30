@@ -4,10 +4,8 @@ import { motion, useReducedMotion, type PanInfo } from 'motion/react';
 import { useState } from 'react';
 import type { Lens } from '@/lib/types';
 
-export type SlotKind = 'loadBalancer' | 'instance';
-
 export interface PaletteItem {
-  kind: SlotKind;
+  kind: string;
   label: string;
 }
 
@@ -53,9 +51,9 @@ export function Palette({
 }: {
   items: PaletteItem[];
   lens: Lens;
-  selected: SlotKind | null;
-  onSelect(kind: SlotKind | null): void;
-  onDrop(kind: SlotKind, slotId: string): void;
+  selected: string | null;
+  onSelect(kind: string | null): void;
+  onDrop(kind: string, slotId: string): void;
 }) {
   const reduced = useReducedMotion();
   const [guard] = useState(createDragTapGuard);

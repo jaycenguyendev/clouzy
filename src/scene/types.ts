@@ -1,4 +1,15 @@
-export type NodeKind = 'clients' | 'loadBalancer' | 'instance' | 'slot';
+export type NodeKind =
+  | 'clients'
+  | 'loadBalancer'
+  | 'instance'
+  | 'slot'
+  | 'meter'
+  | 'file'
+  | 'bucket'
+  | 'object'
+  | 'database'
+  | 'zone'
+  | 'region';
 export type NodeStatus = 'idle' | 'busy' | 'overloaded' | 'pending' | 'draining';
 
 export interface SceneNode {
@@ -8,7 +19,9 @@ export interface SceneNode {
   y: number;
   status: NodeStatus;
   load: number;
-  slotFor?: 'loadBalancer' | 'instance';
+  slotFor?: string;
+  size?: string;
+  label?: string;
 }
 
 export interface SceneEdge {

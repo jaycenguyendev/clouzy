@@ -1,6 +1,9 @@
 import { fireEvent, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { scalingContent } from '@/content/vi/scaling';
+import type { Lens } from '@/lib/types';
 import type { FlowStats } from '@/sim/scaling/types';
+import { skins } from './skins';
 import type { SceneModel } from './types';
 import { Scene } from './Scene';
 
@@ -26,6 +29,8 @@ const model: SceneModel = {
 
 const flow: FlowStats = { servedRps: 20, droppedRps: 30, perInstanceLoad: { 'i-1': 50, 'i-2': 0 } };
 
+const labelsFor = (lens: Lens) => scalingContent.ui.slotLabels[lens];
+
 function nodeElements(container: HTMLElement) {
   return Array.from(container.querySelectorAll<SVGGElement>('[data-node-id]'));
 }
@@ -36,11 +41,11 @@ describe('Scene', () => {
   });
 
   it('lens switch keeps node identity', () => {
-    const { container, rerender } = render(<Scene model={model} lens="tech" flow={flow} />);
+    const { container, rerender } = render(<Scene model={model} lens="tech" skins={skins} slotLabels={labelsFor('tech')} flow={flow} />);
     const before = nodeElements(container);
     expect(before.map((n) => n.dataset.nodeId)).toEqual(['clients', 'slot-lb', 'i-1', 'i-2']);
 
-    rerender(<Scene model={model} lens="nontech" flow={flow} />);
+    rerender(<Scene model={model} lens="nontech" skins={skins} slotLabels={labelsFor('nontech')} flow={flow} />);
     const after = nodeElements(container);
 
     expect(after).toHaveLength(before.length);
@@ -57,6 +62,8 @@ describe('Scene', () => {
       <Scene
         model={model}
         lens="nontech"
+        skins={skins}
+        slotLabels={labelsFor('nontech')}
         flow={flow}
         onSlotActivate={onSlotActivate}
         onBackgroundActivate={onBackgroundActivate}
@@ -74,7 +81,7 @@ describe('Scene', () => {
   it('slot is reachable by keyboard', () => {
     const onSlotActivate = vi.fn();
     const { container } = render(
-      <Scene model={model} lens="tech" flow={flow} onSlotActivate={onSlotActivate} />,
+      <Scene model={model} lens="tech" skins={skins} slotLabels={labelsFor('tech')} flow={flow} onSlotActivate={onSlotActivate} />,
     );
     const slot = container.querySelector<SVGElement>('[data-node-id="slot-lb"] [role="button"]')!;
     expect(slot).toHaveAttribute('tabindex', '0');
@@ -84,14 +91,14 @@ describe('Scene', () => {
   });
 
   it('shows request dots when motion is allowed', () => {
-    const { queryByTestId, container } = render(<Scene model={model} lens="tech" flow={flow} />);
+    const { queryByTestId, container } = render(<Scene model={model} lens="tech" skins={skins} slotLabels={labelsFor('tech')} flow={flow} />);
     expect(queryByTestId('request-dots')).not.toBeNull();
     expect(container.querySelectorAll('[data-testid="load-bar"]')).toHaveLength(0);
   });
 
   it('reduced motion shows load bars instead of dots', () => {
     reducedMotion.value = true;
-    const { queryByTestId, container } = render(<Scene model={model} lens="tech" flow={flow} />);
+    const { queryByTestId, container } = render(<Scene model={model} lens="tech" skins={skins} slotLabels={labelsFor('tech')} flow={flow} />);
     expect(queryByTestId('request-dots')).toBeNull();
     expect(container.querySelectorAll('[data-testid="load-bar"]')).toHaveLength(2);
   });
@@ -100,7 +107,7 @@ describe('Scene', () => {
     const onBackgroundActivate = vi.fn();
     const onSlotActivate = vi.fn();
     const { container } = render(
-      <Scene model={model} lens="tech" flow={flow} onSlotActivate={onSlotActivate} onBackgroundActivate={onBackgroundActivate} />,
+      <Scene model={model} lens="tech" skins={skins} slotLabels={labelsFor('tech')} flow={flow} onSlotActivate={onSlotActivate} onBackgroundActivate={onBackgroundActivate} />,
     );
     fireEvent.click(container.querySelector('[data-node-id="clients"]')!);
     expect(onBackgroundActivate).toHaveBeenCalledTimes(1);

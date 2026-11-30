@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAPTER_SLUGS } from "@/lib/types";
 import type { ScalingStep } from "@/sim/scaling/layout";
-import { chapters } from "./chapters";
 import { scalingContent } from "./scaling";
 
 const STEPS: ScalingStep[] = ["single", "placeLb", "addInstance", "autoscale", "done"];
@@ -45,13 +43,9 @@ describe("scaling content", () => {
       expect(q.options.map((o) => o.id)).toContain(q.correctId);
     }
   });
-});
 
-describe("chapters", () => {
-  it("lists 6 slugs in spec order and only scaling is available", () => {
-    expect(chapters.map((c) => c.slug)).toEqual([...CHAPTER_SLUGS]);
-    expect(chapters.map((c) => c.order)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(chapters.filter((c) => c.available).map((c) => c.slug)).toEqual(["scaling"]);
+  it("the correct option is not first in every question", () => {
+    expect(scalingContent.quiz.some((q) => q.options[0].id !== q.correctId)).toBe(true);
   });
 
   it("tech explanation says Auto Scaling also works without a load balancer", () => {
@@ -61,7 +55,7 @@ describe("chapters", () => {
   it("autoscale step tells the learner to push traffic high", () => {
     for (const lens of ["nontech", "tech"] as const) {
       expect(scalingContent.steps[lens].autoscale).toMatch(/60/);
-      expect(scalingContent.ui.lowTrafficHint[lens].trim().length).toBeGreaterThan(0);
+      expect(scalingContent.hints[lens].autoscale!.trim().length).toBeGreaterThan(0);
     }
   });
 });

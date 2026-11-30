@@ -7,5 +7,4 @@ export const DRAIN_SEC = 30;
 export const MIN_INSTANCES = 1;
 export const MAX_INSTANCES = 6;
 export const MAX_TRAFFIC_RPS = 120;
-export const TIME_SCALE = 30;
-export const MAX_FRAME_SIM_SEC = 3;
+export { MAX_FRAME_SIM_SEC, TIME_SCALE } from '@/lib/simClock';

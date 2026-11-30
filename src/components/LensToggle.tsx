@@ -16,10 +16,10 @@ export function LensToggle({ lens, onChange, label }: { lens: Lens; onChange(l: 
       <span>{label}</span>
       <span
         aria-hidden
-        className={`flex h-6 w-11 items-center rounded-full p-0.5 transition-colors ${isTech ? "bg-sky-500" : "bg-amber-500"}`}
+        className={`flex h-6 w-11 items-center rounded-full p-0.5 motion-safe:transition-colors ${isTech ? "bg-sky-500" : "bg-amber-500"}`}
       >
         <span
-          className={`h-5 w-5 rounded-full bg-white transition-transform ${isTech ? "translate-x-5" : "translate-x-0"}`}
+          className={`h-5 w-5 rounded-full bg-white motion-safe:transition-transform ${isTech ? "translate-x-5" : "translate-x-0"}`}
         />
       </span>
     </button>

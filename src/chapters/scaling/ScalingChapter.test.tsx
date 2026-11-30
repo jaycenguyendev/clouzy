@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { scalingContent as C } from '@/content/vi/scaling';
+import { siteContent } from '@/content/vi/site';
 import { ProgressProvider, useProgress } from '@/lib/ProgressProvider';
 import { createManualScheduler } from '@/lib/scheduler';
 import { ScalingChapter } from './ScalingChapter';
@@ -97,11 +98,11 @@ describe('ScalingChapter', () => {
     const pendingBefore = scene().getAttribute('data-pending');
     expect(Number(pendingBefore)).toBeGreaterThan(0);
 
-    const lensSwitch = screen.getByRole('switch', { name: C.ui.toggleLabel.tech });
+    const lensSwitch = screen.getByRole('switch', { name: siteContent.chapter.lensSwitch });
     expect(lensSwitch).toHaveAttribute('aria-checked', 'true');
     fireEvent.click(lensSwitch);
 
-    expect(screen.getByRole('switch', { name: C.ui.toggleLabel.tech })).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByRole('switch', { name: siteContent.chapter.lensSwitch })).toHaveAttribute('aria-checked', 'false');
     expect(ids()).toEqual(idsBefore);
     expect(scene().getAttribute('data-sim-time')).toBe(timeBefore);
     expect(scene().getAttribute('data-pending')).toBe(pendingBefore);
@@ -115,7 +116,7 @@ describe('ScalingChapter', () => {
     fireEvent.click(screen.getByRole('switch', { name: C.ui.autoScalingLabel.tech }));
     run(250);
 
-    expect(screen.getByText(C.ui.success.tech)).toBeInTheDocument();
+    expect(screen.getByText(C.success.tech)).toBeInTheDocument();
     expect(screen.getByTestId('completed')).toHaveTextContent('');
 
     for (const q of C.quiz) {
@@ -124,7 +125,7 @@ describe('ScalingChapter', () => {
     }
 
     expect(screen.getByTestId('completed')).toHaveTextContent('scaling');
-    expect(screen.getByRole('link', { name: C.ui.next })).toHaveAttribute('href', expect.stringMatching(/^\/journey\/?$/));
+    expect(screen.getByRole('link', { name: siteContent.chapter.next })).toHaveAttribute('href', expect.stringMatching(/^\/journey\/?$/));
   });
 
   it('guides the learner when traffic is too low to scale out', () => {
@@ -135,18 +136,18 @@ describe('ScalingChapter', () => {
     placeSecondInstance();
     fireEvent.click(screen.getByRole('switch', { name: C.ui.autoScalingLabel.tech }));
     run(120);
-    expect(screen.getByText(C.ui.lowTrafficHint.tech)).toBeInTheDocument();
-    expect(screen.queryByText(C.ui.success.tech)).toBeNull();
+    expect(screen.getByText(C.hints.tech.autoscale!)).toBeInTheDocument();
+    expect(screen.queryByText(C.success.tech)).toBeNull();
 
     raiseTraffic(60);
-    expect(screen.queryByText(C.ui.lowTrafficHint.tech)).toBeNull();
+    expect(screen.queryByText(C.hints.tech.autoscale!)).toBeNull();
     run(250);
-    expect(screen.getByText(C.ui.success.tech)).toBeInTheDocument();
+    expect(screen.getByText(C.success.tech)).toBeInTheDocument();
   });
 
   it('the lens switch keeps one name in both lenses', () => {
     setup('nontech');
-    const lensSwitch = screen.getByRole('switch', { name: C.ui.toggleLabel.tech });
+    const lensSwitch = screen.getByRole('switch', { name: siteContent.chapter.lensSwitch });
     expect(lensSwitch).toHaveAttribute('aria-checked', 'false');
   });
 
@@ -158,6 +159,6 @@ describe('ScalingChapter', () => {
     fireEvent.click(screen.getByRole('switch', { name: C.ui.autoScalingLabel.tech }));
     run(75);
     expect(Number(screen.getByTestId('scaling-scene').getAttribute('data-pending'))).toBeGreaterThan(0);
-    expect(screen.queryByText(C.ui.lowTrafficHint.tech)).toBeNull();
+    expect(screen.queryByText(C.hints.tech.autoscale!)).toBeNull();
   });
 });

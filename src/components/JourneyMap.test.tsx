@@ -1,9 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it } from "vitest";
 import { chapters } from "@/content/vi/chapters";
 import { siteContent } from "@/content/vi/site";
 import { ProgressProvider } from "@/lib/ProgressProvider";
-import type { Progress } from "@/lib/progress";
+import { saveProgress, type Progress } from "@/lib/progress";
 import { JourneyMap } from "./JourneyMap";
 
 async function renderMap(progress?: Progress) {
@@ -49,5 +50,29 @@ describe("JourneyMap", () => {
   it("uses the saved track's lens for titles", async () => {
     await renderMap({ track: "tech", completed: [] });
     expect(stopFor("scaling")).toHaveTextContent(chapters[4].title.tech);
+  });
+
+  describe("before hydration", () => {
+    afterEach(() => localStorage.clear());
+
+    it("journey waits for hydration", async () => {
+      saveProgress({ track: "tech", completed: ["scaling"] });
+      const tree = (
+        <ProgressProvider>
+          <JourneyMap />
+        </ProgressProvider>
+      );
+
+      const html = renderToString(tree);
+      expect(html).not.toContain('data-state="done"');
+      for (const chapter of chapters) {
+        expect(html).not.toContain(chapter.title.nontech);
+        expect(html).not.toContain(chapter.title.tech);
+      }
+
+      render(tree);
+      expect(await screen.findByText(chapters[4].title.tech)).toBeInTheDocument();
+      expect(stopFor("scaling")).toHaveAttribute("data-state", "done");
+    });
   });
 });

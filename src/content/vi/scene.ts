@@ -30,14 +30,3 @@ export const nodeLabels: Record<Lens, NodeLabels> = {
     load: (percent) => `${percent}% CPU`,
   },
 };
-
-export const slotLabels: Record<Lens, Record<'loadBalancer' | 'instance', string>> = {
-  nontech: {
-    loadBalancer: 'Đặt người đứng cửa vào đây',
-    instance: 'Đặt thêm một căn bếp vào đây',
-  },
-  tech: {
-    loadBalancer: 'Đặt Load Balancer vào đây',
-    instance: 'Đặt thêm một EC2 instance vào đây',
-  },
-};

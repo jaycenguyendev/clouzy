@@ -10,6 +10,7 @@ export function generateStaticParams() {
 
 export default async function ChapterPage({ params }: PageProps<"/chapters/[slug]">) {
   const { slug } = await params;
-  if (!chapters.some((c) => c.slug === slug && c.available)) notFound();
-  return <ChapterView />;
+  const chapter = chapters.find((c) => c.slug === slug && c.available);
+  if (!chapter) notFound();
+  return <ChapterView slug={chapter.slug} />;
 }

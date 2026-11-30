@@ -5,6 +5,13 @@ const HALF_WIDTH: Record<NodeKind, number> = {
   loadBalancer: 38,
   instance: 46,
   slot: 40,
+  meter: 60,
+  file: 26,
+  bucket: 52,
+  object: 26,
+  database: 42,
+  zone: 140,
+  region: 300,
 };
 
 const TOP: Record<NodeKind, number> = {
@@ -12,6 +19,13 @@ const TOP: Record<NodeKind, number> = {
   loadBalancer: 44,
   instance: 46,
   slot: 40,
+  meter: 24,
+  file: 32,
+  bucket: 46,
+  object: 30,
+  database: 46,
+  zone: 120,
+  region: 200,
 };
 
 // Includes the caption under each node so vertical edges never run through its text.
@@ -20,6 +34,13 @@ const BOTTOM: Record<NodeKind, number> = {
   loadBalancer: 66,
   instance: 50,
   slot: 40,
+  meter: 44,
+  file: 50,
+  bucket: 66,
+  object: 48,
+  database: 66,
+  zone: 120,
+  region: 200,
 };
 
 export function edgePath(from: SceneNode, to: SceneNode, orientation: Orientation = 'wide'): string {

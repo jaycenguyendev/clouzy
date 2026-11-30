@@ -1,22 +1,22 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import type { KeyboardEvent, MouseEvent } from 'react';
-import { slotLabels } from '@/content/vi/scene';
 import type { Lens } from '@/lib/types';
 import type { FlowStats } from '@/sim/scaling/types';
 import { edgePath } from './geometry';
+import { Morph } from './Morph';
 import { RequestDots } from './RequestDots';
-import { skins } from './skins';
+import type { Skin } from './skins';
 import type { SceneModel, SceneNode } from './types';
-
-type SlotKind = 'loadBalancer' | 'instance';
 
 interface SceneProps {
   model: SceneModel;
   lens: Lens;
-  flow: FlowStats;
-  selectedSlotKind?: SlotKind | null;
+  skins: Record<Lens, Skin>;
+  slotLabels: Record<string, string>;
+  flow?: FlowStats;
+  selectedSlotKind?: string | null;
   onSlotActivate?(slotId: string): void;
   onBackgroundActivate?(): void;
   viewBox?: string;
@@ -25,17 +25,18 @@ interface SceneProps {
 function Slot({
   node,
   lens,
+  label,
   highlighted,
   reduced,
   onActivate,
 }: {
   node: SceneNode;
   lens: Lens;
+  label: string | undefined;
   highlighted: boolean;
   reduced: boolean;
   onActivate?(slotId: string): void;
 }) {
-  const kind = node.slotFor ?? 'instance';
   const activate = (e: MouseEvent | KeyboardEvent) => {
     e.stopPropagation();
     onActivate?.(node.id);
@@ -44,8 +45,8 @@ function Slot({
     <g
       role="button"
       tabIndex={0}
-      aria-label={slotLabels[lens][kind]}
-      className="cursor-pointer outline-none"
+      aria-label={label}
+      className="group cursor-pointer outline-none"
       onClick={activate}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -54,6 +55,16 @@ function Slot({
         }
       }}
     >
+      <rect
+        x={-52}
+        y={-44}
+        width={104}
+        height={88}
+        rx={20}
+        fill="none"
+        className="stroke-glow opacity-0 group-focus-visible:opacity-100"
+        strokeWidth={3}
+      />
       <motion.rect
         x={-44}
         y={-36}
@@ -85,7 +96,17 @@ function LoadBar({ load }: { load: number }) {
   );
 }
 
-export function Scene({ model, lens, flow, selectedSlotKind = null, onSlotActivate, onBackgroundActivate, viewBox }: SceneProps) {
+export function Scene({
+  model,
+  lens,
+  skins,
+  slotLabels,
+  flow,
+  selectedSlotKind = null,
+  onSlotActivate,
+  onBackgroundActivate,
+  viewBox,
+}: SceneProps) {
   const reduced = useReducedMotion() ?? false;
   const skin = skins[lens];
   const byId = new Map(model.nodes.map((n) => [n.id, n]));
@@ -118,41 +139,30 @@ export function Scene({ model, lens, flow, selectedSlotKind = null, onSlotActiva
         );
       })}
 
-      {!reduced && <RequestDots model={model} flow={flow} />}
+      {!reduced && flow && <RequestDots model={model} flow={flow} />}
 
       {model.nodes.map((node) => (
-        <motion.g
+        <Morph
           key={node.id}
-          data-node-id={node.id}
-          initial={{ x: node.x, y: node.y, opacity: 0 }}
-          animate={{ x: node.x, y: node.y, opacity: 1 }}
-          transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 160, damping: 22 }}
+          id={node.id}
+          x={node.x}
+          y={node.y}
+          lens={lens}
+          extra={reduced && node.kind === 'instance' && <LoadBar load={node.load} />}
         >
-          <AnimatePresence initial={false}>
-            <motion.g
-              key={lens}
-              data-skin={lens}
-              initial={{ opacity: 0, scale: reduced ? 1 : 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: reduced ? 1 : 1.25 }}
-              transition={{ duration: reduced ? 0.15 : 0.45, ease: 'easeOut' }}
-              style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-            >
-              {node.kind === 'slot' ? (
-                <Slot
-                  node={node}
-                  lens={lens}
-                  highlighted={selectedSlotKind === node.slotFor}
-                  reduced={reduced}
-                  onActivate={onSlotActivate}
-                />
-              ) : (
-                skin.renderNode(node)
-              )}
-            </motion.g>
-          </AnimatePresence>
-          {reduced && node.kind === 'instance' && <LoadBar load={node.load} />}
-        </motion.g>
+          {node.kind === 'slot' ? (
+            <Slot
+              node={node}
+              lens={lens}
+              label={node.slotFor ? slotLabels[node.slotFor] : undefined}
+              highlighted={selectedSlotKind !== null && selectedSlotKind === node.slotFor}
+              reduced={reduced}
+              onActivate={onSlotActivate}
+            />
+          ) : (
+            skin.renderNode(node)
+          )}
+        </Morph>
       ))}
     </svg>
   );

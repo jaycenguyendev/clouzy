@@ -6,7 +6,7 @@ import { siteContent } from "@/content/vi/site";
 import { useProgress } from "@/lib/ProgressProvider";
 
 export function JourneyMap() {
-  const { progress } = useProgress();
+  const { progress, hydrated } = useProgress();
   const lens = progress.track ?? "nontech";
   const stops = [...chapters].sort((a, b) => a.order - b.order);
 
@@ -16,6 +16,21 @@ export function JourneyMap() {
       <ol className="relative flex flex-col gap-6">
         <span aria-hidden className="absolute bottom-4 left-5 top-4 w-0.5 bg-surface-2" />
         {stops.map((chapter) => {
+          if (!hydrated) {
+            return (
+              <li key={chapter.slug} data-state="loading">
+                <div className="flex items-center gap-4 rounded-2xl bg-surface p-3">
+                  <span
+                    aria-hidden
+                    className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-surface-2 bg-surface text-sm font-semibold text-muted"
+                  >
+                    {chapter.order}
+                  </span>
+                  <span aria-hidden className="h-4 w-48 max-w-full rounded-full bg-surface-2 motion-safe:animate-pulse" />
+                </div>
+              </li>
+            );
+          }
           const done = progress.completed.includes(chapter.slug);
           const state = done ? "done" : chapter.available ? "available" : "locked";
           const body = (
@@ -50,7 +65,7 @@ export function JourneyMap() {
               {chapter.available ? (
                 <Link
                   href={`/chapters/${chapter.slug}/`}
-                  className={`${rowClass} transition-transform hover:-translate-y-0.5`}
+                  className={`${rowClass} motion-safe:transition-transform motion-safe:hover:-translate-y-0.5`}
                 >
                   {body}
                 </Link>

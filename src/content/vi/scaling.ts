@@ -42,17 +42,17 @@ export const scalingContent: ScalingContent = {
       },
       options: [
         {
-          id: "takes-time",
-          label: {
-            nontech: "Quán phải thấy khách đông đủ lâu, rồi bếp mới cần thời gian dọn dẹp, nhóm lửa mới nhận được khách",
-            tech: "Metric phải vượt mục tiêu, rồi instance mới phải launch, boot và qua health check mới nhận được request",
-          },
-        },
-        {
           id: "instant",
           label: {
             nontech: "Bếp mới có ngay, chỉ là khách chưa biết",
             tech: "Instance mới nhận request ngay khi được tạo, chỉ là hiển thị chậm",
+          },
+        },
+        {
+          id: "takes-time",
+          label: {
+            nontech: "Quán phải thấy khách đông đủ lâu, rồi bếp mới cần thời gian dọn dẹp, nhóm lửa mới nhận được khách",
+            tech: "Metric phải vượt mục tiêu, rồi instance mới phải launch, boot và qua health check mới nhận được request",
           },
         },
         {
@@ -83,17 +83,17 @@ export const scalingContent: ScalingContent = {
       },
       options: [
         {
-          id: "distribute",
-          label: {
-            nontech: "Chia khách cho những bếp đang làm việc được",
-            tech: "Chia request cho các target healthy trong target group",
-          },
-        },
-        {
           id: "create",
           label: {
             nontech: "Thuê thêm bếp mới khi khách đông",
             tech: "Tạo instance mới khi traffic tăng",
+          },
+        },
+        {
+          id: "distribute",
+          label: {
+            nontech: "Chia khách cho những bếp đang làm việc được",
+            tech: "Chia request cho các target healthy trong target group",
           },
         },
       ],
@@ -115,20 +115,32 @@ export const scalingContent: ScalingContent = {
     "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html",
     "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
   ],
+  success: {
+    nontech: "Quán đã chịu được khách đông rồi!",
+    tech: "Hệ thống đã co giãn theo traffic!",
+  },
+  hints: {
+    nontech: {
+      autoscale: "Khách đang ít, hai bếp vẫn làm kịp nên quán chưa cần thêm bếp. Kéo lượng khách lên cao hơn nữa xem.",
+    },
+    tech: {
+      autoscale: "Traffic còn thấp: metric chưa vượt mục tiêu nên Auto Scaling chưa thêm instance. Đẩy traffic lên cao hơn nữa xem.",
+    },
+  },
   ui: {
-    toggleLabel: { nontech: "Kiểu đời thường", tech: "Kiểu kỹ thuật" },
     trafficLabel: { nontech: "Lượng khách", tech: "Traffic (request/giây)" },
     autoScalingLabel: { nontech: "Tự thêm bếp", tech: "Auto Scaling" },
     paletteLb: { nontech: "Người đứng cửa", tech: "Load Balancer" },
     paletteInstance: { nontech: "Thêm một bếp", tech: "Thêm một instance" },
-    success: {
-      nontech: "Quán đã chịu được khách đông rồi!",
-      tech: "Hệ thống đã co giãn theo traffic!",
+    slotLabels: {
+      nontech: {
+        loadBalancer: "Đặt người đứng cửa vào đây",
+        instance: "Đặt thêm một căn bếp vào đây",
+      },
+      tech: {
+        loadBalancer: "Đặt Load Balancer vào đây",
+        instance: "Đặt thêm một EC2 instance vào đây",
+      },
     },
-    lowTrafficHint: {
-      nontech: "Khách đang ít, hai bếp vẫn làm kịp nên quán chưa cần thêm bếp. Kéo lượng khách lên cao hơn nữa xem.",
-      tech: "Traffic còn thấp: metric chưa vượt mục tiêu nên Auto Scaling chưa thêm instance. Đẩy traffic lên cao hơn nữa xem.",
-    },
-    next: "Chương tiếp theo",
   },
 };

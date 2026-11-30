@@ -1,17 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { ScalingChapter } from "@/chapters/scaling/ScalingChapter";
+import { chapterRegistry } from "@/chapters/registry";
 import { siteContent } from "@/content/vi/site";
 import { useProgress } from "@/lib/ProgressProvider";
+import type { ChapterSlug } from "@/lib/types";
 
-export function ChapterView() {
+export function ChapterView({ slug }: { slug: ChapterSlug }) {
   const { progress, hydrated } = useProgress();
+  const Chapter = chapterRegistry[slug];
 
-  // ScalingChapter reads initialLens once on mount, so it must wait for the saved track to arrive.
+  // Chapters read initialLens once on mount, so they must wait for the saved track to arrive.
   if (!hydrated) {
-    return <div aria-hidden className="mx-auto my-8 min-h-[70dvh] w-full max-w-4xl animate-pulse rounded-2xl bg-surface" />;
+    return <div aria-hidden className="mx-auto my-8 min-h-[70dvh] w-full max-w-4xl rounded-2xl bg-surface motion-safe:animate-pulse" />;
   }
+  if (!Chapter) return null;
 
   return (
     <>
@@ -22,7 +25,7 @@ export function ChapterView() {
           </Link>
         </div>
       )}
-      <ScalingChapter initialLens={progress.track ?? "nontech"} />
+      <Chapter initialLens={progress.track ?? "nontech"} />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { TIME_SCALE } from "@/sim/scaling/constants";
+import { TIME_SCALE } from "@/lib/simClock";
 
 export function SpeedBadge() {
   return (

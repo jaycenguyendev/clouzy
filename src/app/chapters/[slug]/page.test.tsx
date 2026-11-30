@@ -16,7 +16,7 @@ describe("chapter route", () => {
   it("chapter without track defaults to nontech", async () => {
     render(
       <ProgressProvider storage={null}>
-        <ChapterView />
+        <ChapterView slug="scaling" />
       </ProgressProvider>,
     );
     const toggle = await screen.findByRole("switch");
@@ -34,7 +34,7 @@ describe("chapter route", () => {
     saveProgress({ track: "tech", completed: [] }, storage);
     render(
       <ProgressProvider storage={storage}>
-        <ChapterView />
+        <ChapterView slug="scaling" />
       </ProgressProvider>,
     );
     expect(await screen.findByRole("switch")).toHaveAttribute("aria-checked", "true");

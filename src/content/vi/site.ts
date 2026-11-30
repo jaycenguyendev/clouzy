@@ -26,5 +26,7 @@ export const siteContent = {
   },
   chapter: {
     chooseTrack: 'Chọn lối vào của bạn',
+    lensSwitch: 'Kiểu kỹ thuật',
+    next: 'Chương tiếp theo',
   },
 };
