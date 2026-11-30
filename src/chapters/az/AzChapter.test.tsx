@@ -81,6 +81,28 @@ describe('AzChapter', () => {
     expect(screen.getByText(C.success.tech)).toBeInTheDocument();
   });
 
+  it('spreading into AZ-c names AZ-c, never AZ-b, in failAgain and region copy', () => {
+    for (const lens of ['tech', 'nontech'] as const) {
+      const { unmount } = setup(lens);
+      press('fail', lens);
+      press('restore', lens);
+      place('i-1', 'c', lens);
+      expect(scene()).toHaveAttribute('data-instances', 'i-1:c,i-2:a');
+
+      const failAgain = screen.getByText(C.ui.zoneSteps[lens].failAgain('c'));
+      expect(failAgain).toHaveTextContent(C.ui.zoneName[lens].c);
+      expect(failAgain).not.toHaveTextContent(C.ui.zoneName[lens].b);
+      expect(screen.queryByText(C.steps[lens].failAgain)).toBeNull();
+
+      press('fail', lens);
+      const region = screen.getByText(C.ui.zoneSteps[lens].region('c'));
+      expect(region).toHaveTextContent(C.ui.zoneName[lens].c);
+      expect(region).not.toHaveTextContent(C.ui.zoneName[lens].b);
+      expect(screen.queryByText(C.steps[lens].region)).toBeNull();
+      unmount();
+    }
+  });
+
   it('hint when instances are still in one zone', () => {
     setup('nontech');
     expect(hint()).toBeNull();

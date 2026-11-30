@@ -123,6 +123,18 @@ describe("rds content", () => {
     }
   });
 
+  it("standby-not-readable claim is scoped to a Multi-AZ DB instance deployment", () => {
+    const para = rdsContent.explanation.tech[2];
+    expect(para).toMatch(/Multi-AZ DB instance[^.]*một standby[^.]*không dùng để đọc/);
+    expect(para).toMatch(/Multi-AZ DB cluster[^.]*đọc được/);
+    expect(rdsContent.sources).toContain("https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html");
+  });
+
+  it("Auto Scaling terminating instead of stopping is a default and is sourced", () => {
+    expect(allCopy("tech")).toMatch(/Auto Scaling mặc định[^.]{0,40}terminate/);
+    expect(rdsContent.sources).toContain("https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html");
+  });
+
   it("quiz correct options exist and are not always first", () => {
     expect(rdsContent.quiz.length).toBeGreaterThan(0);
     for (const q of rdsContent.quiz) expect(q.options.map((o) => o.id)).toContain(q.correctId);

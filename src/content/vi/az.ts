@@ -1,3 +1,4 @@
+import type { ZoneId } from "@/sim/az/types";
 import type { AzContent } from "../types";
 
 const ZONE_NAME = {
@@ -17,6 +18,21 @@ const instanceName = {
   tech: (id: string) => id,
 };
 
+const zoneSteps = {
+  nontech: {
+    failAgain: (zone: ZoneId) =>
+      `Một bếp ở ${ZONE_NAME.nontech.a}, một bếp ở ${ZONE_NAME.nontech[zone]}. Bấm “${ACTIONS.nontech.fail}” lần nữa.`,
+    region: (zone: ZoneId) =>
+      `Quán vẫn bán nhờ bếp ở ${ZONE_NAME.nontech[zone]}, nhưng chỉ còn một bếp nên phục vụ được 20 trên 30 khách mỗi lượt. Bên dưới là vài thành phố có thể mở thêm quán. Xem xong bấm “${ACK.nontech}”.`,
+  },
+  tech: {
+    failAgain: (zone: ZoneId) =>
+      `Một instance ở ${ZONE_NAME.tech.a}, một ở ${ZONE_NAME.tech[zone]}. Bấm “${ACTIONS.tech.fail}” lần nữa.`,
+    region: (zone: ZoneId) =>
+      `App vẫn chạy nhờ instance ở ${ZONE_NAME.tech[zone]}, nhưng chỉ còn một instance nên phục vụ 20 trên 30 request/giây. Nếu dùng Auto Scaling trên nhiều AZ, nó có thể launch instance mới ở AZ còn sống để bù. Bên dưới là vài Region trên thế giới. Xem xong bấm “${ACK.tech}”.`,
+  },
+};
+
 export const azContent: AzContent = {
   hook: {
     nontech:
@@ -27,15 +43,15 @@ export const azContent: AzContent = {
     nontech: {
       concentrated: `Hai bếp đều ở ${ZONE_NAME.nontech.a}. Bấm “${ACTIONS.nontech.fail}” xem quán ra sao, rồi bấm “${ACTIONS.nontech.restore}”.`,
       spread: `Giờ chia bếp ra hai toà. Chạm “${instanceName.nontech("i-2")}” rồi chạm ô trống trong ${ZONE_NAME.nontech.b} (hoặc kéo “${instanceName.nontech("i-2")}” thả vào ô đó).`,
-      failAgain: `Một bếp ở ${ZONE_NAME.nontech.a}, một bếp ở ${ZONE_NAME.nontech.b}. Bấm “${ACTIONS.nontech.fail}” lần nữa.`,
-      region: `Quán vẫn bán nhờ bếp ở ${ZONE_NAME.nontech.b}, nhưng chỉ còn một bếp nên phục vụ được 20 trên 30 khách mỗi lượt. Bên dưới là vài thành phố có thể mở thêm quán. Xem xong bấm “${ACK.nontech}”.`,
+      failAgain: zoneSteps.nontech.failAgain("b"),
+      region: zoneSteps.nontech.region("b"),
       done: "Bếp nằm ở nhiều toà: một toà cúp điện, quán vẫn mở cửa.",
     },
     tech: {
       concentrated: `Hai instance đều nằm trong ${ZONE_NAME.tech.a}. Bấm “${ACTIONS.tech.fail}” xem app ra sao, rồi bấm “${ACTIONS.tech.restore}”.`,
       spread: `Giờ trải instance ra hai AZ. Chạm “${instanceName.tech("i-2")}” rồi chạm ô trống trong ${ZONE_NAME.tech.b} (hoặc kéo “${instanceName.tech("i-2")}” thả vào ô đó).`,
-      failAgain: `Một instance ở ${ZONE_NAME.tech.a}, một ở ${ZONE_NAME.tech.b}. Bấm “${ACTIONS.tech.fail}” lần nữa.`,
-      region: `App vẫn chạy nhờ instance ở ${ZONE_NAME.tech.b}, nhưng chỉ còn một instance nên phục vụ 20 trên 30 request/giây. Nếu dùng Auto Scaling trên nhiều AZ, nó có thể launch instance mới ở AZ còn sống để bù. Bên dưới là vài Region trên thế giới. Xem xong bấm “${ACK.tech}”.`,
+      failAgain: zoneSteps.tech.failAgain("b"),
+      region: zoneSteps.tech.region("b"),
       done: "App chạy trên nhiều AZ: một AZ sập, load balancer vẫn gửi request tới instance còn khoẻ.",
     },
   },
@@ -180,6 +196,7 @@ export const azContent: AzContent = {
       tech: { a: "Ô trống trong AZ-a", b: "Ô trống trong AZ-b", c: "Ô trống trong AZ-c" },
     },
     zoneName: ZONE_NAME,
+    zoneSteps,
     instanceName,
     zoneDown: { nontech: "Cúp điện", tech: "down" },
     regionName: { nontech: "Một thành phố", tech: "Region ap-southeast-1" },

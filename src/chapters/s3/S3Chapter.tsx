@@ -76,7 +76,7 @@ function BucketOverlay({
         role="button"
         tabIndex={0}
         aria-label={C.ui.bucketTarget[lens]}
-        className="cursor-pointer outline-none"
+        className="group cursor-pointer outline-none"
         style={{ pointerEvents: 'auto' }}
         onClick={onActivate}
         onKeyDown={(e) => {
@@ -86,6 +86,17 @@ function BucketOverlay({
           }
         }}
       >
+        <rect
+          data-part="focus-ring"
+          x={bucket.x + art.left - 14}
+          y={bucket.y + art.top - 22}
+          width={art.right - art.left + 28}
+          height={art.bottom - art.top + 36}
+          rx={22}
+          fill="none"
+          className="stroke-glow opacity-0 group-focus-visible:opacity-100"
+          strokeWidth={3}
+        />
         <motion.rect
           x={bucket.x + art.left - 8}
           y={bucket.y + art.top - 16}
@@ -110,6 +121,7 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
   const [sent, setSent] = useState<string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [getCount, setGetCount] = useState(0);
+  const [emptyTap, setEmptyTap] = useState(false);
   const orientation: Orientation = useMediaQuery('(max-width: 639px)') ? 'tall' : 'wide';
 
   const count = engine.objectCount(state);
@@ -120,10 +132,16 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
 
   const place = (fileId: string, slotId: string) => {
     setSelected(null);
+    setEmptyTap(false);
     const file = FILES.find((f) => f.id === fileId);
     if (slotId !== BUCKET_SLOT || !file || sent.includes(fileId)) return;
     setState((s) => engine.putObject(s, file));
     setSent((ids) => [...ids, fileId]);
+  };
+
+  const selectFile = (fileId: string | null) => {
+    setSelected(fileId);
+    setEmptyTap(false);
   };
 
   const retrieve = (key: string) => {
@@ -148,13 +166,13 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
       lens={lens}
       onLensChange={setLens}
       stepText={C.steps[lens][step]}
-      hint={step === 'upload' && count === 1 ? C.hints[lens].upload : null}
+      hint={emptyTap ? C.ui.pickFileFirst[lens] : step === 'upload' && count === 1 ? C.hints[lens].upload : null}
       success={step === 'done' ? C.success[lens] : null}
     >
       {paletteItems.length > 0 && (
         <div className="flex min-w-0 flex-col gap-2">
           <span className="text-sm text-muted">{C.ui.trayLabel[lens]}</span>
-          <Palette items={paletteItems} lens={lens} selected={selected} onSelect={setSelected} onDrop={place} />
+          <Palette items={paletteItems} lens={lens} selected={selected} onSelect={selectFile} onDrop={place} />
         </div>
       )}
 
@@ -176,7 +194,7 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
           lens={lens}
           viewBox={SCENE_VIEWBOX[orientation]}
           selected={selected !== null}
-          onActivate={() => selected && place(selected, BUCKET_SLOT)}
+          onActivate={() => (selected ? place(selected, BUCKET_SLOT) : setEmptyTap(paletteItems.length > 0))}
           retrieval={retrieval}
         />
       </div>

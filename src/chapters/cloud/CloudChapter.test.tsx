@@ -93,6 +93,19 @@ describe('CloudChapter', () => {
     expect(screen.getByText(C.steps.tech.busy)).toBeInTheDocument();
   });
 
+  it('hints show whenever demand is on the wrong side of the target, once moved in that step', () => {
+    setup();
+    setDemand(80);
+    expect(screen.getByText(C.hints.tech.quiet!)).toBeInTheDocument();
+    setDemand(30);
+    expect(screen.getByText(C.hints.tech.quiet!)).toBeInTheDocument();
+    setDemand(10);
+    expect(screen.getByText(C.steps.tech.busy)).toBeInTheDocument();
+    expect(screen.queryByText(C.hints.tech.busy!)).toBeNull();
+    setDemand(40);
+    expect(screen.getByText(C.hints.tech.busy!)).toBeInTheDocument();
+  });
+
   it('stays done after dragging demand back down', () => {
     const { run } = setup();
     playToDone(run);

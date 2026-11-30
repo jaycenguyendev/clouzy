@@ -22,8 +22,6 @@ import { createCloudSkins } from './skins';
 
 const SCENE_VIEWBOX: Record<Orientation, string> = { wide: '0 8 800 452', tall: '0 12 400 412' };
 const SIDES: CloudSide[] = ['onprem', 'cloud'];
-const HINT_FROM_DEMAND = 50;
-const QUIET_HINT_BELOW_DEMAND = 30;
 const TRAVEL_SEC = 1.4;
 
 function titlePosition(side: CloudSide, orientation: Orientation) {
@@ -101,6 +99,7 @@ function FlowOverlay({
 export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; scheduler?: Scheduler }) {
   const [lens, setLens] = useState<Lens>(initialLens);
   const [finished, setFinished] = useState(false);
+  const [movedInStep, setMovedInStep] = useState<CloudStep | null>(null);
   const [state, update] = useSimLoop(engine.createInitialState, engine.tick, { scheduler });
   const orientation: Orientation = useMediaQuery('(max-width: 639px)') ? 'tall' : 'wide';
 
@@ -112,8 +111,9 @@ export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; sc
   const model = useMemo(() => withEdgeOrientation(layoutCloud(state, step, orientation)), [state, step, orientation]);
   const skins = useMemo(() => createCloudSkins({ onprem: state.onprem, cloud: state.cloud }), [state.onprem, state.cloud]);
 
-  const needsLessDemand = step === 'quiet' && state.demand > LOW_DEMAND && state.demand < QUIET_HINT_BELOW_DEMAND;
-  const needsMoreDemand = step === 'busy' && state.demand >= HINT_FROM_DEMAND && state.demand < HIGH_DEMAND;
+  const movedHere = movedInStep === step;
+  const needsLessDemand = movedHere && step === 'quiet' && state.demand > LOW_DEMAND;
+  const needsMoreDemand = movedHere && step === 'busy' && state.demand < HIGH_DEMAND;
   const adjusting = state.adjustSince !== null;
   const maxCost = Math.max(state.cost.onprem, state.cost.cloud, 1);
   const viewBox = SCENE_VIEWBOX[orientation];
@@ -150,7 +150,10 @@ export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; sc
           max={MAX_DEMAND}
           step={1}
           value={state.demand}
-          onChange={(e) => update((s) => engine.setDemand(s, Number(e.target.value)))}
+          onChange={(e) => {
+            setMovedInStep(step);
+            update((s) => engine.setDemand(s, Number(e.target.value)));
+          }}
           className={lens === 'tech' ? 'accent-tech' : 'accent-nontech'}
         />
       </label>

@@ -98,6 +98,10 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
     else setAttempt('emptySlot');
   };
 
+  const spreadZone = sim.instances.find((i) => i.zone !== 'a')?.zone;
+  const stepText =
+    (step === 'failAgain' || step === 'region') && spreadZone ? C.ui.zoneSteps[lens][step](spreadZone) : C.steps[lens][step];
+
   const hints = C.ui.hints[lens];
   const hint =
     step === 'concentrated' && sim.seen.outage && !sim.zonesUp.a
@@ -120,7 +124,7 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
     <ChapterFrame
       lens={lens}
       onLensChange={setLens}
-      stepText={C.steps[lens][step]}
+      stepText={stepText}
       hint={hint}
       success={step === 'done' ? C.success[lens] : null}
     >

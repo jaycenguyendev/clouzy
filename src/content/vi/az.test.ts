@@ -71,6 +71,17 @@ describe("az content", () => {
     }
   });
 
+  it("failAgain and region copy name the zone the learner spread into", () => {
+    for (const lens of LENSES) {
+      for (const step of ["failAgain", "region"] as const) {
+        const copy = azContent.ui.zoneSteps[lens][step];
+        expect(copy("c")).toContain(azContent.ui.zoneName[lens].c);
+        expect(copy("c")).not.toContain(azContent.ui.zoneName[lens].b);
+        expect(copy("b")).toBe(azContent.steps[lens][step]);
+      }
+    }
+  });
+
   it("tech copy never calls an AZ a single data center", () => {
     const text = allCopy("tech");
     expect(text).not.toMatch(/một data center duy nhất|một trung tâm dữ liệu duy nhất/i);

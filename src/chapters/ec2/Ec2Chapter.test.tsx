@@ -169,14 +169,37 @@ describe('Ec2Chapter', () => {
     press(C.ui.actions.tech.launch);
     run(LAUNCH_SEC + 3);
     press(C.ui.actions.tech.stop);
-    expect(screen.getByText(C.steps.tech.resize)).toBeInTheDocument();
+    expect(screen.getByText(C.ui.resizeNeutral.tech)).toBeInTheDocument();
     run(STOP_SEC + 3);
     pick('m5.xlarge');
     press(C.ui.actions.tech.start);
-    expect(screen.getByText(C.steps.tech.resize)).toBeInTheDocument();
+    expect(screen.getByText(C.ui.resizeNeutral.tech)).toBeInTheDocument();
     run(LAUNCH_SEC + 3);
     setTraffic(GOAL_RPS);
     expect(screen.getByText(C.success.tech)).toBeInTheDocument();
+  });
+
+  it('stopping at low traffic before any overload never claims requests are dropping', () => {
+    for (const lens of ['tech', 'nontech'] as const) {
+      const { run, unmount } = setup(lens);
+      press(C.ui.actions[lens].launch);
+      run(LAUNCH_SEC + 3);
+      setTraffic(10);
+      press(C.ui.actions[lens].stop);
+      expect(screen.queryByText(C.steps[lens].resize)).toBeNull();
+      expect(screen.getByText(C.ui.resizeNeutral[lens])).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it('resize copy names dropped requests once overloaded at goal traffic', () => {
+    const { run } = setup();
+    press(C.ui.actions.tech.launch);
+    run(LAUNCH_SEC + 3);
+    setTraffic(GOAL_RPS);
+    expect(screen.getByText(C.steps.tech.resize)).toBeInTheDocument();
+    press(C.ui.actions.tech.stop);
+    expect(screen.getByText(C.steps.tech.resize)).toBeInTheDocument();
   });
 
   it('buttons follow status', () => {

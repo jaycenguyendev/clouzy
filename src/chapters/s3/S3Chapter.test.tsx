@@ -63,6 +63,31 @@ describe('S3Chapter', () => {
     expect(screen.queryByText(C.success.tech)).toBeNull();
   });
 
+  it('tapping or pressing Enter on the bucket with no file selected asks to pick a file first', () => {
+    for (const lens of ['tech', 'nontech'] as const) {
+      const { unmount } = setup(lens);
+      expect(screen.queryByText(C.ui.pickFileFirst[lens])).toBeNull();
+      fireEvent.click(bucket(lens));
+      expect(screen.getByText(C.ui.pickFileFirst[lens])).toBeInTheDocument();
+      fireEvent.click(fileButton('photo', lens));
+      expect(screen.queryByText(C.ui.pickFileFirst[lens])).toBeNull();
+      fireEvent.click(bucket(lens));
+      expect(tickets()).toHaveLength(1);
+      expect(screen.queryByText(C.ui.pickFileFirst[lens])).toBeNull();
+      fireEvent.keyDown(bucket(lens), { key: 'Enter' });
+      expect(screen.getByText(C.ui.pickFileFirst[lens])).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it('bucket drop target has a focus-visible ring', () => {
+    setup();
+    const ring = bucket().querySelector('[data-part="focus-ring"]');
+    expect(ring).not.toBeNull();
+    expect(bucket()).toHaveClass('group');
+    expect(ring).toHaveClass('opacity-0', 'group-focus-visible:opacity-100');
+  });
+
   it('hint after one upload', () => {
     setup();
     expect(screen.queryByText(C.hints.tech.upload!)).toBeNull();

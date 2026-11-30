@@ -202,6 +202,10 @@ export const ec2Content: Ec2Content = {
       tech: (t, c) =>
         `Type này chỉ chịu được ${c} req/s, traffic đang là ${t}. Bấm Stop, chọn type lớn hơn rồi Start${c >= GOAL_RPS ? `, hoặc kéo traffic về ${c} trở xuống` : ""}.`,
     },
+    resizeNeutral: {
+      nontech: `Muốn đổi cỡ bếp thì phải đóng bếp trước: bấm “Đóng bếp”, chờ đóng xong, chọn cỡ bếp rồi bấm “Mở lại bếp”. Mục tiêu vẫn là nấu kịp cho ${GOAL_RPS} khách trở lên.`,
+      tech: `Muốn đổi instance type thì phải dừng instance trước: bấm Stop, chờ sang stopped, chọn type rồi bấm Start. Mục tiêu vẫn là phục vụ hết traffic từ ${GOAL_RPS} req/s trở lên.`,
+    },
     pickBigger: {
       nontech: "Cỡ bếp đang chọn vẫn không nấu kịp cho chừng ấy khách. Khi bếp đã đóng xong, chọn bếp lớn hơn rồi mới mở lại.",
       tech: "Type đang chọn vẫn không chịu nổi traffic này. Khi instance đã stopped, chọn type lớn hơn rồi mới bấm Start.",

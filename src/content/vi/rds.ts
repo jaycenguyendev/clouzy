@@ -46,9 +46,9 @@ export const rdsContent: RdsContent = {
       "Thuê người giữ sổ chung chuyên nghiệp thì họ lo luôn việc sao lưu sổ và sửa chữa. Nếu bạn muốn (tuỳ chọn), họ giữ thêm một cuốn sổ dự phòng ở toà nhà khác, luôn chép giống hệt cuốn chính: cuốn chính có chuyện thì họ tự chuyển sang cuốn dự phòng.",
     ],
     tech: [
-      "Dữ liệu chỉ ghi trên một instance thì server khác không đọc được. Khi instance bị terminate, root EBS volume tạo lúc launch mặc định bị xoá theo (thuộc tính DeleteOnTermination), còn dữ liệu trên instance store bị xoá khi instance stop hoặc terminate. Stop một instance chạy bằng EBS thì dữ liệu trên EBS vẫn còn, nhưng Auto Scaling bỏ bớt instance bằng cách terminate chứ không stop.",
+      "Dữ liệu chỉ ghi trên một instance thì server khác không đọc được. Khi instance bị terminate, root EBS volume tạo lúc launch mặc định bị xoá theo (thuộc tính DeleteOnTermination), còn dữ liệu trên instance store bị xoá khi instance stop hoặc terminate. Stop một instance chạy bằng EBS thì dữ liệu trên EBS vẫn còn, nhưng Auto Scaling mặc định bỏ bớt hoặc thay instance bằng cách terminate chứ không stop.",
       "Vì vậy app server nên stateless: không giữ dữ liệu cần lâu dài trên chính nó. Khi đó Auto Scaling thêm instance, hoặc thay instance hỏng bằng instance mới, lúc nào cũng được, và request vào server nào cũng xử lý được vì mọi server cùng đọc ghi một database chung.",
-      "Amazon RDS là dịch vụ database quan hệ được quản lý: RDS lo backup (có backup tự động), vá phần mềm database, tự phát hiện lỗi và khôi phục. Multi-AZ là tuỳ chọn: bật lên thì RDS giữ một standby đồng bộ ở Availability Zone khác và tự failover sang standby khi primary gặp sự cố. Standby chỉ để dự phòng, không dùng để đọc dữ liệu.",
+      "Amazon RDS là dịch vụ database quan hệ được quản lý: RDS lo backup (có backup tự động), vá phần mềm database, tự phát hiện lỗi và khôi phục. Multi-AZ là tuỳ chọn: với Multi-AZ DB instance deployment, RDS giữ một standby đồng bộ ở Availability Zone khác và tự failover sang standby khi primary gặp sự cố; standby này chỉ để dự phòng, không dùng để đọc dữ liệu. Còn Multi-AZ DB cluster deployment có hai standby, và các standby đó vừa để failover vừa đọc được.",
     ],
   },
   quiz: [
@@ -133,6 +133,7 @@ export const rdsContent: RdsContent = {
   ],
   sources: [
     "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
     "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
     "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html",
     "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html",
@@ -140,6 +141,7 @@ export const rdsContent: RdsContent = {
     "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html",
     "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html",
     "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
     "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_stateless.html",
   ],
   success: {

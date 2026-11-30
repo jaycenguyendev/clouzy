@@ -137,6 +137,7 @@ export const s3Content: S3Content = {
     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html",
     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html",
   ],
   success: {
     nontech: "Bạn đã gửi đồ, nhận vé và lấy lại đúng món!",
@@ -176,6 +177,10 @@ export const s3Content: S3Content = {
     retrieve: { nontech: (name) => `Lấy lại ${name}`, tech: (key) => `GET ${key}` },
     retrieved: { nontech: (name) => `Kho đã trả lại: ${name}`, tech: (key) => `Đã GET object ${key} về máy bạn` },
     retrieveButton: { nontech: "Lấy lại", tech: "GET" },
+    pickFileFirst: {
+      nontech: "Bạn chưa chọn món đồ. Chọn một món đồ trước rồi chạm kho, hoặc kéo món đồ thả vào kho.",
+      tech: "Bạn chưa chọn file. Chọn một file trước rồi chạm bucket, hoặc kéo file thả vào bucket.",
+    },
     lockedTickets: { nontech: "Gửi đủ 2 món khác tên rồi mới lấy lại.", tech: "Upload đủ 2 object khác key rồi mới GET." },
   },
 };

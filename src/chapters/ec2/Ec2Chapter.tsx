@@ -101,6 +101,7 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
   const [lens, setLens] = useState<Lens>(initialLens);
   const [finished, setFinished] = useState(false);
   const [resizeReached, setResizeReached] = useState(false);
+  const [overloadSeen, setOverloadSeen] = useState(false);
   const [state, update] = useSimLoop(engine.createInitialState, engine.tick, { scheduler });
   const orientation: Orientation = useMediaQuery('(max-width: 639px)') ? 'tall' : 'wide';
 
@@ -109,6 +110,7 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
   // and the pending after Start would fall back to the launch copy.
   const enteredResize = overloadedAtGoal || state.status === 'stopping' || state.status === 'stopped';
   if (!resizeReached && enteredResize) setResizeReached(true);
+  if (!overloadSeen && overloadedAtGoal) setOverloadSeen(true);
   if (!finished && engine.goalMet(state)) setFinished(true);
 
   const step: Ec2Step = finished
@@ -147,7 +149,7 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
     <ChapterFrame
       lens={lens}
       onLensChange={setLens}
-      stepText={C.steps[lens][step]}
+      stepText={step === 'resize' && !overloadSeen && !overloadedAtGoal ? C.ui.resizeNeutral[lens] : C.steps[lens][step]}
       hint={hintFor(state, step, lens)}
       success={success}
       showSpeed

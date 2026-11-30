@@ -87,6 +87,7 @@ export interface Ec2Content extends BaseChapterContent<Ec2Step> {
     remaining: PerLens<(sec: number) => string>;
     needBigger: PerLens<(traffic: number, capacity: number) => string>;
     pickBigger: PerLens<string>;
+    resizeNeutral: PerLens<string>;
     tooMuchTraffic: PerLens<(maxCapacity: number) => string>;
     oversized: PerLens<string>;
   };
@@ -111,6 +112,7 @@ export interface S3Content extends BaseChapterContent<S3Step> {
     retrieved: PerLens<(name: string) => string>;
     lockedTickets: PerLens<string>;
     retrieveButton: PerLens<string>;
+    pickFileFirst: PerLens<string>;
   };
 }
 
@@ -164,6 +166,7 @@ export interface AzContent extends BaseChapterContent<AzStep> {
     goals: PerLens<[string, string]>;
     slotLabel: PerLens<Record<ZoneId, string>>;
     zoneName: PerLens<Record<ZoneId, string>>;
+    zoneSteps: PerLens<Record<"failAgain" | "region", (zone: ZoneId) => string>>;
     instanceName: PerLens<(id: string) => string>;
     zoneDown: PerLens<string>;
     regionName: PerLens<string>;

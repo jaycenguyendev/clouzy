@@ -22,6 +22,7 @@ function uiText(lens: "nontech" | "tech"): string[] {
     ui.retrieved[lens]("menu.pdf"),
     ui.lockedTickets[lens],
     ui.retrieveButton[lens],
+    ui.pickFileFirst[lens],
   ];
 }
 
@@ -115,6 +116,15 @@ describe("s3 content", () => {
     ]) {
       expect(s3Content.sources).toContain(url);
     }
+  });
+
+  it("pick-file-first hint names the target in both lenses", () => {
+    expect(s3Content.ui.pickFileFirst.nontech).toMatch(/chọn[^.]*kho/i);
+    expect(s3Content.ui.pickFileFirst.tech).toMatch(/chọn[^.]*bucket/i);
+  });
+
+  it("sources include the AWS page on uploading to an existing key", () => {
+    expect(s3Content.sources).toContain("https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html");
   });
 
   it("quiz correct options exist and are not always first", () => {
