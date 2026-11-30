@@ -7,7 +7,7 @@ import type {
 } from "@/scene/types";
 import type { RdsState } from "./types";
 
-export type RdsStep = "local" | "replace" | "database" | "done";
+export type RdsStep = "local" | "placeDb" | "shared" | "done";
 
 const FRAMES = {
   wide: {
@@ -84,7 +84,7 @@ export function layoutRds(
         active: true,
       });
     }
-  } else if (step === "database") {
+  } else if (step === "placeDb") {
     nodes.push({
       id: "slot-database",
       kind: "slot",

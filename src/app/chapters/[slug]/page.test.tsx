@@ -9,7 +9,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePat
 
 describe("chapter route", () => {
   it("generateStaticParams returns only the available chapters", () => {
-    expect(generateStaticParams()).toEqual([{ slug: "cloud" }, { slug: "ec2" }, { slug: "s3" }, { slug: "scaling" }]);
+    expect(generateStaticParams()).toEqual([{ slug: "cloud" }, { slug: "ec2" }, { slug: "s3" }, { slug: "rds" }, { slug: "scaling" }]);
     expect(dynamicParams).toBe(false);
   });
 

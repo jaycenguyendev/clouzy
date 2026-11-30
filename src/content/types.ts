@@ -3,6 +3,7 @@ import type { InstanceType } from "@/sim/ec2/constants";
 import type { Ec2Step } from "@/sim/ec2/layout";
 import type { Ec2Status } from "@/sim/ec2/types";
 import type { ScalingStep } from "@/sim/scaling/layout";
+import type { RdsStep } from "@/sim/rds/layout";
 import type { S3Step } from "@/sim/s3/layout";
 import type { S3File } from "@/sim/s3/types";
 
@@ -108,5 +109,37 @@ export interface S3Content extends BaseChapterContent<S3Step> {
     retrieved: PerLens<(name: string) => string>;
     lockedTickets: PerLens<string>;
     retrieveButton: PerLens<string>;
+  };
+}
+
+export type { RdsStep } from "@/sim/rds/layout";
+
+export type RdsAction = "order" | "lookup" | "replace";
+
+export type RdsSlot = "A" | "B";
+
+export interface RdsContent extends BaseChapterContent<RdsStep> {
+  ui: {
+    actions: PerLens<Record<RdsAction, string>>;
+    next: PerLens<Record<"local" | "shared", Record<RdsAction, string>>>;
+    goals: PerLens<Record<"local" | "shared", [string, string]>>;
+    trayLabel: PerLens<string>;
+    paletteLabel: PerLens<string>;
+    slotLabel: PerLens<string>;
+    clients: PerLens<string>;
+    serverName: PerLens<(slot: RdsSlot, generation: number) => string>;
+    localBook: PerLens<(count: number) => string>;
+    stateless: PerLens<string>;
+    databaseName: PerLens<string>;
+    databaseBook: PerLens<(count: number) => string>;
+    standby: PerLens<[string, string]>;
+    orderName: PerLens<(orderId: string) => string>;
+    event: {
+      placed: PerLens<(server: string, order: string, shared: boolean) => string>;
+      found: PerLens<(server: string, order: string) => string>;
+      missing: PerLens<(server: string, order: string) => string>;
+      replaced: PerLens<(oldServer: string, newServer: string, lost: number) => string>;
+      moved: PerLens<(count: number) => string>;
+    };
   };
 }

@@ -6,7 +6,7 @@ describe("layoutRds", () => {
   it("tall fits frame", () => {
     const base = placeOrder(createInitialState(), "A");
     for (const s of [base, moveToDatabase(base)]) {
-      const m = layoutRds(s, "database", "tall");
+      const m = layoutRds(s, "placeDb", "tall");
       expect(m.width).toBeLessThanOrEqual(400);
       for (const n of m.nodes) {
         expect(n.x).toBeGreaterThanOrEqual(40);
@@ -19,12 +19,12 @@ describe("layoutRds", () => {
 
   it("database slot only before move", () => {
     const s = createInitialState();
-    const before = layoutRds(s, "database", "wide");
+    const before = layoutRds(s, "placeDb", "wide");
     expect(before.nodes.find((n) => n.kind === "slot")).toMatchObject({
       slotFor: "database",
     });
     expect(before.nodes.some((n) => n.kind === "database")).toBe(false);
-    const after = layoutRds(moveToDatabase(s), "database", "wide");
+    const after = layoutRds(moveToDatabase(s), "placeDb", "wide");
     expect(after.nodes.some((n) => n.kind === "slot")).toBe(false);
     expect(after.nodes.some((n) => n.kind === "database")).toBe(true);
     expect(

@@ -45,8 +45,9 @@ describe("JourneyMap", () => {
     expect(within(stopFor("scaling")).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/chapters\/scaling\/?$/));
     expect(within(stopFor("ec2")).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/chapters\/ec2\/?$/));
     expect(within(stopFor("s3")).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/chapters\/s3\/?$/));
-    expect(within(stopFor("rds")).queryByRole("link")).toBeNull();
-    expect(stopFor("rds")).toHaveTextContent(siteContent.journey.comingSoon);
+    expect(within(stopFor("rds")).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/chapters\/rds\/?$/));
+    expect(within(stopFor("az")).queryByRole("link")).toBeNull();
+    expect(stopFor("az")).toHaveTextContent(siteContent.journey.comingSoon);
   });
 
   it("uses the saved track's lens for titles", async () => {
