@@ -4,12 +4,15 @@ import Link from "next/link";
 import type { ChapterMeta } from "@/content/types";
 import { chapters as allChapters } from "@/content/vi/chapters";
 import { siteContent } from "@/content/vi/site";
+import { summaryContent } from "@/content/vi/summary";
 import { useProgress } from "@/lib/ProgressProvider";
+import { CHAPTER_SLUGS } from "@/lib/types";
 
 export function JourneyMap({ chapters = allChapters }: { chapters?: ChapterMeta[] }) {
   const { progress, hydrated } = useProgress();
   const lens = progress.track ?? "nontech";
   const stops = [...chapters].sort((a, b) => a.order - b.order);
+  const allDone = CHAPTER_SLUGS.every((slug) => progress.completed.includes(slug));
 
   return (
     <main className="mx-auto w-full max-w-xl px-4 py-10">
@@ -77,6 +80,19 @@ export function JourneyMap({ chapters = allChapters }: { chapters?: ChapterMeta[
           );
         })}
       </ol>
+      {hydrated && (
+        <Link
+          href="/summary/"
+          data-emphasis={allDone}
+          className={`mt-8 block rounded-2xl p-4 text-center font-semibold motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 ${
+            allDone
+              ? "border-2 border-glow bg-surface text-glow shadow-[0_0_24px_2px_color-mix(in_srgb,var(--glow)_45%,transparent)]"
+              : "border border-surface-2 text-muted hover:text-text"
+          }`}
+        >
+          {summaryContent.journeyLink}
+        </Link>
+      )}
     </main>
   );
 }
