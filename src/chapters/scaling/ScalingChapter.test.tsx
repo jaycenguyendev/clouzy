@@ -1,0 +1,127 @@
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { scalingContent as C } from '@/content/vi/scaling';
+import { ProgressProvider, useProgress } from '@/lib/ProgressProvider';
+import { createManualScheduler } from '@/lib/scheduler';
+import { ScalingChapter } from './ScalingChapter';
+
+function CompletedProbe() {
+  const { progress } = useProgress();
+  return <output data-testid="completed">{progress.completed.join(',')}</output>;
+}
+
+function setup(lens: 'nontech' | 'tech' = 'tech') {
+  const scheduler = createManualScheduler();
+  const utils = render(
+    <ProgressProvider storage={null}>
+      <ScalingChapter initialLens={lens} scheduler={scheduler} />
+      <CompletedProbe />
+    </ProgressProvider>,
+  );
+  act(() => scheduler.advance(0));
+  const run = (simSeconds: number) => {
+    for (let t = 0; t < simSeconds; t += 3) act(() => scheduler.advance(100));
+  };
+  return { ...utils, scheduler, run };
+}
+
+const node = (id: string) => document.querySelector(`[data-node-id="${id}"]`);
+const slotButton = (id: string) => document.querySelector(`[data-node-id="${id}"] [role="button"]`)!;
+
+function raiseTraffic(value: number) {
+  fireEvent.change(screen.getByRole('slider'), { target: { value: String(value) } });
+}
+
+function placeLoadBalancer() {
+  raiseTraffic(50);
+  fireEvent.click(screen.getByRole('button', { name: C.ui.paletteLb.tech }));
+  fireEvent.click(slotButton('slot-lb'));
+}
+
+function placeSecondInstance() {
+  fireEvent.click(screen.getByRole('button', { name: C.ui.paletteInstance.tech }));
+  fireEvent.click(slotButton('slot-instance'));
+}
+
+describe('ScalingChapter', () => {
+  it('cannot skip steps', () => {
+    setup();
+    expect(screen.getByText(C.steps.tech.single)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: C.ui.paletteLb.tech })).toBeNull();
+    expect(screen.queryByRole('button', { name: C.ui.paletteInstance.tech })).toBeNull();
+    expect(screen.queryByRole('switch', { name: C.ui.autoScalingLabel.tech })).toBeNull();
+  });
+
+  it('dropping requests unlocks the load balancer step', () => {
+    setup();
+    raiseTraffic(50);
+    expect(screen.getByText(C.steps.tech.placeLb)).toBeInTheDocument();
+    raiseTraffic(5);
+    expect(screen.getByText(C.steps.tech.placeLb)).toBeInTheDocument();
+  });
+
+  it('tap-to-place', () => {
+    setup();
+    placeLoadBalancer();
+    expect(node('lb')).not.toBeNull();
+    expect(screen.getByText(C.steps.tech.addInstance)).toBeInTheDocument();
+  });
+
+  it('tap outside cancels', () => {
+    setup();
+    raiseTraffic(50);
+    fireEvent.click(screen.getByRole('button', { name: C.ui.paletteLb.tech }));
+    fireEvent.click(screen.getByTestId('scene-background'));
+    fireEvent.click(slotButton('slot-lb'));
+    expect(node('lb')).toBeNull();
+  });
+
+  it('tapping a slot without a selection does nothing', () => {
+    setup();
+    raiseTraffic(50);
+    fireEvent.click(slotButton('slot-lb'));
+    expect(node('lb')).toBeNull();
+  });
+
+  it('toggle mid-sim keeps sim state', () => {
+    const { run } = setup();
+    placeLoadBalancer();
+    placeSecondInstance();
+    fireEvent.click(screen.getByRole('switch', { name: C.ui.autoScalingLabel.tech }));
+    run(75);
+
+    const ids = () => Array.from(document.querySelectorAll('[data-node-id^="i-"]')).map((n) => n.getAttribute('data-node-id'));
+    const scene = () => screen.getByTestId('scaling-scene');
+    const idsBefore = ids();
+    const timeBefore = scene().getAttribute('data-sim-time');
+    const pendingBefore = scene().getAttribute('data-pending');
+    expect(Number(pendingBefore)).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole('switch', { name: C.ui.toggleLabel.tech }));
+
+    expect(screen.getByRole('switch', { name: C.ui.toggleLabel.nontech })).toHaveAttribute('aria-checked', 'false');
+    expect(ids()).toEqual(idsBefore);
+    expect(scene().getAttribute('data-sim-time')).toBe(timeBefore);
+    expect(scene().getAttribute('data-pending')).toBe(pendingBefore);
+    expect(screen.getByText(C.steps.nontech.autoscale)).toBeInTheDocument();
+  });
+
+  it('completing quiz marks chapter done', () => {
+    const { run } = setup();
+    placeLoadBalancer();
+    placeSecondInstance();
+    fireEvent.click(screen.getByRole('switch', { name: C.ui.autoScalingLabel.tech }));
+    run(250);
+
+    expect(screen.getByText(C.ui.success.tech)).toBeInTheDocument();
+    expect(screen.getByTestId('completed')).toHaveTextContent('');
+
+    for (const q of C.quiz) {
+      const correct = q.options.find((o) => o.id === q.correctId)!;
+      fireEvent.click(screen.getByRole('button', { name: correct.label.tech }));
+    }
+
+    expect(screen.getByTestId('completed')).toHaveTextContent('scaling');
+    expect(screen.getByRole('link', { name: C.ui.next })).toHaveAttribute('href', expect.stringMatching(/^\/journey\/?$/));
+  });
+});

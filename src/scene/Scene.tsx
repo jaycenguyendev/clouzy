@@ -19,6 +19,7 @@ interface SceneProps {
   selectedSlotKind?: SlotKind | null;
   onSlotActivate?(slotId: string): void;
   onBackgroundActivate?(): void;
+  viewBox?: string;
 }
 
 function Slot({
@@ -84,13 +85,16 @@ function LoadBar({ load }: { load: number }) {
   );
 }
 
-export function Scene({ model, lens, flow, selectedSlotKind = null, onSlotActivate, onBackgroundActivate }: SceneProps) {
+export function Scene({ model, lens, flow, selectedSlotKind = null, onSlotActivate, onBackgroundActivate, viewBox }: SceneProps) {
   const reduced = useReducedMotion() ?? false;
   const skin = skins[lens];
   const byId = new Map(model.nodes.map((n) => [n.id, n]));
 
   return (
-    <svg viewBox={`0 0 ${model.width} ${model.height}`} className="block h-auto w-full select-none touch-manipulation">
+    <svg
+      viewBox={viewBox ?? `0 0 ${model.width} ${model.height}`}
+      className="block h-auto w-full min-w-[600px] select-none touch-manipulation"
+    >
       <rect data-testid="scene-background" width={model.width} height={model.height} fill="transparent" onClick={onBackgroundActivate} />
 
       {model.edges.map((edge) => {
