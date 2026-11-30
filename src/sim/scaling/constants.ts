@@ -1,0 +1,11 @@
+export const INSTANCE_CAPACITY_RPS = 20;
+export const TARGET_UTILIZATION = 0.6;
+export const SCALE_OUT_DETECTION_SEC = 60;
+export const BOOT_AND_HEALTHCHECK_SEC = 120;
+export const SCALE_IN_DELAY_SEC = 300;
+export const DRAIN_SEC = 30;
+export const MIN_INSTANCES = 1;
+export const MAX_INSTANCES = 6;
+export const MAX_TRAFFIC_RPS = 120;
+export const TIME_SCALE = 30;
+export const MAX_FRAME_SIM_SEC = 3;
