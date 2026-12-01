@@ -48,7 +48,7 @@ describe("JourneyMap", () => {
     for (const chapter of chapters) {
       expect(within(stopFor(chapter.slug)).getByRole("link")).toHaveAttribute(
         "href",
-        expect.stringMatching(new RegExp(`^/chapters/${chapter.slug}/?$`)),
+        expect.stringMatching(new RegExp(`^/vi/chapters/${chapter.slug}/?$`)),
       );
       expect(stopFor(chapter.slug)).not.toHaveTextContent(siteContent.journey.comingSoon);
     }

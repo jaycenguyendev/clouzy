@@ -98,7 +98,7 @@ describe("SummaryDiagram", () => {
   it("journey links to the summary", async () => {
     const { unmount } = renderWith(<JourneyMap />, { track: "nontech", completed: ["cloud"] });
     const link = await screen.findByRole("link", { name: summaryContent.journeyLink });
-    expect(link).toHaveAttribute("href", expect.stringMatching(/^\/summary\/?$/));
+    expect(link).toHaveAttribute("href", expect.stringMatching(/^\/vi\/summary\/?$/));
     expect(link).toHaveAttribute("data-emphasis", "false");
     unmount();
 

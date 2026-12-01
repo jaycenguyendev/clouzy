@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { chapterRegistry } from "@/chapters/registry";
-import { useContent } from "@/lib/LocaleProvider";
+import { localePath } from "@/lib/locale";
+import { useContent, useLocale } from "@/lib/LocaleProvider";
 import { useProgress } from "@/lib/ProgressProvider";
 import type { ChapterSlug } from "@/lib/types";
 
 export function ChapterView({ slug }: { slug: ChapterSlug }) {
   const { site } = useContent();
+  const locale = useLocale();
   const { progress, hydrated } = useProgress();
   const Chapter = chapterRegistry[slug];
 
@@ -21,7 +23,7 @@ export function ChapterView({ slug }: { slug: ChapterSlug }) {
     <>
       {!progress.track && (
         <div className="mx-auto w-full max-w-4xl px-4 pt-4">
-          <Link href="/" className="text-sm text-glow underline decoration-dotted underline-offset-4">
+          <Link href={localePath(locale, "/")} className="text-sm text-glow underline decoration-dotted underline-offset-4">
             {site.chapter.chooseTrack}
           </Link>
         </div>

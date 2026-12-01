@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_LOCALE, localeFromPath, localePath, switchLocalePath } from './locale';
+import { CHAPTER_SLUGS } from './types';
 
 describe('localePath', () => {
   it('keeps English paths at the root', () => {
@@ -34,5 +35,13 @@ describe('switchLocalePath', () => {
   it('strips /vi when switching to English', () => {
     expect(switchLocalePath('/vi/summary/', 'en')).toBe('/summary/');
     expect(switchLocalePath('/vi', 'en')).toBe('/');
+  });
+});
+
+describe('switchLocalePath round-trips every route', () => {
+  const routes = ['/', '/journey/', '/summary/', ...CHAPTER_SLUGS.map((slug) => `/chapters/${slug}/`)];
+
+  it.each(routes)('%s', (path) => {
+    expect(switchLocalePath(switchLocalePath(path, 'vi'), 'en')).toBe(path);
   });
 });

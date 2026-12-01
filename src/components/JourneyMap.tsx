@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import type { ChapterMeta } from "@/content/types";
-import { useContent } from "@/lib/LocaleProvider";
+import { localePath } from "@/lib/locale";
+import { useContent, useLocale } from "@/lib/LocaleProvider";
 import { useProgress } from "@/lib/ProgressProvider";
 import { CHAPTER_SLUGS } from "@/lib/types";
 
 export function JourneyMap({ chapters }: { chapters?: ChapterMeta[] }) {
   const content = useContent();
   const { site } = content;
+  const locale = useLocale();
   const { progress, hydrated } = useProgress();
   const lens = progress.track ?? "nontech";
   const stops = [...(chapters ?? content.chapters)].sort((a, b) => a.order - b.order);
@@ -68,7 +70,7 @@ export function JourneyMap({ chapters }: { chapters?: ChapterMeta[] }) {
             <li key={chapter.slug} data-state={state}>
               {chapter.available ? (
                 <Link
-                  href={`/chapters/${chapter.slug}/`}
+                  href={localePath(locale, `/chapters/${chapter.slug}/`)}
                   className={`${rowClass} motion-safe:transition-transform motion-safe:hover:-translate-y-0.5`}
                 >
                   {body}
@@ -82,7 +84,7 @@ export function JourneyMap({ chapters }: { chapters?: ChapterMeta[] }) {
       </ol>
       {hydrated && (
         <Link
-          href="/summary/"
+          href={localePath(locale, "/summary/")}
           data-emphasis={allDone}
           className={`mt-8 block rounded-2xl p-4 text-center font-semibold motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 ${
             allDone

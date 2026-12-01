@@ -3,15 +3,19 @@ import { describe, expect, it, vi } from "vitest";
 import { siteContent } from "@/content/vi/site";
 import { ProgressProvider } from "@/lib/ProgressProvider";
 import { ChapterView } from "./ChapterView";
-import { dynamicParams, generateStaticParams } from "./page";
+import * as enPage from "@/app/(en)/chapters/[slug]/page";
+import * as viPage from "@/app/(vi)/vi/chapters/[slug]/page";
 import { ViLocale } from "@/test/ViLocale";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/chapters/scaling/" }));
 
 describe("chapter route", () => {
-  it("generateStaticParams returns only the available chapters", () => {
-    expect(generateStaticParams()).toEqual([{ slug: "cloud" }, { slug: "ec2" }, { slug: "s3" }, { slug: "rds" }, { slug: "scaling" }, { slug: "az" }]);
-    expect(dynamicParams).toBe(false);
+  it.each([
+    ["en", enPage],
+    ["vi", viPage],
+  ])("generateStaticParams returns only the available chapters in the %s tree", (_, page) => {
+    expect(page.generateStaticParams()).toEqual([{ slug: "cloud" }, { slug: "ec2" }, { slug: "s3" }, { slug: "rds" }, { slug: "scaling" }, { slug: "az" }]);
+    expect(page.dynamicParams).toBe(false);
   });
 
   it("chapter without track defaults to nontech", async () => {
@@ -23,7 +27,7 @@ describe("chapter route", () => {
     );
     const toggle = await screen.findByRole("switch");
     expect(toggle).toHaveAttribute("aria-checked", "false");
-    expect(screen.getByRole("link", { name: siteContent.chapter.chooseTrack })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: siteContent.chapter.chooseTrack })).toHaveAttribute("href", "/vi/");
   });
 
   it("starts in the saved track's lens", async () => {

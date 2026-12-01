@@ -24,6 +24,8 @@ export interface SiteContent {
   journey: { heading: string; comingSoon: string };
   header: { changeTrack: string };
   chapter: { chooseTrack: string; lensSwitch: string; next: string };
+  viBanner: { text: string; dismiss: string };
+  notFound: { title: string; body: string; home: string; vietnamese: string };
 }
 
 export interface NodeLabels {

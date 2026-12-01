@@ -4,7 +4,8 @@ import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useContent } from "@/lib/LocaleProvider";
+import { localePath } from "@/lib/locale";
+import { useContent, useLocale } from "@/lib/LocaleProvider";
 import { useProgress } from "@/lib/ProgressProvider";
 import type { Track } from "@/lib/types";
 import { NontechDoorArt, TechDoorArt } from "./DoorArt";
@@ -28,6 +29,7 @@ const DOORS: { track: Track; art: () => React.JSX.Element; tone: string; knob: s
 
 export function TrackPicker() {
   const { site } = useContent();
+  const journeyPath = localePath(useLocale(), "/journey/");
   const router = useRouter();
   const reduced = useReducedMotion();
   const { progress, hydrated, setTrack } = useProgress();
@@ -45,11 +47,11 @@ export function TrackPicker() {
     if (leaving) return;
     setTrack(track);
     if (reduced) {
-      router.push("/journey/");
+      router.push(journeyPath);
       return;
     }
     setLeaving(track);
-    timer.current = setTimeout(() => router.push("/journey/"), EXIT_MS);
+    timer.current = setTimeout(() => router.push(journeyPath), EXIT_MS);
   };
 
   const { landing } = site;
@@ -83,7 +85,7 @@ export function TrackPicker() {
           ))}
         </div>
         {hydrated && progress.track && (
-          <Link href="/journey/" className="mt-8 text-glow underline decoration-dotted underline-offset-4">
+          <Link href={journeyPath} className="mt-8 text-glow underline decoration-dotted underline-offset-4">
             {landing.continueLink}
           </Link>
         )}

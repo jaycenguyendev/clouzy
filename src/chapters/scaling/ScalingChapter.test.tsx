@@ -127,7 +127,7 @@ describe('ScalingChapter', () => {
     }
 
     expect(screen.getByTestId('completed')).toHaveTextContent('scaling');
-    expect(screen.getByRole('link', { name: siteContent.chapter.next })).toHaveAttribute('href', expect.stringMatching(/^\/journey\/?$/));
+    expect(screen.getByRole('link', { name: siteContent.chapter.next })).toHaveAttribute('href', expect.stringMatching(/^\/vi\/journey\/?$/));
   });
 
   it('guides the learner when traffic is too low to scale out', () => {

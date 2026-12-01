@@ -31,4 +31,14 @@ export const siteContent: SiteContent = {
     lensSwitch: 'Kiểu kỹ thuật',
     next: 'Chương tiếp theo',
   },
+  viBanner: {
+    text: 'Xem bằng tiếng Việt →',
+    dismiss: 'Đóng',
+  },
+  notFound: {
+    title: 'Không tìm thấy trang',
+    body: 'Trang này không tồn tại hoặc đã được chuyển đi.',
+    home: 'Về trang chủ',
+    vietnamese: 'Bản tiếng Việt',
+  },
 };

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { ChapterView } from '@/app/chapters/[slug]/ChapterView';
+import { ChapterView } from '@/views/ChapterView';
 import { chapters } from '@/content/vi/chapters';
 import { scalingContent } from '@/content/vi/scaling';
 import { siteContent } from '@/content/vi/site';
@@ -19,7 +19,7 @@ describe('chapterRegistry', () => {
       { wrapper: ViLocale },
     );
     expect(await screen.findByText(scalingContent.hook.nontech)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: siteContent.chapter.chooseTrack })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: siteContent.chapter.chooseTrack })).toHaveAttribute('href', '/vi/');
   });
 
   it('every available chapter is registered', () => {

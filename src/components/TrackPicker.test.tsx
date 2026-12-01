@@ -28,7 +28,7 @@ describe("TrackPicker", () => {
     render(<TrackPicker />, { wrapper: ViLocale });
     await user.click(screen.getByRole("button", { name: new RegExp(siteContent.landing.doors.tech.title) }));
     expect(setTrack).toHaveBeenCalledWith("tech");
-    await waitFor(() => expect(push).toHaveBeenCalledWith("/journey/"));
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/vi/journey/"));
   });
 
   it("choosing the nontech door saves nontech", async () => {
@@ -46,7 +46,7 @@ describe("TrackPicker", () => {
   it("shows a continue link to the journey once a track is saved", () => {
     track = "tech";
     render(<TrackPicker />, { wrapper: ViLocale });
-    expect(screen.getByRole("link", { name: siteContent.landing.continueLink })).toHaveAttribute("href", expect.stringMatching(/^\/journey\/?$/));
+    expect(screen.getByRole("link", { name: siteContent.landing.continueLink })).toHaveAttribute("href", expect.stringMatching(/^\/vi\/journey\/?$/));
   });
 
   it("hides the continue link before hydration", () => {
