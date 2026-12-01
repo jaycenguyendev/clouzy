@@ -37,7 +37,7 @@ export const ec2Content: Ec2Content = {
     tech: {
       traffic: `Traffic hasn't reached ${GOAL_RPS} yet. Drag the traffic slider up to ${GOAL_RPS} req/s or more.`,
       resize:
-        "You can't change the type while an (EBS-backed) instance is running or starting: you have to stop it (Stop) before resizing. Wait for stopped, then choose the new type.",
+        "You can't change the type while an EBS-backed instance is running or starting: you have to stop it (Stop) before resizing. Wait for stopped, then choose the new type.",
     },
   },
   explanation: {
@@ -71,7 +71,7 @@ export const ec2Content: Ec2Content = {
         {
           id: "never",
           label: {
-            nontech: "You can't, you're stuck with the small kitchen",
+            nontech: "You can't; you're stuck with the small kitchen",
             tech: "You can never change the type after launch",
           },
         },

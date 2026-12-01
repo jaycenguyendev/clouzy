@@ -4,7 +4,7 @@ import type { S3Content } from "../types";
 export const s3Content: S3Content = {
   hook: {
     nontech:
-      "The bánh mì shop has food photos, a promo video and a menu that need to live somewhere. You take them to a storage room with practically no bottom: hand something in, get a ticket back.",
+      "The bánh mì shop has food photos, a promo video and a menu that need to live somewhere. You take them to a practically bottomless storage room: hand something in, get a ticket back.",
     tech: "Your app has images, videos and PDFs to store. On AWS, you create an S3 bucket and upload each file into it as an object.",
   },
   steps: {
@@ -24,11 +24,11 @@ export const s3Content: S3Content = {
   hints: {
     nontech: {
       upload:
-        "The storage room only has 1 item. Hand in another one with a different name: an item with the same name just replaces the old one, it doesn't add a new one.",
+        "The storage room only has 1 item. Hand in another one with a different name: an item with the same name just replaces the old one instead of adding a new one.",
     },
     tech: {
       upload:
-        "The bucket only has 1 object. Upload another file with a different key: uploading to the same key just overwrites the old object, it doesn't create a new one.",
+        "The bucket only has 1 object. Upload another file with a different key: uploading to the same key just overwrites the old object instead of creating a new one.",
     },
   },
   explanation: {
@@ -184,7 +184,7 @@ export const s3Content: S3Content = {
       tech: (n) => `Overwritten (write #${n}); versioning is off, so the old copy is gone`,
     },
     retrieve: { nontech: (name) => `Pick up ${name}`, tech: (key) => `GET ${key}` },
-    retrieved: { nontech: (name) => `The storage room gave back: ${name}`, tech: (key) => `Downloaded ${key} to your computer with GET` },
+    retrieved: { nontech: (name) => `You picked up: ${name}`, tech: (key) => `Downloaded ${key} to your computer with GET` },
     retrieveButton: { nontech: "Pick up", tech: "GET" },
     pickFileFirst: {
       nontech: "You haven't picked an item yet. Pick one first, then tap the storage room, or drag the item into the storage room.",
