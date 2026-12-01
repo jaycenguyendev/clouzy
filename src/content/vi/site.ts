@@ -1,5 +1,5 @@
 export const siteContent = {
-  siteName: 'Cloud Playground',
+  siteName: 'Clouzy',
   description: 'Học cloud bằng cách chơi: kéo, thả và xem hệ thống phản ứng ngay trước mắt.',
   landing: {
     titleLead: 'Cloud,',

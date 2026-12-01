@@ -1,6 +1,6 @@
 import { CHAPTER_SLUGS, type ChapterSlug, type Track } from './types';
 
-export const STORAGE_KEY = 'cloud-playground:v1';
+export const STORAGE_KEY = 'clouzy:v1';
 
 export interface Progress {
   track: Track | null;
