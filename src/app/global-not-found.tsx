@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { bundles } from "@/content";
-import { beVietnamPro } from "@/lib/fonts";
+import { fontVariables } from "@/lib/fonts";
 import { localePath } from "@/lib/locale";
 import "./globals.css";
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${beVietnamPro.variable} h-full antialiased`}>
+    <html lang="en" className={`${fontVariables} h-full antialiased`}>
       <body className="grid min-h-dvh place-items-center px-4">
         <main className="flex flex-col items-center gap-4 text-center">
           <h1 className="text-3xl font-extrabold tracking-tight">{site.notFound.title}</h1>

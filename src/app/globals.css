@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b1020;
-  --surface: #141a2e;
-  --surface-2: #1c2440;
-  --text: #eef1fb;
-  --muted: #8e97b8;
-  --glow: #5eead4;
-  --ok: #4ade80;
-  --warn: #fbbf24;
-  --danger: #ff5d73;
-  --nontech-accent: #ffb454;
-  --tech-accent: #7aa2ff;
+  --bg: #120d09;
+  --surface: #1b140e;
+  --surface-2: #241a12;
+  --text: #f4ead9;
+  --muted: #a8977f;
+  --line: #3a2c20;
+  --glow: #e2a54a;
+  --accent-2: #f3d08a;
+  --ok: #9cc77a;
+  --warn: #f3d08a;
+  --danger: #ef6f5e;
+  --nontech-accent: #e2a54a;
+  --tech-accent: #7cc4ff;
+  --hero-glow: #2a1c12;
 }
 
 @theme inline {
@@ -20,17 +23,58 @@
   --color-surface-2: var(--surface-2);
   --color-text: var(--text);
   --color-muted: var(--muted);
+  --color-line: var(--line);
   --color-glow: var(--glow);
+  --color-accent-2: var(--accent-2);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
   --color-nontech: var(--nontech-accent);
   --color-tech: var(--tech-accent);
   --font-sans: var(--font-sans-vi);
+  --font-display: var(--font-playfair), Georgia, serif;
 }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(70% 50% at 50% 0%, color-mix(in srgb, var(--hero-glow) 70%, transparent) 0%, transparent 70%)
+      no-repeat,
+    var(--bg);
   color: var(--text);
   font-family: var(--font-sans-vi), system-ui, sans-serif;
+}
+
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 9999px;
+  border: 1px solid var(--glow);
+  color: var(--text);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  background: transparent;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--glow);
+    color: var(--bg);
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--glow);
+}
+
+@utility card-line {
+  border: 1px solid var(--line);
+  border-radius: 1.125rem;
+  background: var(--surface);
 }
