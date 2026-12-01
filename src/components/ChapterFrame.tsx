@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from 'motion/react';
 import type { ReactNode } from 'react';
-import { siteContent } from '@/content/vi/site';
+import { useContent } from '@/lib/LocaleProvider';
 import type { Lens } from '@/lib/types';
 import { LensToggle } from './LensToggle';
 import { SpeedBadge } from './SpeedBadge';
@@ -24,11 +24,12 @@ export function ChapterFrame({
   showSpeed?: boolean;
   children: ReactNode;
 }) {
+  const { site } = useContent();
   const reduced = useReducedMotion();
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <LensToggle lens={lens} onChange={onLensChange} label={siteContent.chapter.lensSwitch} />
+        <LensToggle lens={lens} onChange={onLensChange} label={site.chapter.lensSwitch} />
         {showSpeed && <SpeedBadge />}
       </div>
 

@@ -5,12 +5,12 @@ import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
 import { Palette, type PaletteItem } from '@/components/Palette';
-import { scalingContent as C } from '@/content/vi/scaling';
+import { useContent } from '@/lib/LocaleProvider';
 import type { Scheduler } from '@/lib/scheduler';
 import type { Lens } from '@/lib/types';
 import { useMediaQuery } from '@/lib/useMediaQuery';
 import { Scene } from '@/scene/Scene';
-import { skins } from '@/scene/skins';
+import { createSceneSkins } from '@/scene/skins';
 import { MAX_TRAFFIC_RPS } from '@/sim/scaling/constants';
 import { desiredCapacity, inServiceCount } from '@/sim/scaling/engine';
 import { layoutScaling, type ScalingStep } from '@/sim/scaling/layout';
@@ -22,6 +22,9 @@ const SCENE_VIEWBOX = { wide: '24 60 736 390', tall: '16 14 368 506' } as const;
 const SLOT_KIND: Record<string, string> = { 'slot-lb': 'loadBalancer', 'slot-instance': 'instance' };
 
 export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; scheduler?: Scheduler }) {
+  const content = useContent();
+  const C = content.scaling;
+  const skins = useMemo(() => createSceneSkins(content.scene), [content.scene]);
   const [lens, setLens] = useState<Lens>(initialLens);
   const [step, setStep] = useState<ScalingStep>('single');
   const [selected, setSelected] = useState<string | null>(null);

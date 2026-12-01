@@ -1,12 +1,11 @@
 'use client';
 
-import { s3Content } from '@/content/vi/s3';
+import type { S3Content } from '@/content/types';
 import type { Lens } from '@/lib/types';
 import type { Skin } from '@/scene/skins';
 import type { Orientation, SceneNode } from '@/scene/types';
 import type { S3Object } from '@/sim/s3/types';
 
-const UI = s3Content.ui;
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
 export const BUCKET_ART: Record<Orientation, { left: number; right: number; top: number; bottom: number }> = {
@@ -24,7 +23,7 @@ function splitKey(key: string): [string, string] {
   return cut < 0 ? ['', key] : [key.slice(0, cut + 1), key.slice(cut + 1)];
 }
 
-function Warehouse({ orientation }: { orientation: Orientation }) {
+function Warehouse({ ui, orientation }: { ui: S3Content['ui']; orientation: Orientation }) {
   const { left, right, top, bottom } = BUCKET_ART[orientation];
   const w = right - left;
   return (
@@ -44,13 +43,13 @@ function Warehouse({ orientation }: { orientation: Orientation }) {
         />
       ))}
       <text y={bottom + 22} textAnchor="middle" fontSize={14} className="fill-text font-semibold">
-        {UI.bucketName.nontech}
+        {ui.bucketName.nontech}
       </text>
     </g>
   );
 }
 
-function Bucket({ orientation }: { orientation: Orientation }) {
+function Bucket({ ui, orientation }: { ui: S3Content['ui']; orientation: Orientation }) {
   const { left, right, top, bottom } = BUCKET_ART[orientation];
   const rim = (right - left) / 2;
   return (
@@ -63,14 +62,14 @@ function Bucket({ orientation }: { orientation: Orientation }) {
       />
       <ellipse cy={top} rx={rim} ry={12} fill="#1c2a52" className="stroke-tech" strokeWidth={2.5} />
       <text y={bottom + 22} textAnchor="middle" fontSize={13} fontFamily={MONO} className="fill-text font-semibold">
-        {UI.bucketName.tech}
+        {ui.bucketName.tech}
       </text>
     </g>
   );
 }
 
-function Parcel({ object }: { object: S3Object | undefined }) {
-  const name = object ? UI.fileName.nontech[object.fileId] : '';
+function Parcel({ ui, object }: { ui: S3Content['ui']; object: S3Object | undefined }) {
+  const name = object ? ui.fileName.nontech[object.fileId] : '';
   return (
     <g data-part="parcel">
       <rect x={-26} y={-30} width={52} height={40} rx={6} fill="#c98a4b" className="stroke-nontech" strokeWidth={2} />
@@ -103,15 +102,15 @@ function ObjectIcon({ node, object }: { node: SceneNode; object: S3Object | unde
   );
 }
 
-export function createS3Skins(input: S3SkinInput): Record<Lens, Skin> {
+export function createS3Skins(ui: S3Content['ui'], input: S3SkinInput): Record<Lens, Skin> {
   const objectOf = (node: SceneNode) => input.objects[node.label ?? ''];
   return {
     nontech: {
       name: 'nontech',
       edgeClassName: 'stroke-nontech',
       renderNode(node) {
-        if (node.kind === 'bucket') return <Warehouse orientation={input.orientation} />;
-        if (node.kind === 'object') return <Parcel object={objectOf(node)} />;
+        if (node.kind === 'bucket') return <Warehouse ui={ui} orientation={input.orientation} />;
+        if (node.kind === 'object') return <Parcel ui={ui} object={objectOf(node)} />;
         return null;
       },
     },
@@ -119,7 +118,7 @@ export function createS3Skins(input: S3SkinInput): Record<Lens, Skin> {
       name: 'tech',
       edgeClassName: 'stroke-tech',
       renderNode(node) {
-        if (node.kind === 'bucket') return <Bucket orientation={input.orientation} />;
+        if (node.kind === 'bucket') return <Bucket ui={ui} orientation={input.orientation} />;
         if (node.kind === 'object') return <ObjectIcon node={node} object={objectOf(node)} />;
         return null;
       },

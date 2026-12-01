@@ -5,8 +5,8 @@ import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
 import { Palette } from '@/components/Palette';
-import type { AzAction } from '@/content/types';
-import { azContent as C } from '@/content/vi/az';
+import type { AzAction, AzContent } from '@/content/types';
+import { useContent } from '@/lib/LocaleProvider';
 import type { Lens } from '@/lib/types';
 import { useMediaQuery } from '@/lib/useMediaQuery';
 import { Scene } from '@/scene/Scene';
@@ -30,8 +30,7 @@ type AzEvent =
 
 type Attempt = 'emptySlot' | 'sameZone' | null;
 
-function describe(event: AzEvent, lens: Lens): string {
-  const e = C.ui.event;
+function describe(e: AzContent['ui']['event'], event: AzEvent, lens: Lens): string {
   switch (event.kind) {
     case 'failed':
       return e.failed[lens](event.zone, event.served, TRAFFIC_RPS);
@@ -50,6 +49,7 @@ const zoneOfSlot = (slotId: string): ZoneId | null => {
 };
 
 export function AzChapter({ initialLens }: { initialLens: Lens }) {
+  const C = useContent().az;
   const [lens, setLens] = useState<Lens>(initialLens);
   const [ui, setUi] = useState<AzUi>(initialUi);
   const [event, setEvent] = useState<AzEvent | null>(null);
@@ -63,7 +63,7 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
     const full = layoutAz(sim, step, orientation);
     return step === 'spread' ? full : { ...full, nodes: full.nodes.filter((n) => n.kind !== 'slot') };
   }, [sim, step, orientation]);
-  const skins = useMemo(() => createAzSkins(orientation), [orientation]);
+  const skins = useMemo(() => createAzSkins(C.ui, orientation), [C.ui, orientation]);
 
   const offered = availableActions(ui);
   const isOffered = (action: AzUiAction) => offered.some((a) => JSON.stringify(a) === JSON.stringify(action));
@@ -183,7 +183,7 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
       </p>
 
       <p aria-live="polite" className={`min-h-10 rounded-2xl bg-surface px-4 py-2 text-sm text-text ${mono}`}>
-        {event ? describe(event, lens) : ''}
+        {event ? describe(C.ui.event, event, lens) : ''}
       </p>
 
       <ul className="flex flex-col gap-1 text-sm">

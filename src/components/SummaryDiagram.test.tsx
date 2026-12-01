@@ -8,6 +8,7 @@ import { saveProgress, type Progress } from "@/lib/progress";
 import { CHAPTER_SLUGS } from "@/lib/types";
 import { JourneyMap } from "./JourneyMap";
 import { SummaryDiagram } from "./SummaryDiagram";
+import { ViLocale } from "@/test/ViLocale";
 
 const P = summaryContent.parts;
 
@@ -22,7 +23,7 @@ function memoryStorage(progress?: Progress): Storage {
 }
 
 function renderWith(ui: React.ReactNode, progress?: Progress) {
-  return render(<ProgressProvider storage={memoryStorage(progress)}>{ui}</ProgressProvider>);
+  return render(<ProgressProvider storage={memoryStorage(progress)}>{ui}</ProgressProvider>, { wrapper: ViLocale });
 }
 
 const parts = (container: HTMLElement, slug: string) =>
@@ -34,9 +35,11 @@ describe("SummaryDiagram", () => {
   it("summary waits for hydration", async () => {
     saveProgress({ track: "tech", completed: ["s3", "rds"] });
     const tree = (
-      <ProgressProvider>
-        <SummaryDiagram />
-      </ProgressProvider>
+      <ViLocale>
+        <ProgressProvider>
+          <SummaryDiagram />
+        </ProgressProvider>
+      </ViLocale>
     );
 
     const html = renderToString(tree);

@@ -5,6 +5,7 @@ import { siteContent } from '@/content/vi/site';
 import { ProgressProvider, useProgress } from '@/lib/ProgressProvider';
 import { objectUrl } from '@/sim/s3/engine';
 import { S3Chapter } from './S3Chapter';
+import { ViLocale } from '@/test/ViLocale';
 
 type Lens = 'nontech' | 'tech';
 
@@ -19,6 +20,7 @@ function setup(lens: Lens = 'tech') {
       <S3Chapter initialLens={lens} />
       <CompletedProbe />
     </ProgressProvider>,
+    { wrapper: ViLocale },
   );
 }
 

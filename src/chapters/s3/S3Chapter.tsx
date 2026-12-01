@@ -6,8 +6,8 @@ import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
 import { Palette, type PaletteItem } from '@/components/Palette';
-import type { S3Step } from '@/content/types';
-import { s3Content as C } from '@/content/vi/s3';
+import type { S3Content, S3Step } from '@/content/types';
+import { useContent } from '@/lib/LocaleProvider';
 import type { Lens } from '@/lib/types';
 import { useMediaQuery } from '@/lib/useMediaQuery';
 import { Scene } from '@/scene/Scene';
@@ -20,7 +20,6 @@ import { BUCKET_ART, createS3Skins } from './skins';
 const SCENE_VIEWBOX: Record<Orientation, string> = { wide: '310 70 460 310', tall: '30 185 340 310' };
 const BUCKET_SLOT = 'slot-bucket';
 const GOAL_OBJECTS = 2;
-const FILES = C.ui.files;
 
 // The layout reserves room for an in-scene file tray, but the tray here is the Palette (real buttons with
 // drag and tap), so file nodes and their edges are dropped to avoid drawing every file twice.
@@ -32,9 +31,9 @@ function withoutFileTray(model: SceneModel): SceneModel {
   };
 }
 
-function displayName(lens: Lens, s: S3State, key: string) {
+function displayName(ui: S3Content['ui'], lens: Lens, s: S3State, key: string) {
   const fileId = s.objects[key]?.fileId;
-  return lens === 'nontech' && fileId ? C.ui.fileName.nontech[fileId] : key;
+  return lens === 'nontech' && fileId ? ui.fileName.nontech[fileId] : key;
 }
 
 function BucketOverlay({
@@ -52,6 +51,7 @@ function BucketOverlay({
   onActivate(): void;
   retrieval: { key: string; count: number } | null;
 }) {
+  const C = useContent().s3;
   const reduced = useReducedMotion() ?? false;
   const bucket = model.nodes.find((n) => n.kind === 'bucket')!;
   const art = BUCKET_ART[model.orientation];
@@ -116,6 +116,8 @@ function BucketOverlay({
 }
 
 export function S3Chapter({ initialLens }: { initialLens: Lens }) {
+  const C = useContent().s3;
+  const { files } = C.ui;
   const [lens, setLens] = useState<Lens>(initialLens);
   const [state, setState] = useState<S3State>(engine.createInitialState);
   const [sent, setSent] = useState<string[]>([]);
@@ -127,13 +129,13 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
   const count = engine.objectCount(state);
   const step: S3Step = state.retrievedOnce ? 'done' : count >= GOAL_OBJECTS ? 'retrieve' : 'upload';
 
-  const model = useMemo(() => withoutFileTray(layoutS3(state, FILES, step, orientation)), [state, step, orientation]);
-  const skins = useMemo(() => createS3Skins({ orientation, objects: state.objects }), [orientation, state.objects]);
+  const model = useMemo(() => withoutFileTray(layoutS3(state, files, step, orientation)), [state, files, step, orientation]);
+  const skins = useMemo(() => createS3Skins(C.ui, { orientation, objects: state.objects }), [C.ui, orientation, state.objects]);
 
   const place = (fileId: string, slotId: string) => {
     setSelected(null);
     setEmptyTap(false);
-    const file = FILES.find((f) => f.id === fileId);
+    const file = files.find((f) => f.id === fileId);
     if (slotId !== BUCKET_SLOT || !file || sent.includes(fileId)) return;
     setState((s) => engine.putObject(s, file));
     setSent((ids) => [...ids, fileId]);
@@ -149,8 +151,8 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
     setGetCount((n) => n + 1);
   };
 
-  const paletteItems: PaletteItem[] = FILES.filter((f, i) => {
-    const earlier = FILES.slice(0, i).filter((g) => g.key === f.key);
+  const paletteItems: PaletteItem[] = files.filter((f, i) => {
+    const earlier = files.slice(0, i).filter((g) => g.key === f.key);
     return !sent.includes(f.id) && earlier.every((g) => sent.includes(g.id));
   }).map((f) => ({ kind: f.id, label: C.ui.fileName[lens][f.id] }));
 
@@ -201,7 +203,7 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
 
       {retrieval && (
         <p aria-live="polite" className={`rounded-2xl bg-glow/10 px-4 py-2 text-sm text-glow ${mono}`}>
-          {C.ui.retrieved[lens](displayName(lens, state, retrieval.key))}
+          {C.ui.retrieved[lens](displayName(C.ui, lens, state, retrieval.key))}
         </p>
       )}
 
@@ -212,7 +214,7 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
         ) : (
           <ul className="grid min-w-0 gap-2 sm:grid-cols-2">
             {objects.map((o) => {
-              const name = displayName(lens, state, o.key);
+              const name = displayName(C.ui, lens, state, o.key);
               return (
                 <li
                   key={o.key}

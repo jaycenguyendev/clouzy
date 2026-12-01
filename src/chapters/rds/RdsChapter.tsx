@@ -5,8 +5,8 @@ import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
 import { Palette } from '@/components/Palette';
-import type { RdsAction, RdsStep } from '@/content/types';
-import { rdsContent as C } from '@/content/vi/rds';
+import type { RdsAction, RdsContent, RdsStep } from '@/content/types';
+import { useContent } from '@/lib/LocaleProvider';
 import type { Lens } from '@/lib/types';
 import { useMediaQuery } from '@/lib/useMediaQuery';
 import { Scene } from '@/scene/Scene';
@@ -26,25 +26,25 @@ type RdsEvent =
   | { kind: 'replaced'; oldId: string; newId: string; lost: number }
   | { kind: 'moved'; count: number };
 
-function describe(event: RdsEvent, lens: Lens): string {
-  const order = (id: string) => C.ui.orderName[lens](id);
+function describe(ui: RdsContent['ui'], event: RdsEvent, lens: Lens): string {
+  const order = (id: string) => ui.orderName[lens](id);
   switch (event.kind) {
     case 'placed':
-      return C.ui.event.placed[lens](event.server, order(event.orderId), event.shared);
+      return ui.event.placed[lens](event.server, order(event.orderId), event.shared);
     case 'lookup':
       return event.found
-        ? C.ui.event.found[lens](event.server, order(event.orderId))
-        : C.ui.event.missing[lens](event.server, order(event.orderId));
+        ? ui.event.found[lens](event.server, order(event.orderId))
+        : ui.event.missing[lens](event.server, order(event.orderId));
     case 'replaced':
-      return C.ui.event.replaced[lens](event.oldId, event.newId, event.lost);
+      return ui.event.replaced[lens](event.oldId, event.newId, event.lost);
     case 'moved':
-      return C.ui.event.moved[lens](event.count);
+      return ui.event.moved[lens](event.count);
   }
 }
 
 function eventFor(before: RdsState, after: RdsState, action: RdsAction): RdsEvent | null {
   if (action === 'order') {
-    return { kind: 'placed', server: before.servers[0].id, orderId: `don-${before.nextOrder}`, shared: before.mode === 'database' };
+    return { kind: 'placed', server: before.servers[0].id, orderId: engine.orderId(before.nextOrder), shared: before.mode === 'database' };
   }
   if (action === 'lookup') {
     const lookup = after.lastLookup;
@@ -55,6 +55,7 @@ function eventFor(before: RdsState, after: RdsState, action: RdsAction): RdsEven
 }
 
 export function RdsChapter({ initialLens }: { initialLens: Lens }) {
+  const C = useContent().rds;
   const [lens, setLens] = useState<Lens>(initialLens);
   const [state, setState] = useState<RdsState>(engine.createInitialState);
   const [event, setEvent] = useState<RdsEvent | null>(null);
@@ -67,8 +68,8 @@ export function RdsChapter({ initialLens }: { initialLens: Lens }) {
   const model = useMemo(() => layoutRds(state, step, orientation), [state, step, orientation]);
   const lookupShown = event?.kind === 'lookup' ? state.lastLookup : null;
   const skins = useMemo(
-    () => createRdsSkins({ orientation, mode: state.mode, lastLookup: lookupShown }),
-    [orientation, state.mode, lookupShown],
+    () => createRdsSkins(C.ui, { orientation, mode: state.mode, lastLookup: lookupShown }),
+    [C.ui, orientation, state.mode, lookupShown],
   );
 
   const act = (action: RdsAction) => {
@@ -163,7 +164,7 @@ export function RdsChapter({ initialLens }: { initialLens: Lens }) {
       </div>
 
       <p aria-live="polite" className={`min-h-10 rounded-2xl bg-surface px-4 py-2 text-sm text-text ${mono}`}>
-        {event ? describe(event, lens) : ''}
+        {event ? describe(C.ui, event, lens) : ''}
       </p>
 
       <ul className="flex flex-col gap-1 text-sm">

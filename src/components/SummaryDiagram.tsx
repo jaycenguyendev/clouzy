@@ -2,15 +2,14 @@
 
 import { useState, type ReactNode } from "react";
 import { LensToggle } from "@/components/LensToggle";
-import { siteContent } from "@/content/vi/site";
-import { summaryContent as C } from "@/content/vi/summary";
+import type { SummaryContent } from "@/content/types";
+import { useContent } from "@/lib/LocaleProvider";
 import { useProgress } from "@/lib/ProgressProvider";
 import { CHAPTER_SLUGS, type ChapterSlug, type Lens } from "@/lib/types";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { Morph } from "@/scene/Morph";
 import type { Orientation } from "@/scene/types";
 
-const P = C.parts;
 const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
 
 type NodeId = "users" | "alb" | "ec2a" | "ec2b" | "dbPrimary" | "dbStandby" | "storage";
@@ -252,7 +251,7 @@ const CAPTION_Y: Record<NodeId, number> = {
   storage: 44,
 };
 
-function nodeArt(id: NodeId, lens: Lens): { art: ReactNode; label: string } {
+function nodeArt(P: SummaryContent["parts"], id: NodeId, lens: Lens): { art: ReactNode; label: string } {
   switch (id) {
     case "users":
       return { art: <UsersArt lens={lens} />, label: P.users[lens] };
@@ -281,13 +280,15 @@ const NODE_CHAPTER: Record<NodeId, ChapterSlug | null> = {
 };
 
 function Diagram({ lens, completed, orientation }: { lens: Lens; completed: ChapterSlug[]; orientation: Orientation }) {
+  const C = useContent().summary;
+  const P = C.parts;
   const layout = LAYOUTS[orientation];
   const lit = (slug: ChapterSlug) => completed.includes(slug);
   const accent = lens === "tech" ? "stroke-tech" : "stroke-nontech";
 
   const node = (id: NodeId) => {
     const { x, y } = layout.nodes[id];
-    const { art, label } = nodeArt(id, lens);
+    const { art, label } = nodeArt(P, id, lens);
     const morph = (
       <Morph id={id} x={x} y={y} lens={lens}>
         {art}
@@ -355,6 +356,7 @@ function Diagram({ lens, completed, orientation }: { lens: Lens; completed: Chap
 }
 
 function SummaryBody({ initialLens, completed }: { initialLens: Lens; completed: ChapterSlug[] }) {
+  const { site, summary: C } = useContent();
   const [lens, setLens] = useState<Lens>(initialLens);
   const orientation: Orientation = useMediaQuery("(max-width: 639px)") ? "tall" : "wide";
   const allDone = CHAPTER_SLUGS.every((slug) => completed.includes(slug));
@@ -363,7 +365,7 @@ function SummaryBody({ initialLens, completed }: { initialLens: Lens; completed:
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-extrabold tracking-tight">{C.heading[lens]}</h1>
-        <LensToggle lens={lens} onChange={setLens} label={siteContent.chapter.lensSwitch} />
+        <LensToggle lens={lens} onChange={setLens} label={site.chapter.lensSwitch} />
       </div>
       <p className="text-muted">{C.intro[lens]}</p>
       {allDone && (
@@ -378,6 +380,7 @@ function SummaryBody({ initialLens, completed }: { initialLens: Lens; completed:
 }
 
 export function SummaryDiagram() {
+  const C = useContent().summary;
   const { progress, hydrated } = useProgress();
   if (!hydrated) {
     return (

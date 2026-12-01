@@ -7,6 +7,7 @@ import { siteContent } from "@/content/vi/site";
 import { ProgressProvider } from "@/lib/ProgressProvider";
 import { saveProgress, type Progress } from "@/lib/progress";
 import { JourneyMap } from "./JourneyMap";
+import { ViLocale } from "@/test/ViLocale";
 
 async function renderMap(progress?: Progress, list?: ChapterMeta[]) {
   const { saveProgress } = await import("@/lib/progress");
@@ -20,6 +21,7 @@ async function renderMap(progress?: Progress, list?: ChapterMeta[]) {
     <ProgressProvider storage={storage}>
       <JourneyMap chapters={list} />
     </ProgressProvider>,
+    { wrapper: ViLocale },
   );
 }
 
@@ -71,9 +73,11 @@ describe("JourneyMap", () => {
     it("journey waits for hydration", async () => {
       saveProgress({ track: "tech", completed: ["scaling"] });
       const tree = (
-        <ProgressProvider>
-          <JourneyMap />
-        </ProgressProvider>
+        <ViLocale>
+          <ProgressProvider>
+            <JourneyMap />
+          </ProgressProvider>
+        </ViLocale>
       );
 
       const html = renderToString(tree);

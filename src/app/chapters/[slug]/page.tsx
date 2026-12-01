@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
-import { chapters } from "@/content/vi/chapters";
+import { bundles } from "@/content";
 import { ChapterView } from "./ChapterView";
 
 export const dynamicParams = false;
+
+const { chapters } = bundles.vi;
 
 export function generateStaticParams() {
   return chapters.filter((c) => c.available).map((c) => ({ slug: c.slug }));

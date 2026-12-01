@@ -44,6 +44,10 @@ describe('s3 engine', () => {
     expect(s.retrievedOnce).toBe(true);
   });
 
+  it('bucket name is the same in every locale', () => {
+    expect(BUCKET).toBe('clouzy-banh-mi-shop');
+  });
+
   it('objectUrl uses virtual-hosted style', () => {
     expect(objectUrl('anh/banh-mi.jpg')).toBe(`https://${BUCKET}.s3.${REGION}.amazonaws.com/anh/banh-mi.jpg`);
   });

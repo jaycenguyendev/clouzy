@@ -6,6 +6,7 @@ import { ProgressProvider, useProgress } from '@/lib/ProgressProvider';
 import { createManualScheduler } from '@/lib/scheduler';
 import { CLOUD_ADJUST_SEC, HIGH_DEMAND, LOW_DEMAND } from '@/sim/cloud/constants';
 import { CloudChapter } from './CloudChapter';
+import { ViLocale } from '@/test/ViLocale';
 
 function CompletedProbe() {
   const { progress } = useProgress();
@@ -19,6 +20,7 @@ function setup(lens: 'nontech' | 'tech' = 'tech') {
       <CloudChapter initialLens={lens} scheduler={scheduler} />
       <CompletedProbe />
     </ProgressProvider>,
+    { wrapper: ViLocale },
   );
   act(() => scheduler.advance(0));
   const run = (simSeconds: number) => {

@@ -1,24 +1,4 @@
-import type { PerLens } from '@/content/types';
-
-export interface SummaryContent {
-  heading: PerLens<string>;
-  intro: PerLens<string>;
-  loading: string;
-  congrats: PerLens<string>;
-  hostingLine: string;
-  journeyLink: string;
-  parts: {
-    users: PerLens<string>;
-    region: PerLens<string>;
-    zone: PerLens<{ a: string; b: string }>;
-    loadBalancer: PerLens<string>;
-    autoScaling: PerLens<string>;
-    instance: PerLens<string>;
-    dbPrimary: PerLens<string>;
-    dbStandby: PerLens<string>;
-    storage: PerLens<string>;
-  };
-}
+import type { SummaryContent } from '@/content/types';
 
 export const summaryContent: SummaryContent = {
   heading: { nontech: 'Chuỗi quán bánh mì của bạn', tech: 'Kiến trúc app của bạn' },

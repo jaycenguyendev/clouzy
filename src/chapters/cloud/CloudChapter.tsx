@@ -6,7 +6,7 @@ import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
 import type { CloudSide, CloudStep } from '@/content/types';
-import { cloudContent as C } from '@/content/vi/cloud';
+import { useContent } from '@/lib/LocaleProvider';
 import type { Scheduler } from '@/lib/scheduler';
 import type { Lens } from '@/lib/types';
 import { useMediaQuery } from '@/lib/useMediaQuery';
@@ -54,6 +54,7 @@ function FlowOverlay({
   viewBox: string;
   orientation: Orientation;
 }) {
+  const C = useContent().cloud;
   const reduced = useReducedMotion() ?? false;
   const byId = new Map(model.nodes.map((n) => [n.id, n]));
   return (
@@ -97,6 +98,7 @@ function FlowOverlay({
 }
 
 export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; scheduler?: Scheduler }) {
+  const C = useContent().cloud;
   const [lens, setLens] = useState<Lens>(initialLens);
   const [finished, setFinished] = useState(false);
   const [movedInStep, setMovedInStep] = useState<CloudStep | null>(null);
@@ -109,7 +111,10 @@ export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; sc
   const step: CloudStep = finished ? 'done' : state.seenLow ? 'busy' : 'quiet';
 
   const model = useMemo(() => withEdgeOrientation(layoutCloud(state, step, orientation)), [state, step, orientation]);
-  const skins = useMemo(() => createCloudSkins({ onprem: state.onprem, cloud: state.cloud }), [state.onprem, state.cloud]);
+  const skins = useMemo(
+    () => createCloudSkins(C.ui, { onprem: state.onprem, cloud: state.cloud }),
+    [C.ui, state.onprem, state.cloud],
+  );
 
   const movedHere = movedInStep === step;
   const needsLessDemand = movedHere && step === 'quiet' && state.demand > LOW_DEMAND;

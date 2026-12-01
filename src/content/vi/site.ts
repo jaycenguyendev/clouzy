@@ -1,4 +1,6 @@
-export const siteContent = {
+import type { SiteContent } from '../types';
+
+export const siteContent: SiteContent = {
   siteName: 'Clouzy',
   description: 'Học cloud bằng cách chơi: kéo, thả và xem hệ thống phản ứng ngay trước mắt.',
   landing: {

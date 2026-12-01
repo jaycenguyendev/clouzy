@@ -5,8 +5,8 @@ import { useMemo, useState } from 'react';
 import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
-import type { Ec2Step } from '@/content/types';
-import { ec2Content as C } from '@/content/vi/ec2';
+import type { Ec2Content, Ec2Step } from '@/content/types';
+import { useContent } from '@/lib/LocaleProvider';
 import type { Scheduler } from '@/lib/scheduler';
 import type { Lens } from '@/lib/types';
 import { useMediaQuery } from '@/lib/useMediaQuery';
@@ -35,7 +35,7 @@ function remainingSec(s: Ec2State): number | null {
   return until === null ? null : Math.max(0, Math.ceil(until - s.time));
 }
 
-function hintFor(s: Ec2State, step: Ec2Step, lens: Lens): string | null {
+function hintFor(C: Ec2Content, s: Ec2State, step: Ec2Step, lens: Lens): string | null {
   if (step === 'done') return null;
   if (s.notice === 'stopFirst') return C.hints[lens].resize ?? null;
   if (s.status === 'none') return null;
@@ -60,6 +60,7 @@ function FlowOverlay({
   viewBox: string;
   orientation: Orientation;
 }) {
+  const C = useContent().ec2;
   const reduced = useReducedMotion() ?? false;
   const clients = model.nodes.find((n) => n.id === 'clients')!;
   const instance = model.nodes.find((n) => n.id === 'i-1');
@@ -98,6 +99,7 @@ function FlowOverlay({
 }
 
 export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; scheduler?: Scheduler }) {
+  const C = useContent().ec2;
   const [lens, setLens] = useState<Lens>(initialLens);
   const [finished, setFinished] = useState(false);
   const [resizeReached, setResizeReached] = useState(false);
@@ -124,7 +126,10 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
           : 'traffic';
 
   const model = useMemo(() => layoutEc2(state, step, orientation), [state, step, orientation]);
-  const skins = useMemo(() => createEc2Skins({ status: state.status, flow: state.flow }), [state.status, state.flow]);
+  const skins = useMemo(
+    () => createEc2Skins(C.ui, { status: state.status, flow: state.flow }),
+    [C.ui, state.status, state.flow],
+  );
 
   const success =
     step === 'done' ? (state.type === 'm5.2xlarge' ? `${C.success[lens]} ${C.ui.oversized[lens]}` : C.success[lens]) : null;
@@ -150,7 +155,7 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
       lens={lens}
       onLensChange={setLens}
       stepText={step === 'resize' && !overloadSeen && !overloadedAtGoal ? C.ui.resizeNeutral[lens] : C.steps[lens][step]}
-      hint={hintFor(state, step, lens)}
+      hint={hintFor(C, state, step, lens)}
       success={success}
       showSpeed
     >

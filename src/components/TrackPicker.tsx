@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { siteContent } from "@/content/vi/site";
+import { useContent } from "@/lib/LocaleProvider";
 import { useProgress } from "@/lib/ProgressProvider";
 import type { Track } from "@/lib/types";
 import { NontechDoorArt, TechDoorArt } from "./DoorArt";
@@ -27,6 +27,7 @@ const DOORS: { track: Track; art: () => React.JSX.Element; tone: string; knob: s
 ];
 
 export function TrackPicker() {
+  const { site } = useContent();
   const router = useRouter();
   const reduced = useReducedMotion();
   const { progress, hydrated, setTrack } = useProgress();
@@ -51,7 +52,7 @@ export function TrackPicker() {
     timer.current = setTimeout(() => router.push("/journey/"), EXIT_MS);
   };
 
-  const { landing } = siteContent;
+  const { landing } = site;
   return (
     <main className="grid min-h-dvh place-items-center bg-[radial-gradient(60%_50%_at_50%_35%,#1b2a55_0%,transparent_70%)] px-4 py-8">
       <motion.div

@@ -17,17 +17,17 @@ describe("rds engine", () => {
 
   it("local orders are invisible to the other server", () => {
     const placed = placeOrder(createInitialState(), "A");
-    expect(placed.servers[0].localOrders).toEqual(["don-1"]);
+    expect(placed.servers[0].localOrders).toEqual(["ord-1"]);
     const onA = lookupLatest(placed, "A");
     expect(onA.lastLookup).toEqual({
       serverId: "A",
-      orderId: "don-1",
+      orderId: "ord-1",
       found: true,
     });
     const onB = lookupLatest(placed, "B");
     expect(onB.lastLookup).toEqual({
       serverId: "B",
-      orderId: "don-1",
+      orderId: "ord-1",
       found: false,
     });
     expect(onB.seen.missOnOtherServer).toBe(true);
@@ -38,11 +38,11 @@ describe("rds engine", () => {
     let s = placeOrder(createInitialState(), "A");
     s = placeOrder(s, "B");
     expect(lookupLatest(s, "A").lastLookup).toMatchObject({
-      orderId: "don-2",
+      orderId: "ord-2",
       found: false,
     });
     expect(lookupLatest(s, "B").lastLookup).toMatchObject({
-      orderId: "don-2",
+      orderId: "ord-2",
       found: true,
     });
   });
@@ -65,18 +65,18 @@ describe("rds engine", () => {
     s = placeOrder(s, "B");
     s = moveToDatabase(s);
     expect(s.mode).toBe("database");
-    expect(s.database).toEqual(["don-1", "don-2"]);
+    expect(s.database).toEqual(["ord-1", "ord-2"]);
     expect(s.servers.every((x) => x.localOrders.length === 0)).toBe(true);
   });
 
   it("database orders are visible everywhere", () => {
     let s = moveToDatabase(createInitialState());
     s = placeOrder(s, "A");
-    expect(s.database).toEqual(["don-1"]);
+    expect(s.database).toEqual(["ord-1"]);
     const onB = lookupLatest(s, "B");
     expect(onB.lastLookup).toEqual({
       serverId: "B",
-      orderId: "don-1",
+      orderId: "ord-1",
       found: true,
     });
     expect(onB.seen.foundOnOtherServer).toBe(true);
@@ -86,7 +86,7 @@ describe("rds engine", () => {
   it("replacing a server keeps database orders", () => {
     let s = moveToDatabase(createInitialState());
     s = replaceServer(placeOrder(s, "A"), "A");
-    expect(s.database).toEqual(["don-1"]);
+    expect(s.database).toEqual(["ord-1"]);
     expect(s.seen.keptOnReplace).toBe(true);
     expect(s.seen.lostOnReplace).toBe(false);
     expect(lookupLatest(s, "A2").lastLookup?.found).toBe(true);
@@ -118,6 +118,6 @@ describe("rds engine", () => {
     replaceServer(p, "A");
     moveToDatabase(p);
     expect(s).toEqual(snap);
-    expect(p.servers[0].localOrders).toEqual(["don-1"]);
+    expect(p.servers[0].localOrders).toEqual(["ord-1"]);
   });
 });

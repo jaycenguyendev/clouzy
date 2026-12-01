@@ -1,8 +1,7 @@
-import { nodeLabels } from '@/content/vi/scene';
+import type { NodeLabels } from '@/content/types';
 import type { NodeStatus, SceneNode } from '../types';
 import type { Skin } from './index';
 
-const L = nodeLabels.nontech;
 
 const STATUS_STROKE: Record<NodeStatus, string> = {
   idle: 'stroke-glow',
@@ -20,7 +19,7 @@ function Caption({ y, text, danger }: { y: number; text: string; danger?: boolea
   );
 }
 
-function Customers() {
+function Customers({ L }: { L: NodeLabels }) {
   const shirts = ['#ff8f6b', '#ffb454', '#f6d365'];
   return (
     <g>
@@ -35,7 +34,7 @@ function Customers() {
   );
 }
 
-function Doorman() {
+function Doorman({ L }: { L: NodeLabels }) {
   return (
     <g>
       <rect x={-28} y={-40} width={56} height={80} rx={10} fill="#2a1f17" className="stroke-nontech" strokeWidth={3} />
@@ -47,7 +46,7 @@ function Doorman() {
   );
 }
 
-function Kitchen({ node }: { node: SceneNode }) {
+function Kitchen({ node, L }: { node: SceneNode; L: NodeLabels }) {
   const setUp = node.status === 'pending';
   const closing = node.status === 'draining';
   const stroke = STATUS_STROKE[node.status];
@@ -80,19 +79,21 @@ function Kitchen({ node }: { node: SceneNode }) {
   );
 }
 
-export const nontechSkin: Skin = {
-  name: 'nontech',
-  edgeClassName: 'stroke-nontech',
-  renderNode(node) {
-    switch (node.kind) {
-      case 'clients':
-        return <Customers />;
-      case 'loadBalancer':
-        return <Doorman />;
-      case 'instance':
-        return <Kitchen node={node} />;
-      default:
-        return null;
-    }
-  },
-};
+export function createNontechSkin(L: NodeLabels): Skin {
+  return {
+    name: 'nontech',
+    edgeClassName: 'stroke-nontech',
+    renderNode(node) {
+      switch (node.kind) {
+        case 'clients':
+          return <Customers L={L} />;
+        case 'loadBalancer':
+          return <Doorman L={L} />;
+        case 'instance':
+          return <Kitchen node={node} L={L} />;
+        default:
+          return null;
+      }
+    },
+  };
+}

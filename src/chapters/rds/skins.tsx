@@ -1,13 +1,11 @@
 'use client';
 
-import type { RdsSlot } from '@/content/types';
-import { rdsContent } from '@/content/vi/rds';
+import type { RdsContent, RdsSlot } from '@/content/types';
 import type { Lens } from '@/lib/types';
 import type { Skin } from '@/scene/skins';
 import type { Orientation, SceneNode } from '@/scene/types';
 import type { RdsState } from '@/sim/rds/types';
 
-const UI = rdsContent.ui;
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
 const STANDBY_OFFSET: Record<Orientation, { x: number; y: number }> = {
@@ -71,7 +69,7 @@ function LookupBadge({ node, input }: { node: SceneNode; input: RdsSkinInput }) 
   );
 }
 
-function Customers() {
+function Customers({ ui }: { ui: RdsContent['ui'] }) {
   const shirts = ['#ff8f6b', '#ffb454', '#f6d365'];
   return (
     <g>
@@ -81,18 +79,18 @@ function Customers() {
           <rect x={-11} y={-6} width={22} height={30} rx={10} fill={shirts[i]} />
         </g>
       ))}
-      <Caption y={48} text={UI.clients.nontech} lens="nontech" />
+      <Caption y={48} text={ui.clients.nontech} lens="nontech" />
     </g>
   );
 }
 
-function Users() {
+function Users({ ui }: { ui: RdsContent['ui'] }) {
   return (
     <g>
       <rect x={-38} y={-28} width={76} height={56} rx={12} fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
       <circle r={14} className="fill-none stroke-tech" strokeWidth={2} />
       <path d="M-14 0 H14 M0 -14 C 8 -6 8 6 0 14 C -8 6 -8 -6 0 -14" className="fill-none stroke-tech" strokeWidth={2} />
-      <Caption y={46} text={UI.clients.tech} lens="tech" />
+      <Caption y={46} text={ui.clients.tech} lens="tech" />
     </g>
   );
 }
@@ -112,7 +110,7 @@ function Book({ x, y, scale = 1, dashed = false }: { x: number; y: number; scale
   );
 }
 
-function Kitchen({ node, input }: { node: SceneNode; input: RdsSkinInput }) {
+function Kitchen({ ui, node, input }: { ui: RdsContent['ui']; node: SceneNode; input: RdsSkinInput }) {
   const { slot, generation } = slotOf(node.id);
   const orders = Number(node.label ?? '0');
   const local = input.mode === 'local';
@@ -124,8 +122,8 @@ function Kitchen({ node, input }: { node: SceneNode; input: RdsSkinInput }) {
       <circle cx={0} cy={2} r={5} className="fill-nontech" opacity={0.7} />
       {local && <Book x={24} y={-30} scale={0.6} />}
       <LookupBadge node={node} input={input} />
-      <Caption y={42} text={UI.serverName.nontech(slot, generation)} lens="nontech" tone="text" />
-      <Caption y={60} text={local ? UI.localBook.nontech(orders) : UI.stateless.nontech} lens="nontech" tone={local ? 'muted' : 'ok'} />
+      <Caption y={42} text={ui.serverName.nontech(slot, generation)} lens="nontech" tone="text" />
+      <Caption y={60} text={local ? ui.localBook.nontech(orders) : ui.stateless.nontech} lens="nontech" tone={local ? 'muted' : 'ok'} />
     </g>
   );
 }
@@ -139,7 +137,7 @@ function Disk({ x, y }: { x: number; y: number }) {
   );
 }
 
-function AppServer({ node, input }: { node: SceneNode; input: RdsSkinInput }) {
+function AppServer({ ui, node, input }: { ui: RdsContent['ui']; node: SceneNode; input: RdsSkinInput }) {
   const { slot, generation } = slotOf(node.id);
   const orders = Number(node.label ?? '0');
   const local = input.mode === 'local';
@@ -152,15 +150,15 @@ function AppServer({ node, input }: { node: SceneNode; input: RdsSkinInput }) {
       </g>
       {local && <Disk x={26} y={0} />}
       <LookupBadge node={node} input={input} />
-      <Caption y={42} text={UI.serverName.tech(slot, generation)} lens="tech" tone="text" />
-      <Caption y={60} text={local ? UI.localBook.tech(orders) : UI.stateless.tech} lens="tech" tone={local ? 'muted' : 'ok'} />
+      <Caption y={42} text={ui.serverName.tech(slot, generation)} lens="tech" tone="text" />
+      <Caption y={60} text={local ? ui.localBook.tech(orders) : ui.stateless.tech} lens="tech" tone={local ? 'muted' : 'ok'} />
     </g>
   );
 }
 
-function Standby({ lens, orientation }: { lens: Lens; orientation: Orientation }) {
+function Standby({ ui, lens, orientation }: { ui: RdsContent['ui']; lens: Lens; orientation: Orientation }) {
   const { x, y } = STANDBY_OFFSET[orientation];
-  const [line1, line2] = UI.standby[lens];
+  const [line1, line2] = ui.standby[lens];
   return (
     <g data-part="standby" transform={`translate(${x},${y})`}>
       {lens === 'tech' ? (
@@ -177,39 +175,39 @@ function Standby({ lens, orientation }: { lens: Lens; orientation: Orientation }
   );
 }
 
-function SharedBook({ node, orientation }: { node: SceneNode; orientation: Orientation }) {
+function SharedBook({ ui, node, orientation }: { ui: RdsContent['ui']; node: SceneNode; orientation: Orientation }) {
   return (
     <g data-part="shared-book">
       <Book x={0} y={-6} scale={1.6} />
-      <Caption y={38} text={UI.databaseName.nontech} lens="nontech" tone="text" />
-      <Caption y={55} text={UI.databaseBook.nontech(Number(node.label ?? '0'))} lens="nontech" />
-      <Standby lens="nontech" orientation={orientation} />
+      <Caption y={38} text={ui.databaseName.nontech} lens="nontech" tone="text" />
+      <Caption y={55} text={ui.databaseBook.nontech(Number(node.label ?? '0'))} lens="nontech" />
+      <Standby ui={ui} lens="nontech" orientation={orientation} />
     </g>
   );
 }
 
-function Rds({ node, orientation }: { node: SceneNode; orientation: Orientation }) {
+function Rds({ ui, node, orientation }: { ui: RdsContent['ui']; node: SceneNode; orientation: Orientation }) {
   return (
     <g data-part="rds">
       <path d="M-30 -20 V16 A30 10 0 0 0 30 16 V-20" fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
       <ellipse cy={-20} rx={30} ry={10} fill="#1c2a52" className="stroke-tech" strokeWidth={2.5} />
       <path d="M-30 -2 A30 10 0 0 0 30 -2" fill="none" className="stroke-tech" strokeWidth={1.5} opacity={0.6} />
-      <Caption y={44} text={UI.databaseName.tech} lens="tech" tone="text" />
-      <Caption y={61} text={UI.databaseBook.tech(Number(node.label ?? '0'))} lens="tech" />
-      <Standby lens="tech" orientation={orientation} />
+      <Caption y={44} text={ui.databaseName.tech} lens="tech" tone="text" />
+      <Caption y={61} text={ui.databaseBook.tech(Number(node.label ?? '0'))} lens="tech" />
+      <Standby ui={ui} lens="tech" orientation={orientation} />
     </g>
   );
 }
 
-export function createRdsSkins(input: RdsSkinInput): Record<Lens, Skin> {
+export function createRdsSkins(ui: RdsContent['ui'], input: RdsSkinInput): Record<Lens, Skin> {
   return {
     nontech: {
       name: 'nontech',
       edgeClassName: 'stroke-nontech',
       renderNode(node) {
-        if (node.kind === 'clients') return <Customers />;
-        if (node.kind === 'instance') return <Kitchen node={node} input={input} />;
-        if (node.kind === 'database') return <SharedBook node={node} orientation={input.orientation} />;
+        if (node.kind === 'clients') return <Customers ui={ui} />;
+        if (node.kind === 'instance') return <Kitchen ui={ui} node={node} input={input} />;
+        if (node.kind === 'database') return <SharedBook ui={ui} node={node} orientation={input.orientation} />;
         return null;
       },
     },
@@ -217,9 +215,9 @@ export function createRdsSkins(input: RdsSkinInput): Record<Lens, Skin> {
       name: 'tech',
       edgeClassName: 'stroke-tech',
       renderNode(node) {
-        if (node.kind === 'clients') return <Users />;
-        if (node.kind === 'instance') return <AppServer node={node} input={input} />;
-        if (node.kind === 'database') return <Rds node={node} orientation={input.orientation} />;
+        if (node.kind === 'clients') return <Users ui={ui} />;
+        if (node.kind === 'instance') return <AppServer ui={ui} node={node} input={input} />;
+        if (node.kind === 'database') return <Rds ui={ui} node={node} orientation={input.orientation} />;
         return null;
       },
     },

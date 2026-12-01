@@ -4,6 +4,7 @@ import { siteContent } from "@/content/vi/site";
 import { ProgressProvider } from "@/lib/ProgressProvider";
 import { ChapterView } from "./ChapterView";
 import { dynamicParams, generateStaticParams } from "./page";
+import { ViLocale } from "@/test/ViLocale";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/chapters/scaling/" }));
 
@@ -18,6 +19,7 @@ describe("chapter route", () => {
       <ProgressProvider storage={null}>
         <ChapterView slug="scaling" />
       </ProgressProvider>,
+      { wrapper: ViLocale },
     );
     const toggle = await screen.findByRole("switch");
     expect(toggle).toHaveAttribute("aria-checked", "false");
@@ -36,6 +38,7 @@ describe("chapter route", () => {
       <ProgressProvider storage={storage}>
         <ChapterView slug="scaling" />
       </ProgressProvider>,
+      { wrapper: ViLocale },
     );
     expect(await screen.findByRole("switch")).toHaveAttribute("aria-checked", "true");
     expect(screen.queryByRole("link", { name: siteContent.chapter.chooseTrack })).toBeNull();

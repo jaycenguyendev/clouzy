@@ -5,6 +5,7 @@ import { rdsContent as C } from '@/content/vi/rds';
 import { siteContent } from '@/content/vi/site';
 import { ProgressProvider, useProgress } from '@/lib/ProgressProvider';
 import { RdsChapter } from './RdsChapter';
+import { ViLocale } from '@/test/ViLocale';
 
 type Lens = 'nontech' | 'tech';
 
@@ -19,6 +20,7 @@ function setup(lens: Lens = 'tech') {
       <RdsChapter initialLens={lens} />
       <CompletedProbe />
     </ProgressProvider>,
+    { wrapper: ViLocale },
   );
 }
 
@@ -43,7 +45,7 @@ describe('RdsChapter', () => {
     press('order');
     expect(scene()).toHaveAttribute('data-local-orders', '1,0');
     press('lookup');
-    expect(screen.getByText(C.ui.event.missing.tech('B', C.ui.orderName.tech('don-1')))).toBeInTheDocument();
+    expect(screen.getByText(C.ui.event.missing.tech('B', C.ui.orderName.tech('ord-1')))).toBeInTheDocument();
     press('replace');
     expect(screen.getByText(C.ui.event.replaced.tech('A', 'A2', 1))).toBeInTheDocument();
     expect(scene()).toHaveAttribute('data-local-orders', '0,0');
@@ -58,7 +60,7 @@ describe('RdsChapter', () => {
     expect(scene()).toHaveAttribute('data-mode', 'database');
     press('order');
     press('lookup');
-    expect(screen.getByText(C.ui.event.found.tech('B', C.ui.orderName.tech('don-2')))).toBeInTheDocument();
+    expect(screen.getByText(C.ui.event.found.tech('B', C.ui.orderName.tech('ord-2')))).toBeInTheDocument();
     expect(screen.queryByText(C.success.tech)).toBeNull();
     press('replace');
 
@@ -110,7 +112,7 @@ describe('RdsChapter', () => {
     expect(screen.getByRole('switch', { name: siteContent.chapter.lensSwitch })).toHaveAttribute('aria-checked', 'false');
     expect(nodeIds()).toEqual(before);
     expect(scene()).toHaveAttribute('data-local-orders', '2,0');
-    expect(screen.getByText(C.ui.event.missing.nontech('B', C.ui.orderName.nontech('don-2')))).toBeInTheDocument();
+    expect(screen.getByText(C.ui.event.missing.nontech('B', C.ui.orderName.nontech('ord-2')))).toBeInTheDocument();
     expect(screen.getByText(C.steps.nontech.local)).toBeInTheDocument();
 
     press('replace', 'nontech');

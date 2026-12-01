@@ -6,6 +6,7 @@ import { scalingContent } from '@/content/vi/scaling';
 import { siteContent } from '@/content/vi/site';
 import { ProgressProvider } from '@/lib/ProgressProvider';
 import { chapterRegistry } from './registry';
+import { ViLocale } from '@/test/ViLocale';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => '/chapters/scaling/' }));
 
@@ -15,6 +16,7 @@ describe('chapterRegistry', () => {
       <ProgressProvider storage={null}>
         <ChapterView slug="scaling" />
       </ProgressProvider>,
+      { wrapper: ViLocale },
     );
     expect(await screen.findByText(scalingContent.hook.nontech)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: siteContent.chapter.chooseTrack })).toHaveAttribute('href', '/');

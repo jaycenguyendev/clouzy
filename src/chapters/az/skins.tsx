@@ -1,12 +1,11 @@
 'use client';
 
-import { azContent } from '@/content/vi/az';
+import type { AzContent } from '@/content/types';
 import type { Lens } from '@/lib/types';
 import type { Skin } from '@/scene/skins';
 import type { Orientation, SceneNode } from '@/scene/types';
 import type { ZoneId } from '@/sim/az/types';
 
-const UI = azContent.ui;
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
 function sizeOf(node: SceneNode): { w: number; h: number } {
@@ -51,7 +50,7 @@ function Label({
   );
 }
 
-function RegionFrame({ node, lens }: { node: SceneNode; lens: Lens }) {
+function RegionFrame({ ui, node, lens }: { ui: AzContent['ui']; node: SceneNode; lens: Lens }) {
   const { w, h } = sizeOf(node);
   return (
     <g data-part="region" pointerEvents="none">
@@ -67,12 +66,12 @@ function RegionFrame({ node, lens }: { node: SceneNode; lens: Lens }) {
         strokeWidth={2}
         strokeDasharray={lens === 'tech' ? '10 8' : undefined}
       />
-      <Label x={-w / 2 + 16} y={h / 2 - 9} text={UI.regionName[lens]} lens={lens} anchor="start" size={12} />
+      <Label x={-w / 2 + 16} y={h / 2 - 9} text={ui.regionName[lens]} lens={lens} anchor="start" size={12} />
     </g>
   );
 }
 
-function ZoneFrame({ node, lens, orientation }: { node: SceneNode; lens: Lens; orientation: Orientation }) {
+function ZoneFrame({ ui, node, lens, orientation }: { ui: AzContent['ui']; node: SceneNode; lens: Lens; orientation: Orientation }) {
   const { w, h } = sizeOf(node);
   const down = isDown(node);
   const zone = (node.label ?? 'a') as ZoneId;
@@ -100,21 +99,21 @@ function ZoneFrame({ node, lens, orientation }: { node: SceneNode; lens: Lens; o
           ))}
         </g>
       )}
-      <Label y={top + 26} text={UI.zoneName[lens][zone]} lens={lens} tone={down ? 'danger' : 'text'} size={titleSize} />
+      <Label y={top + 26} text={ui.zoneName[lens][zone]} lens={lens} tone={down ? 'danger' : 'text'} size={titleSize} />
       {down && (
         <g data-part="zone-down">
           <path
             d={`M${-w / 2 + 18} ${top + 10} l-8 13 h6 l-4 12 l11 -16 h-6 z`}
             className="fill-danger"
           />
-          <Label y={top + 46} text={UI.zoneDown[lens]} lens={lens} tone="danger" size={12} />
+          <Label y={top + 46} text={ui.zoneDown[lens]} lens={lens} tone="danger" size={12} />
         </g>
       )}
     </g>
   );
 }
 
-function Dispatcher({ lens }: { lens: Lens }) {
+function Dispatcher({ ui, lens }: { ui: AzContent['ui']; lens: Lens }) {
   return (
     <g data-part="lb">
       {lens === 'tech' ? (
@@ -129,12 +128,12 @@ function Dispatcher({ lens }: { lens: Lens }) {
           <rect x={-15} y={2} width={30} height={20} rx={9} className="fill-nontech" />
         </>
       )}
-      <Label x={42} y={5} text={UI.lbName[lens]} lens={lens} tone="text" anchor="start" />
+      <Label x={42} y={5} text={ui.lbName[lens]} lens={lens} tone="text" anchor="start" />
     </g>
   );
 }
 
-function Server({ node, lens }: { node: SceneNode; lens: Lens }) {
+function Server({ ui, node, lens }: { ui: AzContent['ui']; node: SceneNode; lens: Lens }) {
   const down = isDown(node);
   return (
     <g data-part="instance" data-down={down}>
@@ -157,20 +156,20 @@ function Server({ node, lens }: { node: SceneNode; lens: Lens }) {
         )}
       </g>
       {down && <path d="M-10 -10 L10 10 M10 -10 L-10 10" className="stroke-danger" strokeWidth={3.5} strokeLinecap="round" />}
-      <Label y={36} text={UI.instanceName[lens](node.id)} lens={lens} tone={down ? 'muted' : 'text'} />
+      <Label y={36} text={ui.instanceName[lens](node.id)} lens={lens} tone={down ? 'muted' : 'text'} />
     </g>
   );
 }
 
-export function createAzSkins(orientation: Orientation): Record<Lens, Skin> {
+export function createAzSkins(ui: AzContent['ui'], orientation: Orientation): Record<Lens, Skin> {
   const make = (lens: Lens): Skin => ({
     name: lens,
     edgeClassName: lens === 'tech' ? 'stroke-tech' : 'stroke-nontech',
     renderNode(node) {
-      if (node.kind === 'region') return <RegionFrame node={node} lens={lens} />;
-      if (node.kind === 'zone') return <ZoneFrame node={node} lens={lens} orientation={orientation} />;
-      if (node.kind === 'loadBalancer') return <Dispatcher lens={lens} />;
-      if (node.kind === 'instance') return <Server node={node} lens={lens} />;
+      if (node.kind === 'region') return <RegionFrame ui={ui} node={node} lens={lens} />;
+      if (node.kind === 'zone') return <ZoneFrame ui={ui} node={node} lens={lens} orientation={orientation} />;
+      if (node.kind === 'loadBalancer') return <Dispatcher ui={ui} lens={lens} />;
+      if (node.kind === 'instance') return <Server ui={ui} node={node} lens={lens} />;
       return null;
     },
   });

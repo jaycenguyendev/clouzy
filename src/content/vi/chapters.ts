@@ -1,6 +1,6 @@
-import type { ChapterMeta } from "../types";
+import type { ChaptersContent } from "../types";
 
-export const chapters: ChapterMeta[] = [
+export const chapters: ChaptersContent = [
   { slug: "cloud", order: 1, available: true, title: { nontech: "Tự xây bếp hay thuê bếp?", tech: "Server ở nhà hay thuê cloud?" } },
   { slug: "ec2", order: 2, available: true, title: { nontech: "Thuê một căn bếp", tech: "EC2: launch một instance" } },
   { slug: "s3", order: 3, available: true, title: { nontech: "Kho gửi đồ không đáy", tech: "S3: bucket và object" } },

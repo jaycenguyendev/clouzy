@@ -1,15 +1,13 @@
 'use client';
 
 import { motion, useReducedMotion } from 'motion/react';
-import type { CloudSide } from '@/content/types';
-import { cloudContent } from '@/content/vi/cloud';
+import type { CloudContent, CloudSide } from '@/content/types';
 import type { Lens } from '@/lib/types';
 import type { Skin } from '@/scene/skins';
 import type { SceneNode } from '@/scene/types';
 import { MAX_DEMAND } from '@/sim/cloud/constants';
 import type { SideFlow } from '@/sim/cloud/types';
 
-const UI = cloudContent.ui;
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 const KITCHEN_H = 56;
 
@@ -35,7 +33,7 @@ function Caption({ y, text, lens, danger }: { y: number; text: string; lens: Len
   );
 }
 
-function Customers({ lens }: { lens: Lens }) {
+function Customers({ ui, lens }: { ui: CloudContent['ui']; lens: Lens }) {
   const shirts = ['#ff8f6b', '#ffb454', '#f6d365'];
   return (
     <g>
@@ -45,18 +43,18 @@ function Customers({ lens }: { lens: Lens }) {
           <rect x={-11} y={-6} width={22} height={30} rx={10} fill={shirts[i]} />
         </g>
       ))}
-      <Caption y={48} text={UI.clients[lens]} lens={lens} />
+      <Caption y={48} text={ui.clients[lens]} lens={lens} />
     </g>
   );
 }
 
-function Users({ lens }: { lens: Lens }) {
+function Users({ ui, lens }: { ui: CloudContent['ui']; lens: Lens }) {
   return (
     <g>
       <rect x={-38} y={-28} width={76} height={56} rx={12} fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
       <circle r={14} className="fill-none stroke-tech" strokeWidth={2} />
       <path d="M-14 0 H14 M0 -14 C 8 -6 8 6 0 14 C -8 6 -8 -6 0 -14" className="fill-none stroke-tech" strokeWidth={2} />
-      <Caption y={46} text={UI.clients[lens]} lens={lens} />
+      <Caption y={46} text={ui.clients[lens]} lens={lens} />
     </g>
   );
 }
@@ -91,18 +89,18 @@ function CapacityBar({ width, flow, lens }: { width: number; flow: SideFlow; len
   );
 }
 
-function KitchenCaptions({ flow, lens }: { flow: SideFlow; lens: Lens }) {
+function KitchenCaptions({ ui, flow, lens }: { ui: CloudContent['ui']; flow: SideFlow; lens: Lens }) {
   const second =
-    flow.dropped > 0 ? UI.dropped[lens](Math.round(flow.dropped)) : flow.idle > 0 ? UI.idle[lens](Math.round(flow.idle)) : null;
+    flow.dropped > 0 ? ui.dropped[lens](Math.round(flow.dropped)) : flow.idle > 0 ? ui.idle[lens](Math.round(flow.idle)) : null;
   return (
     <>
-      <Caption y={KITCHEN_H / 2 + 16} text={UI.capacity[lens](Math.round(flow.capacity))} lens={lens} />
+      <Caption y={KITCHEN_H / 2 + 16} text={ui.capacity[lens](Math.round(flow.capacity))} lens={lens} />
       {second && <Caption y={KITCHEN_H / 2 + 46} text={second} lens={lens} danger={flow.dropped > 0} />}
     </>
   );
 }
 
-function Kitchen({ node, flow }: { node: SceneNode; flow: SideFlow }) {
+function Kitchen({ ui, node, flow }: { ui: CloudContent['ui']; node: SceneNode; flow: SideFlow }) {
   const reduced = useReducedMotion() ?? false;
   const w = kitchenWidth(Number(node.size ?? flow.capacity));
   const overloaded = node.status === 'overloaded';
@@ -137,12 +135,12 @@ function Kitchen({ node, flow }: { node: SceneNode; flow: SideFlow }) {
           style={{ filter: 'drop-shadow(0 0 6px var(--danger))' }}
         />
       )}
-      <KitchenCaptions flow={flow} lens="nontech" />
+      <KitchenCaptions ui={ui} flow={flow} lens="nontech" />
     </g>
   );
 }
 
-function ServerBox({ node, flow }: { node: SceneNode; flow: SideFlow }) {
+function ServerBox({ ui, node, flow }: { ui: CloudContent['ui']; node: SceneNode; flow: SideFlow }) {
   const reduced = useReducedMotion() ?? false;
   const w = kitchenWidth(Number(node.size ?? flow.capacity));
   const overloaded = node.status === 'overloaded';
@@ -174,12 +172,12 @@ function ServerBox({ node, flow }: { node: SceneNode; flow: SideFlow }) {
         </g>
       )}
       <CapacityBar width={w} flow={flow} lens="tech" />
-      <KitchenCaptions flow={flow} lens="tech" />
+      <KitchenCaptions ui={ui} flow={flow} lens="tech" />
     </g>
   );
 }
 
-function Meter({ node, lens }: { node: SceneNode; lens: Lens }) {
+function Meter({ ui, node, lens }: { ui: CloudContent['ui']; node: SceneNode; lens: Lens }) {
   const reduced = useReducedMotion() ?? false;
   const fill = 76 * Math.min(Math.max(node.load, 0), 1);
   return (
@@ -196,12 +194,12 @@ function Meter({ node, lens }: { node: SceneNode; lens: Lens }) {
         rx={4}
         className="fill-warn"
       />
-      <Caption y={32} text={UI.meter[lens]} lens={lens} />
+      <Caption y={32} text={ui.meter[lens]} lens={lens} />
     </g>
   );
 }
 
-export function createCloudSkins(flows: Record<CloudSide, SideFlow>): Record<Lens, Skin> {
+export function createCloudSkins(ui: CloudContent['ui'], flows: Record<CloudSide, SideFlow>): Record<Lens, Skin> {
   return {
     nontech: {
       name: 'nontech',
@@ -209,11 +207,11 @@ export function createCloudSkins(flows: Record<CloudSide, SideFlow>): Record<Len
       renderNode(node) {
         switch (node.kind) {
           case 'clients':
-            return <Customers lens="nontech" />;
+            return <Customers ui={ui} lens="nontech" />;
           case 'instance':
-            return <Kitchen node={node} flow={flows[sideOf(node)]} />;
+            return <Kitchen ui={ui} node={node} flow={flows[sideOf(node)]} />;
           case 'meter':
-            return <Meter node={node} lens="nontech" />;
+            return <Meter ui={ui} node={node} lens="nontech" />;
           default:
             return null;
         }
@@ -225,11 +223,11 @@ export function createCloudSkins(flows: Record<CloudSide, SideFlow>): Record<Len
       renderNode(node) {
         switch (node.kind) {
           case 'clients':
-            return <Users lens="tech" />;
+            return <Users ui={ui} lens="tech" />;
           case 'instance':
-            return <ServerBox node={node} flow={flows[sideOf(node)]} />;
+            return <ServerBox ui={ui} node={node} flow={flows[sideOf(node)]} />;
           case 'meter':
-            return <Meter node={node} lens="tech" />;
+            return <Meter ui={ui} node={node} lens="tech" />;
           default:
             return null;
         }

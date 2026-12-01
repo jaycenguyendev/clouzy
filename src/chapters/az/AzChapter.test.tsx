@@ -6,6 +6,7 @@ import { siteContent } from '@/content/vi/site';
 import { ProgressProvider, useProgress } from '@/lib/ProgressProvider';
 import type { ZoneId } from '@/sim/az/types';
 import { AzChapter } from './AzChapter';
+import { ViLocale } from '@/test/ViLocale';
 
 type Lens = 'nontech' | 'tech';
 
@@ -20,6 +21,7 @@ function setup(lens: Lens = 'tech') {
       <AzChapter initialLens={lens} />
       <CompletedProbe />
     </ProgressProvider>,
+    { wrapper: ViLocale },
   );
 }
 

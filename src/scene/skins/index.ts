@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
+import type { SceneContent } from '@/content/types';
 import type { Lens } from '@/lib/types';
 import type { SceneNode } from '../types';
-import { nontechSkin } from './nontech';
-import { techSkin } from './tech';
+import { createNontechSkin } from './nontech';
+import { createTechSkin } from './tech';
 
 export interface Skin {
   name: Lens;
@@ -10,7 +11,9 @@ export interface Skin {
   edgeClassName: string;
 }
 
-export const skins: Record<Lens, Skin> = {
-  nontech: nontechSkin,
-  tech: techSkin,
-};
+export function createSceneSkins(scene: SceneContent): Record<Lens, Skin> {
+  return {
+    nontech: createNontechSkin(scene.nontech),
+    tech: createTechSkin(scene.tech),
+  };
+}

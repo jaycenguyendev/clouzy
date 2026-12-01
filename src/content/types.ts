@@ -1,4 +1,4 @@
-import type { ChapterSlug, Lens } from "@/lib/types";
+import type { ChapterSlug, Lens, Track } from "@/lib/types";
 import type { InstanceType } from "@/sim/ec2/constants";
 import type { Ec2Step } from "@/sim/ec2/layout";
 import type { Ec2Status } from "@/sim/ec2/types";
@@ -11,12 +11,61 @@ import type { ZoneId } from "@/sim/az/types";
 
 export type PerLens<T> = Record<Lens, T>;
 
+export interface SiteContent {
+  siteName: string;
+  description: string;
+  landing: {
+    titleLead: string;
+    titleHighlight: string;
+    subtitle: string;
+    continueLink: string;
+    doors: Record<Track, { title: string; description: string }>;
+  };
+  journey: { heading: string; comingSoon: string };
+  header: { changeTrack: string };
+  chapter: { chooseTrack: string; lensSwitch: string; next: string };
+}
+
+export interface NodeLabels {
+  clients: string;
+  loadBalancer: string;
+  instance(id: string): string;
+  pending: string;
+  overloaded: string;
+  draining: string;
+  load(percent: number): string;
+}
+
+export type SceneContent = Record<Lens, NodeLabels>;
+
+export interface SummaryContent {
+  heading: PerLens<string>;
+  intro: PerLens<string>;
+  loading: string;
+  congrats: PerLens<string>;
+  hostingLine: string;
+  journeyLink: string;
+  parts: {
+    users: PerLens<string>;
+    region: PerLens<string>;
+    zone: PerLens<{ a: string; b: string }>;
+    loadBalancer: PerLens<string>;
+    autoScaling: PerLens<string>;
+    instance: PerLens<string>;
+    dbPrimary: PerLens<string>;
+    dbStandby: PerLens<string>;
+    storage: PerLens<string>;
+  };
+}
+
 export interface ChapterMeta {
   slug: ChapterSlug;
   order: number;
   title: PerLens<string>;
   available: boolean;
 }
+
+export type ChaptersContent = ChapterMeta[];
 
 export interface QuizQuestion {
   id: string;
@@ -185,4 +234,17 @@ export interface AzContent extends BaseChapterContent<AzStep> {
       regions: AzRegionStop[];
     };
   };
+}
+
+export interface SiteBundle {
+  site: SiteContent;
+  chapters: ChaptersContent;
+  scene: SceneContent;
+  summary: SummaryContent;
+  scaling: ScalingContent;
+  cloud: CloudContent;
+  ec2: Ec2Content;
+  s3: S3Content;
+  rds: RdsContent;
+  az: AzContent;
 }

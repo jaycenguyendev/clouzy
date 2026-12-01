@@ -7,6 +7,7 @@ import { scalingContent as C } from '@/content/vi/scaling';
 import { ProgressProvider } from '@/lib/ProgressProvider';
 import { STORAGE_KEY } from '@/lib/progress';
 import { createManualScheduler } from '@/lib/scheduler';
+import { ViLocale } from '@/test/ViLocale';
 
 function playChapterToDone() {
   const scheduler = createManualScheduler();
@@ -14,6 +15,7 @@ function playChapterToDone() {
     <ProgressProvider>
       <ScalingChapter initialLens="tech" scheduler={scheduler} />
     </ProgressProvider>,
+    { wrapper: ViLocale },
   );
   act(() => scheduler.advance(0));
   const slot = (id: string) => document.querySelector(`[data-node-id="${id}"] [role="button"]`)!;
@@ -45,6 +47,7 @@ describe('progress flow through real localStorage', () => {
       <ProgressProvider>
         <JourneyMap />
       </ProgressProvider>,
+      { wrapper: ViLocale },
     );
     const index = chapters.findIndex((c) => c.slug === 'scaling');
     await waitFor(() => expect(screen.getAllByRole('listitem')[index]).toHaveAttribute('data-state', 'done'));

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { QuizQuestion } from '@/content/types';
-import { siteContent } from '@/content/vi/site';
+import { useContent } from '@/lib/LocaleProvider';
 import { useProgress } from '@/lib/ProgressProvider';
 import type { ChapterSlug, Lens } from '@/lib/types';
 import { Quiz } from './Quiz';
@@ -18,6 +18,7 @@ export function ChapterAfter({
   quiz: QuizQuestion[];
   sources: string[];
 }) {
+  const { site } = useContent();
   const { progress, complete } = useProgress();
   const chapterDone = progress.completed.includes(slug);
   return (
@@ -28,7 +29,7 @@ export function ChapterAfter({
           href="/journey/"
           className="self-start rounded-2xl bg-glow px-5 py-3 font-semibold text-bg motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
         >
-          {siteContent.chapter.next}
+          {site.chapter.next}
         </Link>
       )}
       {lens === 'tech' && (

@@ -1,5 +1,5 @@
 import type { RdsAction, RdsStep } from "@/content/types";
-import { lookupLatest, placeOrder, replaceServer } from "@/sim/rds/engine";
+import { lookupLatest, orderId, placeOrder, replaceServer } from "@/sim/rds/engine";
 import type { RdsState } from "@/sim/rds/types";
 
 export function rdsStep(s: RdsState): RdsStep {
@@ -17,7 +17,7 @@ export function applyAction(s: RdsState, action: RdsAction): RdsState {
 }
 
 function latestOrder(s: RdsState): string | null {
-  return s.nextOrder > 1 ? `don-${s.nextOrder - 1}` : null;
+  return s.nextOrder > 1 ? orderId(s.nextOrder - 1) : null;
 }
 
 // Orders only enter through slot A, so "A holds the latest order" is the precondition for both lessons

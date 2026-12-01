@@ -1,11 +1,14 @@
 import { fireEvent, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { scalingContent } from '@/content/vi/scaling';
+import { nodeLabels } from '@/content/vi/scene';
 import type { Lens } from '@/lib/types';
 import type { FlowStats } from '@/sim/scaling/types';
-import { skins } from './skins';
+import { createSceneSkins } from './skins';
 import type { SceneModel } from './types';
 import { Scene } from './Scene';
+
+const skins = createSceneSkins(nodeLabels);
 
 const reducedMotion = { value: false };
 

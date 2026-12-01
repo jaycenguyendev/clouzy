@@ -1,6 +1,6 @@
 import type { S3File, S3State } from './types';
 
-export const BUCKET = 'quan-banh-mi-cua-ban';
+export const BUCKET = 'clouzy-banh-mi-shop';
 export const REGION = 'ap-southeast-1';
 
 export function createInitialState(): S3State {

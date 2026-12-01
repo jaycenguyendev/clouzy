@@ -1,16 +1,6 @@
-import type { Lens } from '@/lib/types';
+import type { SceneContent } from '../types';
 
-export interface NodeLabels {
-  clients: string;
-  loadBalancer: string;
-  instance(id: string): string;
-  pending: string;
-  overloaded: string;
-  draining: string;
-  load(percent: number): string;
-}
-
-export const nodeLabels: Record<Lens, NodeLabels> = {
+export const nodeLabels: SceneContent = {
   nontech: {
     clients: 'Khách',
     loadBalancer: 'Người đứng cửa',

@@ -1,8 +1,7 @@
-import { nodeLabels } from '@/content/vi/scene';
+import type { NodeLabels } from '@/content/types';
 import type { NodeStatus, SceneNode } from '../types';
 import type { Skin } from './index';
 
-const L = nodeLabels.tech;
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
 const STATUS_CLASS: Record<NodeStatus, { stroke: string; fill: string }> = {
@@ -31,7 +30,7 @@ function Box({ w, h, className, dashed, glow }: { w: number; h: number; classNam
   );
 }
 
-function Users() {
+function Users({ L }: { L: NodeLabels }) {
   return (
     <g>
       <Box w={76} h={56} className="stroke-tech" />
@@ -44,7 +43,7 @@ function Users() {
   );
 }
 
-function LoadBalancer() {
+function LoadBalancer({ L }: { L: NodeLabels }) {
   return (
     <g>
       <Box w={72} h={72} className="stroke-tech" />
@@ -56,7 +55,7 @@ function LoadBalancer() {
   );
 }
 
-function Instance({ node }: { node: SceneNode }) {
+function Instance({ node, L }: { node: SceneNode; L: NodeLabels }) {
   const cls = STATUS_CLASS[node.status];
   const waiting = node.status === 'pending' || node.status === 'draining';
   const barWidth = 68 * Math.min(node.load, 1);
@@ -87,19 +86,21 @@ function Instance({ node }: { node: SceneNode }) {
   );
 }
 
-export const techSkin: Skin = {
-  name: 'tech',
-  edgeClassName: 'stroke-tech',
-  renderNode(node) {
-    switch (node.kind) {
-      case 'clients':
-        return <Users />;
-      case 'loadBalancer':
-        return <LoadBalancer />;
-      case 'instance':
-        return <Instance node={node} />;
-      default:
-        return null;
-    }
-  },
-};
+export function createTechSkin(L: NodeLabels): Skin {
+  return {
+    name: 'tech',
+    edgeClassName: 'stroke-tech',
+    renderNode(node) {
+      switch (node.kind) {
+        case 'clients':
+          return <Users L={L} />;
+        case 'loadBalancer':
+          return <LoadBalancer L={L} />;
+        case 'instance':
+          return <Instance node={node} L={L} />;
+        default:
+          return null;
+      }
+    },
+  };
+}

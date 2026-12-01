@@ -2,21 +2,21 @@
 
 import Link from "next/link";
 import type { ChapterMeta } from "@/content/types";
-import { chapters as allChapters } from "@/content/vi/chapters";
-import { siteContent } from "@/content/vi/site";
-import { summaryContent } from "@/content/vi/summary";
+import { useContent } from "@/lib/LocaleProvider";
 import { useProgress } from "@/lib/ProgressProvider";
 import { CHAPTER_SLUGS } from "@/lib/types";
 
-export function JourneyMap({ chapters = allChapters }: { chapters?: ChapterMeta[] }) {
+export function JourneyMap({ chapters }: { chapters?: ChapterMeta[] }) {
+  const content = useContent();
+  const { site } = content;
   const { progress, hydrated } = useProgress();
   const lens = progress.track ?? "nontech";
-  const stops = [...chapters].sort((a, b) => a.order - b.order);
+  const stops = [...(chapters ?? content.chapters)].sort((a, b) => a.order - b.order);
   const allDone = CHAPTER_SLUGS.every((slug) => progress.completed.includes(slug));
 
   return (
     <main className="mx-auto w-full max-w-xl px-4 py-10">
-      <h1 className="mb-8 text-3xl font-extrabold tracking-tight">{siteContent.journey.heading}</h1>
+      <h1 className="mb-8 text-3xl font-extrabold tracking-tight">{site.journey.heading}</h1>
       <ol className="relative flex flex-col gap-6">
         <span aria-hidden className="absolute bottom-4 left-5 top-4 w-0.5 bg-surface-2" />
         {stops.map((chapter) => {
@@ -57,7 +57,7 @@ export function JourneyMap({ chapters = allChapters }: { chapters?: ChapterMeta[
                 </span>
                 {!chapter.available && (
                   <span className="w-fit rounded-full bg-surface-2 px-2.5 py-0.5 text-xs text-muted">
-                    {siteContent.journey.comingSoon}
+                    {site.journey.comingSoon}
                   </span>
                 )}
               </span>
@@ -90,7 +90,7 @@ export function JourneyMap({ chapters = allChapters }: { chapters?: ChapterMeta[
               : "border border-surface-2 text-muted hover:text-text"
           }`}
         >
-          {summaryContent.journeyLink}
+          {content.summary.journeyLink}
         </Link>
       )}
     </main>

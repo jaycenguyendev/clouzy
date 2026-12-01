@@ -6,6 +6,7 @@ import { ProgressProvider, useProgress } from '@/lib/ProgressProvider';
 import { createManualScheduler } from '@/lib/scheduler';
 import { GOAL_RPS, INSTANCE_SPECS, LAUNCH_SEC, STOP_SEC, type InstanceType } from '@/sim/ec2/constants';
 import { Ec2Chapter } from './Ec2Chapter';
+import { ViLocale } from '@/test/ViLocale';
 
 function CompletedProbe() {
   const { progress } = useProgress();
@@ -19,6 +20,7 @@ function setup(lens: 'nontech' | 'tech' = 'tech') {
       <Ec2Chapter initialLens={lens} scheduler={scheduler} />
       <CompletedProbe />
     </ProgressProvider>,
+    { wrapper: ViLocale },
   );
   act(() => scheduler.advance(0));
   const run = (simSeconds: number) => {

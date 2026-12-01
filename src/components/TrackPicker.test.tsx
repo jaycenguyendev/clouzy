@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { siteContent } from "@/content/vi/site";
 import { TrackPicker } from "./TrackPicker";
+import { ViLocale } from "@/test/ViLocale";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
@@ -24,7 +25,7 @@ describe("TrackPicker", () => {
 
   it("choosing the tech door saves the track then goes to the journey", async () => {
     const user = userEvent.setup();
-    render(<TrackPicker />);
+    render(<TrackPicker />, { wrapper: ViLocale });
     await user.click(screen.getByRole("button", { name: new RegExp(siteContent.landing.doors.tech.title) }));
     expect(setTrack).toHaveBeenCalledWith("tech");
     await waitFor(() => expect(push).toHaveBeenCalledWith("/journey/"));
@@ -32,26 +33,26 @@ describe("TrackPicker", () => {
 
   it("choosing the nontech door saves nontech", async () => {
     const user = userEvent.setup();
-    render(<TrackPicker />);
+    render(<TrackPicker />, { wrapper: ViLocale });
     await user.click(screen.getByRole("button", { name: new RegExp(siteContent.landing.doors.nontech.title) }));
     expect(setTrack).toHaveBeenCalledWith("nontech");
   });
 
   it("shows no continue link without a saved track", () => {
-    render(<TrackPicker />);
+    render(<TrackPicker />, { wrapper: ViLocale });
     expect(screen.queryByRole("link", { name: siteContent.landing.continueLink })).toBeNull();
   });
 
   it("shows a continue link to the journey once a track is saved", () => {
     track = "tech";
-    render(<TrackPicker />);
+    render(<TrackPicker />, { wrapper: ViLocale });
     expect(screen.getByRole("link", { name: siteContent.landing.continueLink })).toHaveAttribute("href", expect.stringMatching(/^\/journey\/?$/));
   });
 
   it("hides the continue link before hydration", () => {
     track = "tech";
     hydrated = false;
-    render(<TrackPicker />);
+    render(<TrackPicker />, { wrapper: ViLocale });
     expect(screen.queryByRole("link", { name: siteContent.landing.continueLink })).toBeNull();
   });
 });

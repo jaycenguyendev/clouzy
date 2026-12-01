@@ -5,6 +5,7 @@ import { siteContent } from '@/content/vi/site';
 import { ProgressProvider, useProgress } from '@/lib/ProgressProvider';
 import { createManualScheduler } from '@/lib/scheduler';
 import { ScalingChapter } from './ScalingChapter';
+import { ViLocale } from '@/test/ViLocale';
 
 function CompletedProbe() {
   const { progress } = useProgress();
@@ -18,6 +19,7 @@ function setup(lens: 'nontech' | 'tech' = 'tech') {
       <ScalingChapter initialLens={lens} scheduler={scheduler} />
       <CompletedProbe />
     </ProgressProvider>,
+    { wrapper: ViLocale },
   );
   act(() => scheduler.advance(0));
   const run = (simSeconds: number) => {

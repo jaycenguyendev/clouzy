@@ -1,6 +1,6 @@
 import type { AppServer, RdsState } from "./types";
 
-const orderId = (n: number) => `don-${n}`;
+export const orderId = (n: number) => `ord-${n}`;
 
 export function createInitialState(): RdsState {
   return {

@@ -1,7 +1,6 @@
-import { azContent } from '@/content/vi/az';
+import { useContent } from '@/lib/LocaleProvider';
 import type { Lens } from '@/lib/types';
 
-const MAP = azContent.ui.regionMap;
 const HOME = 'ap-southeast-1';
 
 // Equirectangular positions on a 360x180 canvas (x = lon + 180, y = 90 - lat).
@@ -22,6 +21,7 @@ const LAND = [
 ];
 
 export function RegionMap({ lens }: { lens: Lens }) {
+  const MAP = useContent().az.ui.regionMap;
   const accent = lens === 'tech' ? 'fill-tech' : 'fill-nontech';
   const mono = lens === 'tech' ? 'font-mono' : '';
   return (

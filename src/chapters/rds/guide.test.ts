@@ -33,7 +33,7 @@ describe("rds guide", () => {
   it("buttons act on slots, so A keeps working after it is replaced", () => {
     const s = run(createInitialState(), ["replace", "replace", "order"]);
     expect(s.servers[0].id).toBe("A3");
-    expect(s.servers[0].localOrders).toEqual(["don-1"]);
+    expect(s.servers[0].localOrders).toEqual(["ord-1"]);
   });
 
   it("names the next action for tricky orders", () => {
