@@ -1,6 +1,6 @@
 export function NontechDoorArt() {
   return (
-    <svg viewBox="0 0 240 200" aria-hidden="true" className="mb-4 block h-[120px] w-full sm:absolute sm:inset-x-6 sm:top-6 sm:mb-0 sm:h-[210px] sm:w-[calc(100%-3rem)]">
+    <svg viewBox="0 0 240 200" aria-hidden="true" className="mb-4 block h-[120px] w-full sm:h-[170px]">
       <rect x="40" y="70" width="160" height="110" rx="18" fill="#2a1f17" stroke="#ffb454" strokeWidth="3" />
       <path d="M28 76 L120 22 L212 76 Z" fill="#ffb454" />
       <rect x="66" y="104" width="108" height="40" rx="8" fill="#3b2a1f" />
@@ -13,7 +13,7 @@ export function NontechDoorArt() {
 
 export function TechDoorArt() {
   return (
-    <svg viewBox="0 0 240 200" aria-hidden="true" className="mb-4 block h-[120px] w-full sm:absolute sm:inset-x-6 sm:top-6 sm:mb-0 sm:h-[210px] sm:w-[calc(100%-3rem)]">
+    <svg viewBox="0 0 240 200" aria-hidden="true" className="mb-4 block h-[120px] w-full sm:h-[170px]">
       <rect x="30" y="40" width="70" height="44" rx="10" fill="none" stroke="#7aa2ff" strokeWidth="3" />
       <rect x="140" y="20" width="70" height="44" rx="10" fill="none" stroke="#7aa2ff" strokeWidth="3" />
       <rect x="140" y="80" width="70" height="44" rx="10" fill="none" stroke="#7aa2ff" strokeWidth="3" />
