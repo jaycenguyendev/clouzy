@@ -50,7 +50,7 @@ export const siteContent: SiteContent = {
     progress: (step, total) => `Bước ${step}/${total}`,
     locked: {
       title: (questions) => `Giải thích + ${questions} câu hỏi nhanh`,
-      body: (steps) => `Mở khoá khi bạn xong cả ${steps} bước.`,
+      body: () => 'Làm xong các bước bên dưới để mở khoá.',
       quizGoal: (questions) => `Trả lời ${questions} câu hỏi`,
     },
   },

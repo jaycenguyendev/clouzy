@@ -27,8 +27,8 @@ function renderShell(locale: Locale, completed: number, showAfterPlay = false) {
 
 describe("ChapterShell locked teaser", () => {
   it.each([
-    ["vi", "Giải thích + 2 câu hỏi nhanh", "Mở khoá khi bạn xong cả 3 bước."],
-    ["en", "Explanation + 2 quick questions", "Unlocks when you finish all 3 steps."],
+    ["vi", "Giải thích + 2 câu hỏi nhanh", "Làm xong các bước bên dưới để mở khoá."],
+    ["en", "Explanation + 2 quick questions", "Finish the steps below to unlock it."],
   ] as const)("says what unlocks and when in %s", (locale, title, body) => {
     renderShell(locale, 0);
     const teaser = screen.getByTestId("locked-teaser");

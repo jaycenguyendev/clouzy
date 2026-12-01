@@ -40,7 +40,7 @@ describe("chapter goals", () => {
     expect(bundles.en.site.chapter.progress(2, 3)).toBe("Step 2 of 3");
     expect(bundles.vi.site.chapter.locked.title(3)).toBe("Giải thích + 3 câu hỏi nhanh");
     expect(bundles.en.site.chapter.locked.title(3)).toBe("Explanation + 3 quick questions");
-    expect(bundles.vi.site.chapter.locked.body(4)).toBe("Mở khoá khi bạn xong cả 4 bước.");
-    expect(bundles.en.site.chapter.locked.body(4)).toBe("Unlocks when you finish all 4 steps.");
+    expect(bundles.vi.site.chapter.locked.body(4)).toBe("Làm xong các bước bên dưới để mở khoá.");
+    expect(bundles.en.site.chapter.locked.body(4)).toBe("Finish the steps below to unlock it.");
   });
 });

@@ -50,7 +50,7 @@ export const siteContent: SiteContent = {
     progress: (step, total) => `Step ${step} of ${total}`,
     locked: {
       title: (questions) => `Explanation + ${questions} quick questions`,
-      body: (steps) => `Unlocks when you finish all ${steps} steps.`,
+      body: () => 'Finish the steps below to unlock it.',
       quizGoal: (questions) => `Answer ${questions} questions`,
     },
   },
