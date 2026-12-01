@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
+import { chapterProgress } from '@/lib/chapterProgress';
 import { Palette, type PaletteItem } from '@/components/Palette';
 import type { S3Content, S3Step } from '@/content/types';
 import { useContent } from '@/lib/LocaleProvider';
@@ -163,9 +164,12 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
   const accentBg = lens === 'tech' ? 'bg-tech' : 'bg-nontech';
   const retrieval = state.lastGet?.found ? { key: state.lastGet.key, count: getCount } : null;
 
+  const progress = chapterProgress('s3', step, C.goals[lens]);
+
   const play = (
     <ChapterFrame
       slug="s3"
+      progress={progress}
       hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
@@ -266,6 +270,8 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="s3" lens={lens} quiz={C.quiz} sources={C.sources} />}
+      quizCount={C.quiz.length}
+      progress={progress}
       showAfterPlay={step === 'done'}
     />
   );

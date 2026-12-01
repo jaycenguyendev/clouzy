@@ -31,6 +31,18 @@ export const rdsContent: RdsContent = {
       done: "Server không còn giữ dữ liệu (stateless): đọc ở server nào cũng thấy đơn, và thay server không mất đơn.",
     },
   },
+  goals: {
+    nontech: {
+      local: "Thử sổ riêng của từng bếp",
+      placeDb: "Đặt “Sổ chung” vào ô trống",
+      shared: "Thử lại với sổ chung",
+    },
+    tech: {
+      local: "Thử lưu đơn trên từng server",
+      placeDb: "Đặt Amazon RDS vào ô trống",
+      shared: "Thử lại với database chung",
+    },
+  },
   hints: {
     nontech: {
       placeDb: "Bạn chưa cầm sổ. Chạm “Sổ chung” trước rồi chạm ô trống, hoặc kéo “Sổ chung” thả vào ô.",

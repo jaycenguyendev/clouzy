@@ -55,6 +55,20 @@ export const azContent: AzContent = {
       done: "The app runs in several AZs: when one AZ goes down, the load balancer keeps sending requests to the healthy instances.",
     },
   },
+  goals: {
+    nontech: {
+      concentrated: "Cut power to Building A, restore",
+      spread: "Move a kitchen to another building",
+      failAgain: "Cut Building A's power again",
+      region: "Look at other cities",
+    },
+    tech: {
+      concentrated: "Fail AZ-a, then restore it",
+      spread: "Move an instance to another AZ",
+      failAgain: "Fail AZ-a again",
+      region: "Look at other Regions",
+    },
+  },
   hints: { nontech: {}, tech: {} },
   explanation: {
     nontech: [

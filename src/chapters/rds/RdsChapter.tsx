@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
+import { chapterProgress } from '@/lib/chapterProgress';
 import { Palette } from '@/components/Palette';
 import type { RdsAction, RdsContent, RdsStep } from '@/content/types';
 import { useContent } from '@/lib/LocaleProvider';
@@ -110,9 +111,12 @@ export function RdsChapter({ initialLens }: { initialLens: Lens }) {
   const accentBg = lens === 'tech' ? 'bg-tech' : 'bg-nontech';
   const mono = lens === 'tech' ? 'font-mono' : '';
 
+  const progress = chapterProgress('rds', step, C.goals[lens]);
+
   const play = (
     <ChapterFrame
       slug="rds"
+      progress={progress}
       hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
@@ -187,6 +191,8 @@ export function RdsChapter({ initialLens }: { initialLens: Lens }) {
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="rds" lens={lens} quiz={C.quiz} sources={C.sources} />}
+      quizCount={C.quiz.length}
+      progress={progress}
       showAfterPlay={step === 'done'}
     />
   );

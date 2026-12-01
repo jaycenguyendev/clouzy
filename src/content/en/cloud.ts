@@ -20,6 +20,16 @@ export const cloudContent: CloudContent = {
       done: "Cloud capacity has caught up with demand. Keep dragging up and down and compare the two cost meters: the cloud is pay-as-you-go, but under a full, steady load it isn't necessarily cheaper.",
     },
   },
+  goals: {
+    nontech: {
+      quiet: "Drag the crowd down low",
+      busy: "Drag the crowd up high",
+    },
+    tech: {
+      quiet: "Drag traffic down low",
+      busy: "Push traffic up high",
+    },
+  },
   hints: {
     nontech: {
       quiet: "Still fairly busy. Drag it lower (15 or fewer) to see how many seats your own kitchen leaves empty.",

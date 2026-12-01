@@ -43,7 +43,16 @@ export const siteContent: SiteContent = {
     lensSwitch: 'Kiểu kỹ thuật',
     lensNames: { nontech: 'Đời thường', tech: 'Kỹ thuật' },
     eyebrow: 'Chương',
-    next: 'Chương tiếp theo',
+    nextChapter: (order, title) => `Chương tiếp theo: ${String(order).padStart(2, '0')} · ${title}`,
+    toSummary: 'Xem sơ đồ tổng kết',
+    backToJourney: 'Về bản đồ hành trình',
+    quizPrompt: 'Trả lời đúng các câu dưới đây để hoàn thành chương.',
+    progress: (step, total) => `Bước ${step}/${total}`,
+    locked: {
+      title: (questions) => `Giải thích + ${questions} câu hỏi nhanh`,
+      body: (steps) => `Mở khoá khi bạn xong cả ${steps} bước.`,
+      quizGoal: (questions) => `Trả lời ${questions} câu hỏi`,
+    },
   },
   viBanner: {
     text: 'Xem bằng tiếng Việt →',

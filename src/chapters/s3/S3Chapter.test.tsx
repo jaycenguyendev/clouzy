@@ -162,4 +162,10 @@ describe('S3Chapter', () => {
 
     expect(screen.getByTestId('completed')).toHaveTextContent('s3');
   });
+
+  it('starts on step 1 of 2 with the explanation and quiz locked', () => {
+    setup();
+    expect(screen.getByText(siteContent.chapter.progress(1, 2))).toBeInTheDocument();
+    expect(screen.getByTestId('locked-teaser')).toHaveTextContent(siteContent.chapter.locked.title(C.quiz.length));
+  });
 });

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
+import { chapterProgress } from '@/lib/chapterProgress';
 import { Palette } from '@/components/Palette';
 import type { AzAction, AzContent } from '@/content/types';
 import { useContent } from '@/lib/LocaleProvider';
@@ -120,9 +121,12 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
   const showMap = step === 'region' || step === 'done';
   const slotLabels = Object.fromEntries(ZONES.map((z) => [`zone-${z}`, C.ui.slotLabel[lens][z]]));
 
+  const progress = chapterProgress('az', step, C.goals[lens]);
+
   const play = (
     <ChapterFrame
       slug="az"
+      progress={progress}
       hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
@@ -218,6 +222,8 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="az" lens={lens} quiz={C.quiz} sources={C.sources} />}
+      quizCount={C.quiz.length}
+      progress={progress}
       showAfterPlay={step === 'done'}
     />
   );

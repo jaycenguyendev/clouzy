@@ -6,6 +6,7 @@ import { AnimatedNumber } from '@/components/AnimatedNumber';
 import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
+import { chapterProgress } from '@/lib/chapterProgress';
 import type { CloudSide, CloudStep } from '@/content/types';
 import { useContent, useLocale } from '@/lib/LocaleProvider';
 import type { Scheduler } from '@/lib/scheduler';
@@ -125,9 +126,12 @@ export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; sc
   const maxCost = Math.max(state.cost.onprem, state.cost.cloud, 1);
   const viewBox = SCENE_VIEWBOX[orientation];
 
+  const progress = chapterProgress('cloud', step, C.goals[lens]);
+
   const play = (
     <ChapterFrame
       slug="cloud"
+      progress={progress}
       hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
@@ -197,6 +201,8 @@ export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; sc
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="cloud" lens={lens} quiz={C.quiz} sources={C.sources} />}
+      quizCount={C.quiz.length}
+      progress={progress}
       showAfterPlay={step === 'done'}
     />
   );

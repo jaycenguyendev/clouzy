@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { scalingContent as C } from '@/content/vi/scaling';
+import { chapters } from '@/content/vi/chapters';
 import { siteContent } from '@/content/vi/site';
 import { ProgressProvider, useProgress } from '@/lib/ProgressProvider';
 import { createManualScheduler } from '@/lib/scheduler';
@@ -127,7 +128,9 @@ describe('ScalingChapter', () => {
     }
 
     expect(screen.getByTestId('completed')).toHaveTextContent('scaling');
-    expect(screen.getByRole('link', { name: siteContent.chapter.next })).toHaveAttribute('href', expect.stringMatching(/^\/vi\/journey\/?$/));
+    const az = chapters.find((c) => c.slug === 'az')!;
+    expect(screen.getByRole('link', { name: siteContent.chapter.nextChapter(6, az.title.tech) })).toHaveAttribute('href', '/vi/chapters/az/');
+    expect(screen.getByRole('link', { name: siteContent.chapter.backToJourney })).toHaveAttribute('href', expect.stringMatching(/^\/vi\/journey\/?$/));
   });
 
   it('guides the learner when traffic is too low to scale out', () => {
@@ -162,5 +165,11 @@ describe('ScalingChapter', () => {
     run(75);
     expect(Number(screen.getByTestId('scaling-scene').getAttribute('data-pending'))).toBeGreaterThan(0);
     expect(screen.queryByText(C.hints.tech.autoscale!)).toBeNull();
+  });
+
+  it('starts on step 1 of 4 with the explanation and quiz locked', () => {
+    setup();
+    expect(screen.getByText(siteContent.chapter.progress(1, 4))).toBeInTheDocument();
+    expect(screen.getByTestId('locked-teaser')).toHaveTextContent(siteContent.chapter.locked.title(C.quiz.length));
   });
 });

@@ -55,6 +55,20 @@ export const azContent: AzContent = {
       done: "App chạy trên nhiều AZ: một AZ sập, load balancer vẫn gửi request tới instance còn khoẻ.",
     },
   },
+  goals: {
+    nontech: {
+      concentrated: "Cúp điện Toà A, bật lại",
+      spread: "Chuyển một bếp sang toà khác",
+      failAgain: "Cúp điện Toà A lần nữa",
+      region: "Xem các thành phố khác",
+    },
+    tech: {
+      concentrated: "Sập AZ-a, rồi khôi phục",
+      spread: "Chuyển một instance sang AZ khác",
+      failAgain: "Sập AZ-a lần nữa",
+      region: "Xem các Region khác",
+    },
+  },
   hints: { nontech: {}, tech: {} },
   explanation: {
     nontech: [

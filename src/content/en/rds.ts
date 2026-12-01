@@ -32,6 +32,18 @@ export const rdsContent: RdsContent = {
       done: "The servers no longer hold data (they're stateless): any server can read every order, and replacing a server loses nothing.",
     },
   },
+  goals: {
+    nontech: {
+      local: "Test each kitchen's own book",
+      placeDb: "Place the “Shared book”",
+      shared: "Try again with the shared book",
+    },
+    tech: {
+      local: "Test orders kept per server",
+      placeDb: "Place Amazon RDS in the slot",
+      shared: "Try again with the database",
+    },
+  },
   hints: {
     nontech: {
       placeDb: "You haven't picked up the book yet. Tap “Shared book” first, then tap the empty slot, or drag “Shared book” onto it.",

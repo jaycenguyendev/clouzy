@@ -7,6 +7,33 @@ import type { ChapterSlug, Lens } from '@/lib/types';
 import { LensToggle } from './LensToggle';
 import { SpeedBadge } from './SpeedBadge';
 
+function StepProgress({ completed, total, label }: { completed: number; total: number; label: string }) {
+  return (
+    <div className="flex items-center gap-2.5 text-xs text-muted">
+      <span className="tabular-nums">{label}</span>
+      <span aria-hidden className="flex items-center gap-1.5">
+        {Array.from({ length: total }, (_, i) => {
+          const state = i < completed ? 'done' : i === completed ? 'current' : 'upcoming';
+          return (
+            <span
+              key={i}
+              data-step-dot
+              data-state={state}
+              className={`block size-2 rounded-full border motion-safe:transition-colors motion-safe:duration-300 ${
+                state === 'done'
+                  ? 'border-glow bg-glow'
+                  : state === 'current'
+                    ? 'border-glow ring-2 ring-glow/30'
+                    : 'border-line'
+              }`}
+            />
+          );
+        })}
+      </span>
+    </div>
+  );
+}
+
 function AccentTitle({ title, accent }: { title: string; accent?: string }) {
   const at = accent ? title.indexOf(accent) : -1;
   if (!accent || at < 0) return <>{title}</>;
@@ -28,6 +55,7 @@ export function ChapterFrame({
   hint,
   success,
   showSpeed = false,
+  progress,
   children,
 }: {
   slug: ChapterSlug;
@@ -38,6 +66,7 @@ export function ChapterFrame({
   hint?: string | null;
   success?: string | null;
   showSpeed?: boolean;
+  progress: { completed: number; total: number };
   children: ReactNode;
 }) {
   const { site, chapters } = useContent();
@@ -47,7 +76,14 @@ export function ChapterFrame({
     <section data-lens={lens} className="flex flex-col gap-5">
       {meta && (
         <header className="flex flex-col gap-3">
-          <p className="eyebrow">{`${site.chapter.eyebrow} ${String(meta.order).padStart(2, '0')}`}</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <p className="eyebrow">{`${site.chapter.eyebrow} ${String(meta.order).padStart(2, '0')}`}</p>
+            <StepProgress
+              completed={progress.completed}
+              total={progress.total}
+              label={site.chapter.progress(Math.min(progress.completed + 1, progress.total), progress.total)}
+            />
+          </div>
           <h1 className="font-display text-[clamp(1.875rem,3.4vw,2.875rem)] font-medium leading-[1.1] text-balance">
             <AccentTitle title={meta.title[lens]} accent={meta.titleAccent?.[lens]} />
           </h1>

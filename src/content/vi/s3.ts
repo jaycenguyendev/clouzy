@@ -21,6 +21,16 @@ export const s3Content: S3Content = {
       done: "Bạn đã lấy object về bằng key. Thử upload thêm, hoặc upload file mới trùng key để xem object cũ bị ghi đè.",
     },
   },
+  goals: {
+    nontech: {
+      upload: "Gửi 2 món khác tên",
+      retrieve: "Lấy lại một món bằng vé",
+    },
+    tech: {
+      upload: "Upload 2 file khác key",
+      retrieve: "GET một object theo key",
+    },
+  },
   hints: {
     nontech: {
       upload: "Kho mới giữ 1 món. Gửi thêm một món có tên khác: gửi món trùng tên chỉ thay món cũ, không thêm món mới.",

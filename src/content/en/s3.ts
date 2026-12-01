@@ -21,6 +21,16 @@ export const s3Content: S3Content = {
       done: "You fetched an object by its key. Try uploading more, or upload a new file with the same key to see the old object get overwritten.",
     },
   },
+  goals: {
+    nontech: {
+      upload: "Hand in 2 different items",
+      retrieve: "Pick one up by ticket",
+    },
+    tech: {
+      upload: "Upload 2 files, different keys",
+      retrieve: "GET an object by key",
+    },
+  },
   hints: {
     nontech: {
       upload:

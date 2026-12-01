@@ -17,6 +17,16 @@ export const cloudContent: CloudContent = {
       done: "Capacity bên cloud đã theo kịp nhu cầu. Kéo lên xuống tiếp và so hai đồng hồ chi phí: cloud trả theo mức dùng, nhưng tải đầy và đều thì chưa chắc rẻ hơn.",
     },
   },
+  goals: {
+    nontech: {
+      quiet: "Kéo lượng khách xuống thấp",
+      busy: "Kéo lượng khách lên cao",
+    },
+    tech: {
+      quiet: "Kéo traffic xuống thấp",
+      busy: "Đẩy traffic lên cao",
+    },
+  },
   hints: {
     nontech: {
       quiet: "Vẫn còn khá đông. Kéo xuống thấp hơn nữa (15 trở xuống) để thấy bếp tự xây bỏ trống bao nhiêu chỗ.",

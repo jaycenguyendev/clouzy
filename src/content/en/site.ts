@@ -43,7 +43,16 @@ export const siteContent: SiteContent = {
     lensSwitch: 'Technical view',
     lensNames: { nontech: 'Everyday', tech: 'Technical' },
     eyebrow: 'Chapter',
-    next: 'Next chapter',
+    nextChapter: (order, title) => `Next chapter: ${String(order).padStart(2, '0')} · ${title}`,
+    toSummary: 'See the summary',
+    backToJourney: 'Back to the journey',
+    quizPrompt: 'Answer the questions below to finish the chapter.',
+    progress: (step, total) => `Step ${step} of ${total}`,
+    locked: {
+      title: (questions) => `Explanation + ${questions} quick questions`,
+      body: (steps) => `Unlocks when you finish all ${steps} steps.`,
+      quizGoal: (questions) => `Answer ${questions} questions`,
+    },
   },
   viBanner: {
     text: 'View in Vietnamese →',

@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
+import { chapterProgress } from '@/lib/chapterProgress';
 import type { Ec2Content, Ec2Step } from '@/content/types';
 import { useContent } from '@/lib/LocaleProvider';
 import type { Scheduler } from '@/lib/scheduler';
@@ -150,9 +151,12 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
     </button>
   );
 
+  const progress = chapterProgress('ec2', step, C.goals[lens]);
+
   const play = (
     <ChapterFrame
       slug="ec2"
+      progress={progress}
       hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
@@ -262,6 +266,8 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="ec2" lens={lens} quiz={C.quiz} sources={C.sources} />}
+      quizCount={C.quiz.length}
+      progress={progress}
       showAfterPlay={step === 'done'}
     />
   );

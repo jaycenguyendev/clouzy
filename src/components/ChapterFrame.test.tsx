@@ -5,10 +5,16 @@ import type { Locale } from "@/lib/locale";
 import { LocaleProvider } from "@/lib/LocaleProvider";
 import { ChapterFrame } from "./ChapterFrame";
 
-function renderFrame(locale: Locale, lens: "nontech" | "tech" = "nontech") {
+const PROGRESS = { completed: 1, total: 3 };
+
+function renderFrame(
+  locale: Locale,
+  lens: "nontech" | "tech" = "nontech",
+  progress: { completed: number; total: number } = PROGRESS,
+) {
   return render(
     <LocaleProvider locale={locale}>
-      <ChapterFrame slug="scaling" lens={lens} onLensChange={() => {}} stepText="step">
+      <ChapterFrame slug="scaling" lens={lens} onLensChange={() => {}} stepText="step" progress={progress}>
         <div />
       </ChapterFrame>
     </LocaleProvider>,
@@ -30,7 +36,7 @@ describe("ChapterFrame", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(meta.title.nontech);
     rerender(
       <LocaleProvider locale={locale}>
-        <ChapterFrame slug="scaling" lens="tech" onLensChange={() => {}} stepText="step">
+        <ChapterFrame slug="scaling" lens="tech" onLensChange={() => {}} stepText="step" progress={PROGRESS}>
           <div />
         </ChapterFrame>
       </LocaleProvider>,
@@ -43,5 +49,26 @@ describe("ChapterFrame", () => {
     renderFrame("en");
     const accent = screen.getByRole("heading", { level: 1 }).querySelector("em");
     expect(accent).toHaveTextContent(meta.titleAccent!.nontech);
+  });
+
+  it.each([
+    ["vi", "Bước 2/3"],
+    ["en", "Step 2 of 3"],
+  ] as const)("shows which step the learner is on in %s", (locale, text) => {
+    renderFrame(locale);
+    expect(screen.getByText(text)).toBeInTheDocument();
+  });
+
+  it("marks finished steps filled, the current one as a ring and the rest hollow", () => {
+    const { container } = renderFrame("en");
+    const dots = [...container.querySelectorAll("[data-step-dot]")].map((d) => d.getAttribute("data-state"));
+    expect(dots).toEqual(["done", "current", "upcoming"]);
+  });
+
+  it("fills every dot and shows the last step once the chapter is done", () => {
+    const { container } = renderFrame("en", "nontech", { completed: 3, total: 3 });
+    expect(screen.getByText("Step 3 of 3")).toBeInTheDocument();
+    const dots = [...container.querySelectorAll("[data-step-dot]")].map((d) => d.getAttribute("data-state"));
+    expect(dots).toEqual(["done", "done", "done"]);
   });
 });

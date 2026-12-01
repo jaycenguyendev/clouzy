@@ -120,6 +120,20 @@ export const scalingContent: ScalingContent = {
     nontech: "Your shop can handle the rush now!",
     tech: "Your system now scales with traffic!",
   },
+  goals: {
+    nontech: {
+      single: "Overload the only kitchen",
+      placeLb: "Place the doorman",
+      addInstance: "Add a second kitchen",
+      autoscale: "Turn on auto-add, bring crowds",
+    },
+    tech: {
+      single: "Overload the single instance",
+      placeLb: "Place the load balancer",
+      addInstance: "Add a second instance",
+      autoscale: "Enable Auto Scaling, push traffic",
+    },
+  },
   hints: {
     nontech: {
       autoscale: "There aren't many customers yet, and two kitchens can keep up, so the shop doesn't need another one. Try pushing customers even higher.",

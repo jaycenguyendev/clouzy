@@ -28,6 +28,20 @@ export const ec2Content: Ec2Content = {
       done: "The new instance is running and serving all the traffic. Keep dragging traffic to see how much each type can handle.",
     },
   },
+  goals: {
+    nontech: {
+      choose: "Press “Rent kitchen”",
+      launch: "Wait until it's cooking",
+      traffic: `Drag the crowd to ${GOAL_RPS}`,
+      resize: "Close, pick bigger, reopen",
+    },
+    tech: {
+      choose: "Press Launch",
+      launch: "Wait for running",
+      traffic: `Push traffic to ${GOAL_RPS} req/s`,
+      resize: "Stop, pick bigger type, Start",
+    },
+  },
   hints: {
     nontech: {
       traffic: `Not busy enough yet. Drag the crowd up to ${GOAL_RPS} or more.`,

@@ -32,7 +32,18 @@ export interface SiteContent {
   journey: { heading: string; comingSoon: string };
   header: { changeTrack: string };
   languageSwitch: { label: string; names: Record<'en' | 'vi', string> };
-  chapter: { chooseTrack: string; lensSwitch: string; lensNames: Record<Lens, string>; eyebrow: string; next: string };
+  chapter: {
+    chooseTrack: string;
+    lensSwitch: string;
+    lensNames: Record<Lens, string>;
+    eyebrow: string;
+    nextChapter(order: number, title: string): string;
+    toSummary: string;
+    backToJourney: string;
+    quizPrompt: string;
+    progress(step: number, total: number): string;
+    locked: { title(questions: number): string; body(steps: number): string; quizGoal(questions: number): string };
+  };
   viBanner: { text: string; dismiss: string };
   notFound: { title: string; body: string; home: string; vietnamese: string };
 }
@@ -90,6 +101,7 @@ export interface QuizQuestion {
 export interface BaseChapterContent<Step extends string> {
   hook: PerLens<string>;
   steps: PerLens<Record<Step, string>>;
+  goals: PerLens<Record<Exclude<Step, "done">, string>>;
   hints: PerLens<Partial<Record<Step, string>>>;
   explanation: PerLens<string[]>;
   quiz: QuizQuestion[];

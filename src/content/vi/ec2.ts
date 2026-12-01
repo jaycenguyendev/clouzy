@@ -26,6 +26,20 @@ export const ec2Content: Ec2Content = {
       done: "Instance mới đã running và phục vụ hết traffic. Kéo traffic tiếp để xem mỗi type chịu được bao nhiêu.",
     },
   },
+  goals: {
+    nontech: {
+      choose: "Bấm “Thuê bếp”",
+      launch: "Chờ bếp sẵn sàng",
+      traffic: `Kéo lượng khách lên ${GOAL_RPS}`,
+      resize: "Đóng bếp, đổi bếp lớn hơn",
+    },
+    tech: {
+      choose: "Bấm Launch",
+      launch: "Chờ instance sang running",
+      traffic: `Đẩy traffic lên ${GOAL_RPS} req/s`,
+      resize: "Stop, đổi type lớn hơn, Start",
+    },
+  },
   hints: {
     nontech: {
       traffic: `Khách chưa đủ đông. Kéo lượng khách lên ${GOAL_RPS} trở lên.`,

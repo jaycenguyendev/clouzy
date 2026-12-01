@@ -163,4 +163,18 @@ describe('CloudChapter', () => {
 
     expect(screen.getByTestId('completed')).toHaveTextContent('cloud');
   });
+
+  it('starts on step 1 of 2 with the explanation and quiz locked', () => {
+    setup();
+    expect(screen.getByText(siteContent.chapter.progress(1, 2))).toBeInTheDocument();
+    expect(screen.getByTestId('locked-teaser')).toHaveTextContent(siteContent.chapter.locked.title(C.quiz.length));
+  });
+
+  it('unlocks the explanation and quiz once the simulation is done', () => {
+    const { run } = setup();
+    playToDone(run);
+    expect(screen.getByText(siteContent.chapter.progress(2, 2))).toBeInTheDocument();
+    expect(screen.queryByTestId('locked-teaser')).not.toBeInTheDocument();
+    expect(screen.getByText(C.explanation.tech[0])).toBeInTheDocument();
+  });
 });

@@ -271,4 +271,10 @@ describe('Ec2Chapter', () => {
 
     expect(screen.getByTestId('completed')).toHaveTextContent('ec2');
   });
+
+  it('starts on step 1 of 4 with the explanation and quiz locked', () => {
+    setup();
+    expect(screen.getByText(siteContent.chapter.progress(1, 4))).toBeInTheDocument();
+    expect(screen.getByTestId('locked-teaser')).toHaveTextContent(siteContent.chapter.locked.title(C.quiz.length));
+  });
 });

@@ -120,6 +120,20 @@ export const scalingContent: ScalingContent = {
     nontech: "Quán đã chịu được khách đông rồi!",
     tech: "Hệ thống đã co giãn theo traffic!",
   },
+  goals: {
+    nontech: {
+      single: "Kéo khách tới khi quá tải",
+      placeLb: "Đặt người đứng cửa",
+      addInstance: "Thêm một bếp nữa",
+      autoscale: "Bật tự thêm bếp, kéo khách",
+    },
+    tech: {
+      single: "Tăng traffic tới khi quá tải",
+      placeLb: "Đặt Load Balancer vào ô",
+      addInstance: "Thêm instance thứ hai",
+      autoscale: "Bật Auto Scaling, đẩy traffic",
+    },
+  },
   hints: {
     nontech: {
       autoscale: "Khách đang ít, hai bếp vẫn làm kịp nên quán chưa cần thêm bếp. Kéo lượng khách lên cao hơn nữa xem.",

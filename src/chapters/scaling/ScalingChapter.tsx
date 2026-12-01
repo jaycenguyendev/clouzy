@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
+import { chapterProgress } from '@/lib/chapterProgress';
 import { Palette, type PaletteItem } from '@/components/Palette';
 import { useContent } from '@/lib/LocaleProvider';
 import type { Scheduler } from '@/lib/scheduler';
@@ -61,9 +62,12 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
   const needsMoreTraffic =
     step === 'autoscale' && state.autoScaling && pending === 0 && desiredCapacity(state) <= inServiceCount(state);
 
+  const progress = chapterProgress('scaling', step, C.goals[lens]);
+
   const play = (
     <ChapterFrame
       slug="scaling"
+      progress={progress}
       hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
@@ -139,6 +143,8 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="scaling" lens={lens} quiz={C.quiz} sources={C.sources} />}
+      quizCount={C.quiz.length}
+      progress={progress}
       showAfterPlay={step === 'done'}
     />
   );
