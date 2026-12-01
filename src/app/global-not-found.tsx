@@ -18,7 +18,7 @@ export default function GlobalNotFound() {
       <body className="relative grid min-h-dvh place-items-center overflow-hidden px-4">
         <span
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display lining-nums text-[clamp(160px,30vw,360px)] font-bold leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_color-mix(in_srgb,var(--text)_18%,transparent)]"
+          className="pointer-events-none absolute left-1/2 top-[22%] sm:top-[30%] -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display lining-nums text-[clamp(160px,30vw,360px)] font-bold leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_color-mix(in_srgb,var(--text)_18%,transparent)]"
         >
           404
         </span>

@@ -141,7 +141,7 @@ export function TrackPicker() {
                 }`}
               >
                 <Art />
-                <b className="mt-2.5 block text-[13px] font-semibold [word-spacing:0.15em]">{landing.doors[track].title}</b>
+                <b className="mt-2.5 block text-[13px] font-semibold first-letter:mr-[0.35em]">{landing.doors[track].title}</b>
                 <small className="text-[11px] text-muted">{landing.doorsSub[track]}</small>
               </button>
             );
