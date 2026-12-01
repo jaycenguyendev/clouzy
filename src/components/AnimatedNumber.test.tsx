@@ -46,4 +46,18 @@ describe('AnimatedNumber', () => {
     expect(root.querySelector('.sr-only')).toHaveTextContent('119.063');
     expect(root.querySelector('[aria-hidden="true"]')).not.toBeNull();
   });
+
+  it('puts every digit in a fixed-width cell so the number never shifts', () => {
+    reducedMotion.value = true;
+    render(<AnimatedNumber value={14268} locale="vi" data-testid="n" />);
+    const cells = screen.getByTestId('n').querySelectorAll('[aria-hidden="true"] [data-digit]');
+    expect(Array.from(cells).map((c) => c.textContent).join('')).toBe('14268');
+    cells.forEach((c) => expect(c).toHaveClass('w-[0.62em]', 'inline-block', 'text-center'));
+  });
+
+  it('keeps fixed-width cells while animating', () => {
+    render(<AnimatedNumber value={16992} locale="en" data-testid="n" />);
+    const cells = screen.getByTestId('n').querySelectorAll('[aria-hidden="true"] [data-digit]');
+    expect(cells.length).toBe(5);
+  });
 });
