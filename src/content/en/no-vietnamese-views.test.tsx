@@ -17,7 +17,7 @@ function visibleText(container: HTMLElement) {
     el.getAttribute('aria-label') ?? '',
     el.getAttribute('title') ?? '',
   ]);
-  return [container.textContent ?? '', ...attrs].join('\n').replace(/bánh mì/gi, '');
+  return [container.textContent ?? '', ...attrs].join('\n').replace(/bánh\smì/gi, '');
 }
 
 function renderEnglish(ui: React.ReactNode) {

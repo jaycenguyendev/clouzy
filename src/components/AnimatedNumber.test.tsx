@@ -42,6 +42,8 @@ describe('AnimatedNumber', () => {
 
   it('exposes the exact target for assistive tech', () => {
     render(<AnimatedNumber value={119063} locale="vi" data-testid="n" />);
-    expect(screen.getByTestId('n')).toHaveAttribute('aria-label', '119.063');
+    const root = screen.getByTestId('n');
+    expect(root.querySelector('.sr-only')).toHaveTextContent('119.063');
+    expect(root.querySelector('[aria-hidden="true"]')).not.toBeNull();
   });
 });

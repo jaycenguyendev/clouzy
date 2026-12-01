@@ -48,7 +48,7 @@ export const ec2Content: Ec2Content = {
     ],
     tech: [
       "An EC2 instance is a virtual server in the AWS Cloud. The instance type determines its hardware: a name like m5.large is made of an instance family (m5: m is the general purpose series, 5 is the generation) and an instance size (large). In the m5 family, each step from large → xlarge → 2xlarge doubles the vCPUs and memory (2 → 4 → 8 vCPU, 8 → 16 → 32 GiB), and the On-Demand price roughly doubles too.",
-      "When you launch an instance, it enters the pending state, then moves to running once it's ready. Instance usage is billed only from running, per second (with a one-minute minimum), even if the instance sits idle. When you stop it, the instance goes through stopping to stopped and instance usage is no longer billed, but its EBS volumes still incur storage charges.",
+      "When you launch an instance, it enters the pending state, then moves to running once it's ready. Instance usage is billed only from running, per second for most operating systems, such as Linux and Windows (with a one-minute minimum), even if the instance sits idle. When you stop it, the instance goes through stopping to stopped and instance usage is no longer billed, but its EBS volumes still incur storage charges.",
       "To change the instance type of an EBS-backed instance, you must stop it first, change the type, then start it again, so plan for downtime. The prices in this simulation are illustrative ratios only (×1, ×2, ×4); for real prices, see the EC2 On-Demand Pricing page.",
     ],
   },

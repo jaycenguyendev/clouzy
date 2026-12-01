@@ -159,7 +159,7 @@ export function TrackPicker() {
         )}
       </div>
 
-      <p className="absolute bottom-7 left-5 z-[3] text-xs uppercase tracking-[0.14em] text-muted lg:left-12">
+      <p className="absolute bottom-7 left-5 z-[3] text-xs uppercase tracking-[0.14em] text-muted lg:hidden">
         {landing.scrollHint} <span aria-hidden>↓</span>
       </p>
       <p className="absolute bottom-7 right-12 z-[3] hidden text-xs uppercase tracking-[0.1em] text-muted lg:block">

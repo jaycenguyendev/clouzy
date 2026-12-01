@@ -46,7 +46,7 @@ export const ec2Content: Ec2Content = {
     ],
     tech: [
       "Một EC2 instance là một virtual server trên AWS Cloud. Instance type quyết định phần cứng: tên như m5.large gồm instance family (m5: m là dòng general purpose, 5 là thế hệ) và instance size (large). Với dòng m5, mỗi bậc large → xlarge → 2xlarge gấp đôi vCPU và bộ nhớ (2 → 4 → 8 vCPU, 8 → 16 → 32 GiB), và giá On-Demand cũng xấp xỉ gấp đôi.",
-      "Khi launch, instance vào trạng thái pending, sẵn sàng thì sang running. Tiền sử dụng instance chỉ tính từ lúc running, theo giây (tối thiểu một phút), kể cả khi instance ngồi không. Khi stop, instance qua stopping rồi stopped và không còn tính tiền sử dụng instance, nhưng ổ EBS vẫn tính phí lưu trữ.",
+      "Khi launch, instance vào trạng thái pending, sẵn sàng thì sang running. Tiền sử dụng instance chỉ tính từ lúc running, theo giây với hầu hết hệ điều hành như Linux và Windows (tối thiểu một phút), kể cả khi instance ngồi không. Khi stop, instance qua stopping rồi stopped và không còn tính tiền sử dụng instance, nhưng ổ EBS vẫn tính phí lưu trữ.",
       "Muốn đổi instance type của một instance EBS-backed, bạn phải dừng (stop) nó trước, đổi type, rồi start lại, nên cần tính trước thời gian downtime. Giá trong mô phỏng chỉ là tỉ lệ minh hoạ ×1, ×2, ×4; giá thật xem ở trang EC2 On-Demand Pricing.",
     ],
   },

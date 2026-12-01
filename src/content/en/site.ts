@@ -5,7 +5,7 @@ export const siteContent: SiteContent = {
   description: 'Learn the cloud by playing: drag, drop and watch the system react right in front of you.',
   landing: {
     titleLead: 'Cloud,',
-    titleHighlight: 'as easy as making bánh mì',
+    titleHighlight: 'as easy as making bánh\u00a0mì',
     eyebrow: 'Learn AWS by playing',
     lead: 'Six short, hands-on chapters: drag, drop and watch the system react in real time. Nothing to memorize, just bring your curiosity.',
     cta: 'Start the journey',
@@ -35,8 +35,9 @@ export const siteContent: SiteContent = {
     comingSoon: 'Coming soon',
   },
   header: {
-    changeTrack: 'Switch door',
+    changeTrack: 'Pick another door',
   },
+  languageSwitch: { label: 'Language', names: { en: 'English', vi: 'Vietnamese' } },
   chapter: {
     chooseTrack: 'Pick your door',
     lensSwitch: 'Technical view',

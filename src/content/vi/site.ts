@@ -5,7 +5,7 @@ export const siteContent: SiteContent = {
   description: 'Học cloud bằng cách chơi: kéo, thả và xem hệ thống phản ứng ngay trước mắt.',
   landing: {
     titleLead: 'Cloud,',
-    titleHighlight: 'dễ như bán bánh mì',
+    titleHighlight: 'dễ như bán bánh\u00a0mì',
     eyebrow: 'Học AWS bằng cách chơi',
     lead: 'Sáu màn chơi nhỏ: kéo, thả và nhìn hệ thống phản ứng ngay trước mắt. Không thuộc lòng, chỉ cần tò mò.',
     cta: 'Bắt đầu hành trình',
@@ -37,6 +37,7 @@ export const siteContent: SiteContent = {
   header: {
     changeTrack: 'Đổi lối vào',
   },
+  languageSwitch: { label: 'Ngôn ngữ', names: { en: 'Tiếng Anh', vi: 'Tiếng Việt' } },
   chapter: {
     chooseTrack: 'Chọn lối vào của bạn',
     lensSwitch: 'Kiểu kỹ thuật',

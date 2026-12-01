@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bundles } from '@/content';
 
 const VIETNAMESE = /[ăâđêôơưĂÂĐÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/;
-const ALLOWED = /bánh mì/gi;
+const ALLOWED = /bánh\smì/gi;
 
 function collect(value: unknown, path: string, out: { path: string; text: string }[]) {
   if (typeof value === 'string') out.push({ path, text: value });

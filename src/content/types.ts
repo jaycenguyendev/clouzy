@@ -31,6 +31,7 @@ export interface SiteContent {
   };
   journey: { heading: string; comingSoon: string };
   header: { changeTrack: string };
+  languageSwitch: { label: string; names: Record<'en' | 'vi', string> };
   chapter: { chooseTrack: string; lensSwitch: string; lensNames: Record<Lens, string>; eyebrow: string; next: string };
   viBanner: { text: string; dismiss: string };
   notFound: { title: string; body: string; home: string; vietnamese: string };

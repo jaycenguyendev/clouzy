@@ -25,18 +25,11 @@ export function AnimatedNumber({ value, locale, className, ...rest }: SpanProps 
   }, [spring, value]);
 
   const label = formatNumber(value, locale);
-  const classes = `tabular-nums ${className ?? ''}`;
-
-  if (reduced) {
-    return (
-      <span {...rest} aria-label={label} className={classes}>
-        {label}
-      </span>
-    );
-  }
+  // The animated digits pass through every in-between value, so only the final number is announced.
   return (
-    <motion.span {...(rest as ComponentProps<typeof motion.span>)} aria-label={label} className={classes}>
-      {text}
-    </motion.span>
+    <span {...rest} className={`tabular-nums ${className ?? ''}`}>
+      <span className="sr-only">{label}</span>
+      {reduced ? <span aria-hidden="true">{label}</span> : <motion.span aria-hidden="true">{text}</motion.span>}
+    </span>
   );
 }

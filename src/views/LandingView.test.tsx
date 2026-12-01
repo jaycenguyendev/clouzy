@@ -45,7 +45,7 @@ describe("LandingView", () => {
       landing.ghostWord,
       landing.titleHighlight,
     ]) {
-      expect(screen.getByText(text)).toBeInTheDocument();
+      expect(screen.getByText(text.replace(/\u00a0/g, ' '))).toBeInTheDocument();
     }
     expect(screen.getByRole("button", { name: new RegExp(landing.cta) })).toBeInTheDocument();
   });
@@ -59,7 +59,7 @@ describe("LandingView", () => {
 
   it("keeps the language switch on the landing", () => {
     renderLanding("vi");
-    expect(screen.getByRole("link", { name: "EN" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Tiếng Anh" })).toBeInTheDocument();
   });
 
   it("animates the decorative elements when motion is allowed", () => {

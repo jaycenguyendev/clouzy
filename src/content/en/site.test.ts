@@ -6,7 +6,7 @@ const VIETNAMESE = /[àáãèéìíòóõùúýăâđêôơưạảấầẩẫ�
 describe("site content (en)", () => {
   it("landing title reads 'Cloud, as easy as making bánh mì'", () => {
     expect(siteContent.landing.titleLead).toBe("Cloud,");
-    expect(siteContent.landing.titleHighlight).toBe("as easy as making bánh mì");
+    expect(siteContent.landing.titleHighlight).toBe("as easy as making bánh\u00a0mì");
   });
 
   it("lens switch has the fixed screen-reader label", () => {
@@ -32,7 +32,7 @@ describe("site content (en)", () => {
   });
 
   it("has no Vietnamese text besides bánh mì", () => {
-    const text = JSON.stringify(siteContent).replace(/[Bb]ánh mì/g, "");
+    const text = JSON.stringify(siteContent).replace(/[Bb]ánh\smì/g, "");
     expect(text).not.toMatch(VIETNAMESE);
   });
 });

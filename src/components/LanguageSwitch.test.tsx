@@ -14,8 +14,8 @@ describe('LanguageSwitch', () => {
         <LanguageSwitch />
       </LocaleProvider>,
     );
-    const en = screen.getByRole('link', { name: 'EN' });
-    const vi = screen.getByRole('link', { name: 'VI' });
+    const en = screen.getByRole('link', { name: 'English' });
+    const vi = screen.getByRole('link', { name: 'Vietnamese' });
     expect(vi).toHaveAttribute('href', '/vi/chapters/s3/');
     expect(en).toHaveAttribute('href', '/chapters/s3/');
     expect(en).toHaveAttribute('aria-current', 'page');
@@ -29,7 +29,19 @@ describe('LanguageSwitch', () => {
         <LanguageSwitch />
       </LocaleProvider>,
     );
-    expect(screen.getByRole('link', { name: 'VI' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/journey/');
+    expect(screen.getByRole('link', { name: 'Tiếng Việt' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Tiếng Anh' })).toHaveAttribute('href', '/journey/');
+  });
+
+  it('is a labelled group whose links name the language in the page language', () => {
+    render(
+      <LocaleProvider locale="en">
+        <LanguageSwitch />
+      </LocaleProvider>,
+    );
+    expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
+    const vi = screen.getByRole('link', { name: 'Vietnamese' });
+    expect(vi).toHaveAttribute('hreflang', 'vi');
+    expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('hreflang', 'en');
   });
 });
