@@ -42,6 +42,7 @@ export interface SiteContent {
     backToJourney: string;
     quizPrompt: string;
     progress(step: number, total: number): string;
+    progressTitle: string;
     locked: { title(questions: number): string; body(steps: number): string; quizGoal(questions: number): string };
   };
   viBanner: { text: string; dismiss: string };

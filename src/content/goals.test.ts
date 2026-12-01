@@ -43,4 +43,10 @@ describe("chapter goals", () => {
     expect(bundles.vi.site.chapter.locked.body(4)).toBe("Làm xong các bước bên dưới để mở khoá.");
     expect(bundles.en.site.chapter.locked.body(4)).toBe("Finish the steps below to unlock it.");
   });
+
+  it("names the progress rail in both locales", () => {
+    expect(bundles.vi.site.chapter.progressTitle).toBe("Tiến độ");
+    expect(bundles.en.site.chapter.progressTitle).toBe("Progress");
+    expect(bundles.en.site.chapter.progressTitle).not.toMatch(VIETNAMESE);
+  });
 });

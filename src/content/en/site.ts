@@ -48,6 +48,7 @@ export const siteContent: SiteContent = {
     backToJourney: 'Back to the journey',
     quizPrompt: 'Answer the questions below to finish the chapter.',
     progress: (step, total) => `Step ${step} of ${total}`,
+    progressTitle: 'Progress',
     locked: {
       title: (questions) => `Explanation + ${questions} quick questions`,
       body: () => 'Finish the steps below to unlock it.',

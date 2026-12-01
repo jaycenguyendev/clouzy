@@ -198,6 +198,8 @@ export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; sc
 
   return (
     <ChapterShell
+      slug="cloud"
+      lens={lens}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="cloud" lens={lens} quiz={C.quiz} sources={C.sources} />}

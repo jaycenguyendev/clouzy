@@ -263,6 +263,8 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
 
   return (
     <ChapterShell
+      slug="ec2"
+      lens={lens}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="ec2" lens={lens} quiz={C.quiz} sources={C.sources} />}

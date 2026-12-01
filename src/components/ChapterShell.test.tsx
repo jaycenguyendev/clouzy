@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { Locale } from "@/lib/locale";
 import { LocaleProvider } from "@/lib/LocaleProvider";
+import { ProgressProvider } from "@/lib/ProgressProvider";
 import { ChapterShell } from "./ChapterShell";
 
 const GOALS = ["Drag the crowd down", "Add a kitchen", "Turn on auto-add"];
@@ -9,14 +10,18 @@ const GOALS = ["Drag the crowd down", "Add a kitchen", "Turn on auto-add"];
 function shell(locale: Locale, completed: number, showAfterPlay: boolean) {
   return (
     <LocaleProvider locale={locale}>
-      <ChapterShell
-        play={<div>play</div>}
-        explanation={["Why it works."]}
-        quiz={<div>quiz body</div>}
-        quizCount={2}
-        progress={{ goals: GOALS, completed, total: GOALS.length }}
-        showAfterPlay={showAfterPlay}
-      />
+      <ProgressProvider storage={null}>
+        <ChapterShell
+          slug="scaling"
+          lens="nontech"
+          play={<div>play</div>}
+          explanation={["Why it works."]}
+          quiz={<div>quiz body</div>}
+          quizCount={2}
+          progress={{ goals: GOALS, completed, total: GOALS.length }}
+          showAfterPlay={showAfterPlay}
+        />
+      </ProgressProvider>
     </LocaleProvider>
   );
 }
@@ -81,5 +86,13 @@ describe("ChapterShell locked teaser", () => {
     expect(screen.queryByTestId("locked-teaser")).not.toBeInTheDocument();
     expect(screen.getByText("Why it works.")).toBeInTheDocument();
     expect(screen.getByText("quiz body")).toBeInTheDocument();
+  });
+
+  it("puts the chapter's progress rail beside the content", () => {
+    renderShell("en", 1);
+    const rail = screen.getByTestId("progress-rail");
+    expect(within(rail).getByTestId("rail-count")).toHaveTextContent("2 / 3");
+    expect(within(rail).getAllByRole("listitem")).toHaveLength(GOALS.length + 1);
+    expect(within(rail).queryByRole("link")).not.toBeInTheDocument();
   });
 });

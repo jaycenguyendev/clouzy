@@ -5,6 +5,7 @@ import type { QuizQuestion } from '@/content/types';
 import { localePath } from '@/lib/locale';
 import { useContent, useLocale } from '@/lib/LocaleProvider';
 import { useProgress } from '@/lib/ProgressProvider';
+import { useChapterForward } from '@/lib/useChapterForward';
 import type { ChapterSlug, Lens } from '@/lib/types';
 import { Quiz } from './Quiz';
 
@@ -19,15 +20,11 @@ export function ChapterAfter({
   quiz: QuizQuestion[];
   sources: string[];
 }) {
-  const { site, chapters } = useContent();
+  const { site } = useContent();
   const locale = useLocale();
   const { progress, complete } = useProgress();
   const chapterDone = progress.completed.includes(slug);
-  const order = chapters.find((c) => c.slug === slug)?.order ?? 0;
-  const next = chapters.find((c) => c.order === order + 1);
-  const forward = next
-    ? { href: localePath(locale, `/chapters/${next.slug}/`), label: site.chapter.nextChapter(next.order, next.title[lens]) }
-    : { href: localePath(locale, '/summary/'), label: site.chapter.toSummary };
+  const forward = useChapterForward(slug, lens);
   return (
     <div className="flex flex-col gap-6">
       {!chapterDone && <p className="text-sm text-muted">{site.chapter.quizPrompt}</p>}

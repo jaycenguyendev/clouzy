@@ -4,6 +4,12 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
 import type { ChapterProgress } from "@/lib/chapterProgress";
 import { useContent } from "@/lib/LocaleProvider";
+import { useProgress } from "@/lib/ProgressProvider";
+import type { ChapterSlug, Lens } from "@/lib/types";
+import { useChapterForward } from "@/lib/useChapterForward";
+import { ProgressRail } from "./ProgressRail";
+
+export const CHAPTER_COLUMNS = "xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,56rem)_15rem_minmax(0,1fr)] xl:gap-x-4";
 
 function LockIcon() {
   return (
@@ -58,6 +64,8 @@ function LockedTeaser({ progress, quizCount }: { progress: ChapterProgress; quiz
 }
 
 export function ChapterShell({
+  slug,
+  lens,
   play,
   explanation,
   quiz,
@@ -65,6 +73,8 @@ export function ChapterShell({
   progress,
   showAfterPlay,
 }: {
+  slug: ChapterSlug;
+  lens: Lens;
   play: ReactNode;
   explanation: string[];
   quiz: ReactNode;
@@ -73,6 +83,8 @@ export function ChapterShell({
   showAfterPlay: boolean;
 }) {
   const reduced = useReducedMotion();
+  const chapterDone = useProgress().progress.completed.includes(slug);
+  const forward = useChapterForward(slug, lens);
   const afterPlayRef = useRef<HTMLDivElement>(null);
   const wasShown = useRef(showAfterPlay);
   useEffect(() => {
@@ -82,28 +94,37 @@ export function ChapterShell({
     wasShown.current = showAfterPlay;
   }, [showAfterPlay, reduced]);
   return (
-    <article className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-8">
-      <div>{play}</div>
-      {!showAfterPlay && <LockedTeaser progress={progress} quizCount={quizCount} />}
-      <AnimatePresence>
-        {showAfterPlay && (
-          <motion.div
-            key="after-play"
-            ref={afterPlayRef}
-            initial={{ opacity: 0, y: reduced ? 0 : 16, scale: reduced ? 1 : 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: reduced ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="flex scroll-mt-6 flex-col gap-8"
-          >
-            <div className="flex flex-col gap-3 border-t border-line pt-8 text-base leading-[1.75] text-text/90">
-              {explanation.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-            <div>{quiz}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </article>
+    <div className={CHAPTER_COLUMNS}>
+      <article className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-8 xl:col-start-2">
+        <div>{play}</div>
+        {!showAfterPlay && <LockedTeaser progress={progress} quizCount={quizCount} />}
+        <AnimatePresence>
+          {showAfterPlay && (
+            <motion.div
+              key="after-play"
+              ref={afterPlayRef}
+              initial={{ opacity: 0, y: reduced ? 0 : 16, scale: reduced ? 1 : 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: reduced ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="flex scroll-mt-6 flex-col gap-8"
+            >
+              <div className="flex flex-col gap-3 border-t border-line pt-8 text-base leading-[1.75] text-text/90">
+                {explanation.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+              <div>{quiz}</div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </article>
+      <ProgressRail
+        progress={progress}
+        quizCount={quizCount}
+        chapterDone={chapterDone}
+        forward={forward}
+        className="xl:col-start-3 xl:py-8"
+      />
+    </div>
   );
 }

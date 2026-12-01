@@ -71,4 +71,22 @@ describe("ChapterFrame", () => {
     const dots = [...container.querySelectorAll("[data-step-dot]")].map((d) => d.getAttribute("data-state"));
     expect(dots).toEqual(["done", "done", "done"]);
   });
+
+  it("shows the inline step indicator at a readable size until the wide-screen rail takes over", () => {
+    renderFrame("en");
+    const indicator = screen.getByText("Step 2 of 3").parentElement!;
+    expect(indicator).toHaveClass("text-sm", "xl:hidden");
+    expect(indicator).not.toHaveClass("text-xs");
+  });
+
+  it("draws step dots twice as big with a visible ring on the current one", () => {
+    const { container } = renderFrame("en");
+    const dots = [...container.querySelectorAll("[data-step-dot]")];
+    for (const dot of dots) {
+      expect(dot).toHaveClass("size-4");
+      expect(dot).not.toHaveClass("size-2");
+    }
+    const current = dots.find((d) => d.getAttribute("data-state") === "current")!;
+    expect(current).toHaveClass("ring-2", "ring-glow", "ring-offset-2");
+  });
 });

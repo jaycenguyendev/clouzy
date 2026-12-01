@@ -267,6 +267,8 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
 
   return (
     <ChapterShell
+      slug="s3"
+      lens={lens}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="s3" lens={lens} quiz={C.quiz} sources={C.sources} />}

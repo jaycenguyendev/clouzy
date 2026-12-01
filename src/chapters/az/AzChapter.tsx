@@ -219,6 +219,8 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
 
   return (
     <ChapterShell
+      slug="az"
+      lens={lens}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="az" lens={lens} quiz={C.quiz} sources={C.sources} />}

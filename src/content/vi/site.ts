@@ -48,6 +48,7 @@ export const siteContent: SiteContent = {
     backToJourney: 'Về bản đồ hành trình',
     quizPrompt: 'Trả lời đúng các câu dưới đây để hoàn thành chương.',
     progress: (step, total) => `Bước ${step}/${total}`,
+    progressTitle: 'Tiến độ',
     locked: {
       title: (questions) => `Giải thích + ${questions} câu hỏi nhanh`,
       body: () => 'Làm xong các bước bên dưới để mở khoá.',

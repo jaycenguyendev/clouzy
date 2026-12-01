@@ -188,6 +188,8 @@ export function RdsChapter({ initialLens }: { initialLens: Lens }) {
 
   return (
     <ChapterShell
+      slug="rds"
+      lens={lens}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="rds" lens={lens} quiz={C.quiz} sources={C.sources} />}

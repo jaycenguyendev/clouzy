@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { scalingContent as C } from '@/content/vi/scaling';
 import { chapters } from '@/content/vi/chapters';
@@ -121,6 +121,7 @@ describe('ScalingChapter', () => {
 
     expect(screen.getByText(C.success.tech)).toBeInTheDocument();
     expect(screen.getByTestId('completed')).toHaveTextContent('');
+    expect(within(screen.getByTestId('progress-rail')).queryByRole('link')).not.toBeInTheDocument();
 
     for (const q of C.quiz) {
       const correct = q.options.find((o) => o.id === q.correctId)!;
@@ -129,7 +130,11 @@ describe('ScalingChapter', () => {
 
     expect(screen.getByTestId('completed')).toHaveTextContent('scaling');
     const az = chapters.find((c) => c.slug === 'az')!;
-    expect(screen.getByRole('link', { name: siteContent.chapter.nextChapter(6, az.title.tech) })).toHaveAttribute('href', '/vi/chapters/az/');
+    const nextName = siteContent.chapter.nextChapter(6, az.title.tech);
+    const [endLink, railLink] = screen.getAllByRole('link', { name: nextName });
+    expect(endLink).toHaveAttribute('href', '/vi/chapters/az/');
+    expect(within(screen.getByTestId('progress-rail')).getByRole('link', { name: nextName })).toBe(railLink);
+    expect(railLink).toHaveAttribute('href', '/vi/chapters/az/');
     expect(screen.getByRole('link', { name: siteContent.chapter.backToJourney })).toHaveAttribute('href', expect.stringMatching(/^\/vi\/journey\/?$/));
   });
 

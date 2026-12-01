@@ -9,9 +9,9 @@ import { SpeedBadge } from './SpeedBadge';
 
 function StepProgress({ completed, total, label }: { completed: number; total: number; label: string }) {
   return (
-    <div className="flex items-center gap-2.5 text-xs text-muted">
+    <div className="flex items-center gap-3 text-sm text-muted xl:hidden">
       <span className="tabular-nums">{label}</span>
-      <span aria-hidden className="flex items-center gap-1.5">
+      <span aria-hidden className="flex items-center gap-2">
         {Array.from({ length: total }, (_, i) => {
           const state = i < completed ? 'done' : i === completed ? 'current' : 'upcoming';
           return (
@@ -19,11 +19,11 @@ function StepProgress({ completed, total, label }: { completed: number; total: n
               key={i}
               data-step-dot
               data-state={state}
-              className={`block size-2 rounded-full border motion-safe:transition-colors motion-safe:duration-300 ${
+              className={`block size-4 rounded-full border motion-safe:transition-colors motion-safe:duration-300 ${
                 state === 'done'
                   ? 'border-glow bg-glow'
                   : state === 'current'
-                    ? 'border-glow ring-2 ring-glow/30'
+                    ? 'border-glow bg-glow/20 ring-2 ring-glow ring-offset-2 ring-offset-bg'
                     : 'border-line'
               }`}
             />

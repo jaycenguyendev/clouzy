@@ -140,6 +140,8 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
 
   return (
     <ChapterShell
+      slug="scaling"
+      lens={lens}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="scaling" lens={lens} quiz={C.quiz} sources={C.sources} />}
