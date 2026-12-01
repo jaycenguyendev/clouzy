@@ -3,7 +3,7 @@ import type { CloudContent } from "../types";
 export const cloudContent: CloudContent = {
   hook: {
     nontech:
-      "You're about to open a Vietnamese bánh mì shop. Do you build one big kitchen of your own, or rent kitchen space and pay only for the seats you use?",
+      "You're about to open a sandwich shop. Do you build one big kitchen of your own, or rent kitchen space and pay only for the seats you use?",
     tech: "Your app is about to go to production. Do you buy servers and run them yourself (on-premises), or rent capacity in the cloud and pay for what you use?",
   },
   steps: {

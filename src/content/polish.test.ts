@@ -2,10 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { bundles } from '@/content';
 
 describe('copy polish', () => {
-  it('never breaks a line inside "bánh mì" in the hero title', () => {
-    for (const locale of ['en', 'vi'] as const) {
-      expect(bundles[locale].site.landing.titleHighlight).toContain('bánh\u00a0mì');
-    }
+  it('never breaks a line inside the hero title\'s final word pair', () => {
+    expect(bundles.vi.site.landing.titleHighlight).toContain('bánh\u00a0mì');
+    expect(bundles.en.site.landing.titleHighlight).toContain('a\u00a0sandwich');
   });
 
   it('sources back the claim that Auto Scaling works without a load balancer', () => {

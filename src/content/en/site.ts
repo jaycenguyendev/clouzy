@@ -5,7 +5,7 @@ export const siteContent: SiteContent = {
   description: 'Learn the cloud by playing: drag, drop and watch the system react right in front of you.',
   landing: {
     titleLead: 'Cloud,',
-    titleHighlight: 'as easy as making bánh\u00a0mì',
+    titleHighlight: 'as easy as making a\u00a0sandwich',
     eyebrow: 'Learn AWS by playing',
     lead: 'Six short, hands-on chapters: drag, drop and watch the system react in real time. Nothing to memorize, just bring your curiosity.',
     cta: 'Start the journey',
@@ -15,7 +15,7 @@ export const siteContent: SiteContent = {
     doors: {
       nontech: {
         title: "🏠 I'm not technical",
-        description: 'Your own Vietnamese bánh mì shop explains the cloud through everyday life.',
+        description: 'Your own sandwich shop explains the cloud through everyday life.',
       },
       tech: {
         title: "💻 I'm a developer",
@@ -23,12 +23,12 @@ export const siteContent: SiteContent = {
       },
     },
     doorsSub: {
-      nontech: 'Your bánh mì shop',
+      nontech: 'Your sandwich shop',
       tech: 'Your app on AWS',
     },
     scrollHint: 'Scroll to explore',
     footnote: '6 chapters · 2 ways to learn · EN / VI',
-    ghostWord: 'Cloud bánh mì',
+    ghostWord: 'Cloud',
   },
   journey: {
     heading: 'Your journey',

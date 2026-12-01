@@ -4,9 +4,9 @@ import { siteContent } from "./site";
 const VIETNAMESE = /[àáãèéìíòóõùúýăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
 
 describe("site content (en)", () => {
-  it("landing title reads 'Cloud, as easy as making bánh mì'", () => {
+  it("landing title reads 'Cloud, as easy as making a sandwich'", () => {
     expect(siteContent.landing.titleLead).toBe("Cloud,");
-    expect(siteContent.landing.titleHighlight).toBe("as easy as making bánh\u00a0mì");
+    expect(siteContent.landing.titleHighlight).toBe("as easy as making a\u00a0sandwich");
   });
 
   it("lens switch has the fixed screen-reader label", () => {
@@ -23,16 +23,18 @@ describe("site content (en)", () => {
     expect(siteContent.notFound.vietnamese).toBe("Vietnamese version");
   });
 
-  it("nontech door introduces the Vietnamese bánh mì shop", () => {
-    expect(siteContent.landing.doors.nontech.description).toMatch(/Vietnamese bánh mì shop/);
+  it("nontech door introduces the sandwich shop", () => {
+    expect(siteContent.landing.doors.nontech.description).toBe("Your own sandwich shop explains the cloud through everyday life.");
+    expect(siteContent.landing.doorsSub.nontech).toBe("Your sandwich shop");
+    expect(siteContent.landing.ghostWord).toBe("Cloud");
   });
 
   it("keeps the brand name", () => {
     expect(siteContent.siteName).toBe("Clouzy");
   });
 
-  it("has no Vietnamese text besides bánh mì", () => {
-    const text = JSON.stringify(siteContent).replace(/[Bb]ánh\smì/g, "");
+  it("has no Vietnamese text", () => {
+    const text = JSON.stringify(siteContent);
     expect(text).not.toMatch(VIETNAMESE);
   });
 });

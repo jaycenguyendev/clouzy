@@ -4,7 +4,7 @@ import type { S3Content } from "../types";
 export const s3Content: S3Content = {
   hook: {
     nontech:
-      "The bánh mì shop has food photos, a promo video and a menu that need to live somewhere. You take them to a practically bottomless storage room: hand something in, get a ticket back.",
+      "The sandwich shop has food photos, a promo video and a menu that need to live somewhere. You take them to a practically bottomless storage room: hand something in, get a ticket back.",
     tech: "Your app has images, videos and PDFs to store. On AWS, you create an S3 bucket and upload each file into it as an object.",
   },
   steps: {
@@ -34,12 +34,12 @@ export const s3Content: S3Content = {
   explanation: {
     nontech: [
       "The storage room doesn't care what you hand in: photos, videos or paperwork are all fine. You walk away with a ticket that has the item's exact name on it, and the storage room finds the item by that exact name.",
-      "A name with a / in it, like photos/banh-mi.jpg, is just one long name. There's no separate shelf called “photos”. Hand in something with the same name as an item already there, and the new one simply replaces the old one.",
+      "A name with a / in it, like photos/sandwich.jpg, is just one long name. There's no separate shelf called “photos”. Hand in something with the same name as an item already there, and the new one simply replaces the old one.",
       "The storage room keeps each item in several places, so things are very hard to lose, and you can keep handing things in, practically without limit. By default, what's in the storage room is yours alone: without your permission, having the address isn't enough to get anything out.",
     ],
     tech: [
       "Amazon S3 is an object storage service. You create a bucket (give it a name, choose a Region), then upload data into it as objects: an object is a file plus any metadata that describes the file. Each object has a key, the unique identifier for the object within the bucket, and an address of the form https://<bucket>.s3.<region>.amazonaws.com/<key>.",
-      "General purpose buckets have a flat structure: the key photos/banh-mi.jpg is a single object, and the / is just part of its name. The console uses prefixes and the / delimiter to show them as if they were folders. Versioning is not enabled on a bucket by default, so uploading to an existing key overwrites the old object; turn on S3 Versioning and S3 keeps older versions so you can restore them.",
+      "General purpose buckets have a flat structure: the key photos/sandwich.jpg is a single object, and the / is just part of its name. The console uses prefixes and the / delimiter to show them as if they were folders. Versioning is not enabled on a bucket by default, so uploading to an existing key overwrites the old object; turn on S3 Versioning and S3 keeps older versions so you can restore them.",
       "S3 Standard is designed for 99.999999999% durability over a given year, storing objects redundantly on multiple devices across at least three Availability Zones. You can store any amount of data and any number of objects, so capacity is practically unlimited. By default, buckets and objects are private: a URL only works once you grant access (for example, with a bucket policy or an IAM policy).",
     ],
   },
@@ -71,8 +71,8 @@ export const s3Content: S3Content = {
       id: "same-key",
       prompt: {
         nontech:
-          "The storage room is holding “photos/banh-mi.jpg”. You hand in a new photo also named “photos/banh-mi.jpg”. What happens?",
-        tech: "A bucket without versioning already has the object photos/banh-mi.jpg. What happens when you upload a new file with the same key?",
+          "The storage room is holding “photos/sandwich.jpg”. You hand in a new photo also named “photos/sandwich.jpg”. What happens?",
+        tech: "A bucket without versioning already has the object photos/sandwich.jpg. What happens when you upload a new file with the same key?",
       },
       options: [
         {
@@ -86,7 +86,7 @@ export const s3Content: S3Content = {
           id: "copy",
           label: {
             nontech: "The storage room renames it to photo number 2",
-            tech: "S3 renames the key to photos/banh-mi (1).jpg",
+            tech: "S3 renames the key to photos/sandwich (1).jpg",
           },
         },
         {
@@ -154,18 +154,18 @@ export const s3Content: S3Content = {
   },
   ui: {
     files: [
-      { id: "photo", key: "photos/banh-mi.jpg", sizeKb: 800 },
+      { id: "photo", key: "photos/sandwich.jpg", sizeKb: 800 },
       { id: "video", key: "videos/promo.mp4", sizeKb: 9000 },
       { id: "menu", key: "menu.pdf", sizeKb: 120 },
-      { id: "photo-new", key: "photos/banh-mi.jpg", sizeKb: 900 },
+      { id: "photo-new", key: "photos/sandwich.jpg", sizeKb: 900 },
     ],
     fileName: {
-      nontech: { photo: "Bánh mì photo", video: "Promo video", menu: "Menu", "photo-new": "New bánh mì photo" },
+      nontech: { photo: "Sandwich photo", video: "Promo video", menu: "Menu", "photo-new": "New sandwich photo" },
       tech: {
-        photo: "photos/banh-mi.jpg",
+        photo: "photos/sandwich.jpg",
         video: "videos/promo.mp4",
         menu: "menu.pdf",
-        "photo-new": "photos/banh-mi.jpg (new)",
+        "photo-new": "photos/sandwich.jpg (new)",
       },
     },
     trayLabel: { nontech: "Things to store", tech: "Files on your computer" },

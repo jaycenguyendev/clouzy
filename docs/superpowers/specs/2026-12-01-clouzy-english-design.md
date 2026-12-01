@@ -60,6 +60,7 @@ Thêm bản **tiếng Anh** cho toàn bộ Clouzy để **nhà tuyển dụng n�
 - **Đổi ngôn ngữ giữa chừng một chương** là chuyển trang, nên mô phỏng và quiz của chương đó bắt đầu lại. Tiến độ đã lưu vẫn giữ.
 - **Deploy:** xong thì deploy lên project Vercel `clouzy` đã nối sẵn và kiểm tra cả hai ngôn ngữ trên production.
 - Số lượng "23 file, 6 chỗ đường dẫn" ở mục 5 chỉ là ước lượng.
+- **2026-12-01, chủ dự án đổi ẩn dụ đời thường của bản tiếng Anh sang quán sandwich** ("a sandwich shop", khẩu hiệu "Cloud, as easy as making a sandwich"); bản tiếng Việt giữ quán bánh mì, tên bucket chung là `clouzy-sandwich-shop`.
 
 ## 7. Để cho người build quyết
 - Cách tổ chức route (route group, layout gốc theo ngôn ngữ), cách truyền ngôn ngữ xuống component.

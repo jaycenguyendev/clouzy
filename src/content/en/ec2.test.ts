@@ -130,7 +130,7 @@ describe("ec2 content (en)", () => {
   });
 
   it("introduces the shop without re-explaining it", () => {
-    expect(ec2Content.hook.nontech).toMatch(/bánh mì shop/);
+    expect(ec2Content.hook.nontech).toMatch(/sandwich shop/);
   });
 
   it("sources list the AWS pages behind the tech copy", () => {
@@ -168,7 +168,7 @@ describe("ec2 content (en)", () => {
 
   it("is written in English", () => {
     for (const lens of LENSES) {
-      expect(`${allCopy(lens)} ${uiText(lens)}`.replace(/bánh mì/gi, "")).not.toMatch(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i);
+      expect(`${allCopy(lens)} ${uiText(lens)}`).not.toMatch(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i);
     }
   });
 });

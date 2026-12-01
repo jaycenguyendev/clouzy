@@ -2,7 +2,7 @@ import type { ScalingContent } from "../types";
 
 export const scalingContent: ScalingContent = {
   hook: {
-    nontech: "Your bánh mì shop just went viral on TikTok. Customers are pouring in, and you only have one kitchen.",
+    nontech: "Your sandwich shop just went viral on TikTok. Customers are pouring in, and you only have one kitchen.",
     tech: "Your app just got shared everywhere. Traffic is spiking, and only one instance is running.",
   },
   steps: {

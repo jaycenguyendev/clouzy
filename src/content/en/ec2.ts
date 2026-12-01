@@ -6,7 +6,7 @@ const PRICING_URL = "https://aws.amazon.com/ec2/pricing/on-demand/";
 export const ec2Content: Ec2Content = {
   hook: {
     nontech:
-      "The bánh mì shop needs a kitchen. You rent one by the hour: pick small, medium or large, then open the doors to customers.",
+      "The sandwich shop needs a kitchen. You rent one by the hour: pick small, medium or large, then open the doors to customers.",
     tech: "Your app needs a server to run on. On AWS, you launch an EC2 instance and choose an instance type: small, medium or large.",
   },
   steps: {

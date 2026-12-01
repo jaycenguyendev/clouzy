@@ -65,7 +65,7 @@ describe("s3 content (en)", () => {
   it("file catalog has a newer version of the photo under the same key", () => {
     const files = s3Content.ui.files;
     const keys = files.map((f) => f.key);
-    expect(keys).toEqual(["photos/banh-mi.jpg", "videos/promo.mp4", "menu.pdf", "photos/banh-mi.jpg"]);
+    expect(keys).toEqual(["photos/sandwich.jpg", "videos/promo.mp4", "menu.pdf", "photos/sandwich.jpg"]);
     expect(new Set(files.map((f) => f.id)).size).toBe(4);
     for (const lens of LENSES) {
       for (const f of files) {
@@ -80,7 +80,7 @@ describe("s3 content (en)", () => {
     for (const m of text.matchAll(/\b[a-z]+\/[a-z-]+\.(?:jpg|mp4|pdf)\b/g)) {
       expect(keys).toContain(m[0]);
     }
-    expect(text).toMatch(/photos\/banh-mi\.jpg/);
+    expect(text).toMatch(/photos\/sandwich\.jpg/);
   });
 
   it("tech copy says objects are private by default", () => {
@@ -174,8 +174,8 @@ describe("s3 content (en)", () => {
 
   it("is written in English", () => {
     for (const lens of LENSES) {
-      expect(allCopy(lens).replace(/bánh mì/gi, "")).not.toMatch(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i);
-      expect(allCopy(lens)).not.toMatch(/\banh\/|quang-cao/);
+      expect(allCopy(lens)).not.toMatch(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i);
+      expect(allCopy(lens)).not.toMatch(/\banh\/|quang-cao|banh-mi/i);
     }
   });
 });

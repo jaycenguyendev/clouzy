@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bundles } from '@/content';
 
 const VIETNAMESE = /[ăâđêôơưĂÂĐÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/;
-const ALLOWED = /bánh\smì/gi;
+const BANH_MI = /b[aá]nh\s?m[iì]|banh-mi/i;
 
 function collect(value: unknown, path: string, out: { path: string; text: string }[]) {
   if (typeof value === 'string') out.push({ path, text: value });
@@ -28,7 +28,14 @@ describe('english bundle', () => {
     const strings: { path: string; text: string }[] = [];
     collect(bundles.en, 'en', strings);
     expect(strings.length).toBeGreaterThan(100);
-    const offenders = strings.filter((s) => VIETNAMESE.test(s.text.replace(ALLOWED, '')));
+    const offenders = strings.filter((s) => VIETNAMESE.test(s.text));
+    expect(offenders).toEqual([]);
+  });
+
+  it('never mentions bánh mì, in any spelling', () => {
+    const strings: { path: string; text: string }[] = [];
+    collect(bundles.en, 'en', strings);
+    const offenders = strings.filter((s) => BANH_MI.test(s.text));
     expect(offenders).toEqual([]);
   });
 });

@@ -20,12 +20,12 @@ describe("summary content (en)", () => {
     expect(p.storage.tech).toBe("S3 bucket");
   });
 
-  it("nontech heading names the bánh mì shop", () => {
-    expect(summaryContent.heading.nontech).toMatch(/bánh mì/);
+  it("nontech heading names the sandwich chain", () => {
+    expect(summaryContent.heading.nontech).toMatch(/sandwich/);
   });
 
-  it("has no Vietnamese text besides bánh mì", () => {
-    const text = JSON.stringify(summaryContent).replace(/[Bb]ánh mì/g, "");
+  it("has no Vietnamese text", () => {
+    const text = JSON.stringify(summaryContent);
     expect(text).not.toMatch(VIETNAMESE);
   });
 });

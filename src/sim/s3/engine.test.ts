@@ -45,7 +45,7 @@ describe('s3 engine', () => {
   });
 
   it('bucket name is the same in every locale', () => {
-    expect(BUCKET).toBe('clouzy-banh-mi-shop');
+    expect(BUCKET).toBe('clouzy-sandwich-shop');
   });
 
   it('objectUrl uses virtual-hosted style', () => {

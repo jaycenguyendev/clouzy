@@ -63,8 +63,9 @@ describe("cloud content (en)", () => {
     expect(text).not.toMatch(/instantly|immediately/i);
   });
 
-  it("introduces the bánh mì shop as Vietnamese", () => {
-    expect(cloudContent.hook.nontech).toMatch(/a Vietnamese bánh mì shop/);
+  it("introduces the shop as a plain sandwich shop", () => {
+    expect(cloudContent.hook.nontech).toMatch(/a sandwich shop/);
+    expect(cloudContent.hook.nontech).not.toMatch(/Vietnamese/);
   });
 
   it("sources lists the AWS six advantages page", () => {
@@ -105,7 +106,7 @@ describe("cloud content (en)", () => {
         ui.adjusting[lens],
         ui.meter[lens],
       ].join(" ");
-      expect(`${allCopy(lens)} ${uiText}`.replace(/bánh mì/gi, "")).not.toMatch(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i);
+      expect(`${allCopy(lens)} ${uiText}`).not.toMatch(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i);
     }
   });
 });

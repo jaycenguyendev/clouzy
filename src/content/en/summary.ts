@@ -1,7 +1,7 @@
 import type { SummaryContent } from '@/content/types';
 
 export const summaryContent: SummaryContent = {
-  heading: { nontech: 'Your bánh mì chain', tech: 'Your app architecture' },
+  heading: { nontech: 'Your sandwich chain', tech: 'Your app architecture' },
   intro: {
     nontech: 'Each part lights up when you finish its chapter.',
     tech: 'Each component lights up when you finish its chapter.',

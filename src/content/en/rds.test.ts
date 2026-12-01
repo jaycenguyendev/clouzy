@@ -139,7 +139,7 @@ describe("rds content", () => {
 
   it("has no Vietnamese text in either lens", () => {
     for (const lens of LENSES) {
-      expect(allCopy(lens).replace(/bánh mì/gi, "")).not.toMatch(VIETNAMESE);
+      expect(allCopy(lens)).not.toMatch(VIETNAMESE);
     }
   });
 

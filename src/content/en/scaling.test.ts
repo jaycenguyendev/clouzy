@@ -89,12 +89,12 @@ describe("scaling content (en)", () => {
     }
   });
 
-  it("introduces the bánh mì shop in the nontech hook", () => {
-    expect(scalingContent.hook.nontech).toMatch(/bánh mì/);
+  it("introduces the sandwich shop in the nontech hook", () => {
+    expect(scalingContent.hook.nontech).toMatch(/sandwich shop/);
   });
 
-  it("has no Vietnamese text besides bánh mì", () => {
-    const text = JSON.stringify(scalingContent).replace(/[Bb]ánh mì/g, "");
+  it("has no Vietnamese text", () => {
+    const text = JSON.stringify(scalingContent);
     expect(text).not.toMatch(VIETNAMESE);
   });
 });
