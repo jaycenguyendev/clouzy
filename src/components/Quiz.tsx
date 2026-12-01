@@ -33,19 +33,19 @@ export function Quiz({
         const isCorrect = answer === q.correctId;
         return (
           <section key={q.id} className="flex flex-col gap-3">
-            <h3 className="text-base font-semibold">{q.prompt[lens]}</h3>
+            <h3 className="font-display text-xl font-medium leading-snug">{q.prompt[lens]}</h3>
             <div className="flex flex-col gap-2">
               {q.options.map((o) => (
                 <button
                   key={o.id}
                   type="button"
                   onClick={() => choose(q, o.id)}
-                  className={`rounded-xl border px-4 py-3 text-left text-sm transition-colors ${
+                  className={`rounded-2xl border px-4 py-3 text-left text-sm motion-safe:transition-colors ${
                     answer === o.id
                       ? isCorrect
-                        ? "border-emerald-400 bg-emerald-400/10"
-                        : "border-rose-400 bg-rose-400/10"
-                      : "border-white/15 bg-white/5 hover:bg-white/10"
+                        ? "border-ok bg-ok/10 shadow-[0_0_0_1px_var(--ok)]"
+                        : "border-danger bg-danger/10"
+                      : "border-line bg-surface hover:border-glow"
                   }`}
                 >
                   {o.label[lens]}

@@ -112,6 +112,8 @@ export function RdsChapter({ initialLens }: { initialLens: Lens }) {
 
   const play = (
     <ChapterFrame
+      slug="rds"
+      hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
       stepText={C.steps[lens][step]}
@@ -125,7 +127,7 @@ export function RdsChapter({ initialLens }: { initialLens: Lens }) {
             type="button"
             disabled={step === 'placeDb'}
             onClick={() => act(action)}
-            className={`rounded-2xl px-4 py-2 text-sm font-semibold text-bg motion-safe:transition-opacity disabled:cursor-not-allowed disabled:opacity-35 ${accentBg}`}
+            className={`rounded-full px-5 py-2 text-sm font-semibold text-bg motion-safe:transition-opacity disabled:cursor-not-allowed disabled:opacity-35 ${accentBg}`}
           >
             {C.ui.actions[lens][action]}
           </button>
@@ -150,7 +152,7 @@ export function RdsChapter({ initialLens }: { initialLens: Lens }) {
         data-mode={state.mode}
         data-local-orders={state.servers.map((s) => s.localOrders.length).join(',')}
         data-database={state.database.length}
-        className="relative mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-white/5 bg-surface sm:max-w-2xl"
+        className="stage mx-auto w-full max-w-sm sm:max-w-2xl"
       >
         <Scene
           model={model}
@@ -182,7 +184,6 @@ export function RdsChapter({ initialLens }: { initialLens: Lens }) {
 
   return (
     <ChapterShell
-      hook={C.hook[lens]}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="rds" lens={lens} quiz={C.quiz} sources={C.sources} />}

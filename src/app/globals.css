@@ -18,6 +18,21 @@
   --bread-filling: #5b3a22;
   --bread-herb: #7fae5a;
   --bread-score: #fde3b0;
+  --skin: #f3d6ad;
+  --shirt-1: #e07f5a;
+  --shirt-2: #e9a94f;
+  --shirt-3: #f3d08a;
+  --kitchen: #2a1f17;
+  --kitchen-inner: #3b2a1f;
+  --paper: #fbefd8;
+  --crate: #c98a4b;
+  --tech-surface: #16203d;
+  --tech-surface-2: #1c2a52;
+  --tech-line: #26304f;
+}
+
+[data-lens="tech"] {
+  --stage-glow: var(--tech-accent);
 }
 
 @theme {
@@ -132,4 +147,15 @@ body {
   border: 1px solid var(--line);
   border-radius: 1.125rem;
   background: var(--surface);
+}
+
+@utility stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(60% 50% at 70% 20%, color-mix(in srgb, var(--stage-glow, var(--glow)) 16%, transparent), transparent 70%),
+    var(--surface);
+  box-shadow: 0 30px 60px -40px color-mix(in srgb, var(--stage-glow, var(--glow)) 45%, transparent);
 }

@@ -63,6 +63,8 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
 
   const play = (
     <ChapterFrame
+      slug="scaling"
+      hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
       stepText={C.steps[lens][step]}
@@ -74,7 +76,7 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
         data-testid="scaling-scene"
         data-sim-time={Math.floor(state.time)}
         data-pending={pending}
-        className="mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-white/5 bg-surface sm:max-w-none"
+        className="stage mx-auto w-full max-w-sm sm:max-w-none"
       >
         <Scene
           model={model}
@@ -116,8 +118,8 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
             aria-checked={state.autoScaling}
             aria-label={C.ui.autoScalingLabel[lens]}
             onClick={() => sim.setAutoScaling(!state.autoScaling)}
-            className={`rounded-2xl border-2 px-4 py-3 text-sm font-semibold motion-safe:transition-colors ${
-              state.autoScaling ? 'border-glow bg-glow/10 text-glow' : 'border-white/15 bg-surface text-text'
+            className={`rounded-full border px-5 py-3 text-sm font-semibold motion-safe:transition-colors ${
+              state.autoScaling ? 'border-glow bg-glow/10 text-glow' : 'border-line bg-surface text-text'
             }`}
           >
             {state.autoScaling ? '● ' : '○ '}
@@ -134,7 +136,6 @@ export function ScalingChapter({ initialLens, scheduler }: { initialLens: Lens; 
 
   return (
     <ChapterShell
-      hook={C.hook[lens]}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="scaling" lens={lens} quiz={C.quiz} sources={C.sources} />}

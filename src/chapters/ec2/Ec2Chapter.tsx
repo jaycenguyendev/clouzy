@@ -144,7 +144,7 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
       type="button"
       disabled={!enabled}
       onClick={() => update(run)}
-      className={`rounded-2xl px-4 py-2 font-semibold motion-safe:transition-opacity disabled:cursor-not-allowed disabled:opacity-35 ${accentBg} text-bg`}
+      className={`rounded-full px-5 py-2 font-semibold motion-safe:transition-opacity disabled:cursor-not-allowed disabled:opacity-35 ${accentBg} text-bg`}
     >
       {label}
     </button>
@@ -152,6 +152,8 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
 
   const play = (
     <ChapterFrame
+      slug="ec2"
+      hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
       stepText={step === 'resize' && !overloadSeen && !overloadedAtGoal ? C.ui.resizeNeutral[lens] : C.steps[lens][step]}
@@ -171,8 +173,8 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
                 type="button"
                 aria-pressed={selected}
                 onClick={() => update((s) => engine.selectType(s, t))}
-                className={`flex min-w-0 flex-col items-start gap-0.5 rounded-2xl border-2 bg-surface px-2 py-2 text-left text-xs motion-safe:transition-colors sm:px-3 ${
-                  selected ? accentBorder : 'border-transparent'
+                className={`flex min-w-0 flex-col items-start gap-0.5 rounded-2xl border bg-surface px-2 py-2 text-left text-xs motion-safe:transition-[border-color,box-shadow] sm:px-3 ${
+                  selected ? `${accentBorder} shadow-[0_0_0_1px_currentColor] ${lens === 'tech' ? 'text-tech' : 'text-nontech'}` : 'border-line text-text'
                 }`}
               >
                 <span className={`break-words text-sm font-semibold ${lens === 'tech' ? 'font-mono' : ''}`}>{C.ui.sizeName[lens][t]}</span>
@@ -210,7 +212,7 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
         data-status={state.status}
         data-remaining={remaining ?? ''}
         data-cost={Math.round(state.cost)}
-        className="relative mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-white/5 bg-surface sm:max-w-none"
+        className="stage mx-auto w-full max-w-sm sm:max-w-none"
       >
         <Scene model={model} lens={lens} skins={skins} slotLabels={{}} viewBox={viewBox} />
         <FlowOverlay model={model} state={state} lens={lens} viewBox={viewBox} orientation={orientation} />
@@ -232,14 +234,14 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
         />
       </label>
 
-      <div data-testid="ec2-cost" className="flex flex-col gap-2 rounded-2xl bg-surface px-3 py-2">
+      <div data-testid="ec2-cost" className="flex min-w-0 flex-col gap-2 rounded-2xl border border-line bg-bg/60 px-3.5 py-3">
         <span className="flex items-baseline justify-between gap-2 text-xs text-muted">
           <span>{C.ui.costLabel[lens]}</span>
-          <span className="text-base font-semibold tabular-nums text-text">{Math.round(state.cost)}</span>
+          <span className="font-display text-2xl lining-nums tabular-nums text-text">{Math.round(state.cost)}</span>
         </span>
-        <span className="block h-2 overflow-hidden rounded-full bg-surface-2">
+        <span className="block h-1.5 overflow-hidden rounded-full bg-line">
           <span
-            className="block h-full rounded-full bg-warn motion-safe:transition-[width]"
+            className="block h-full rounded-full bg-linear-to-r from-glow to-accent-2 motion-safe:transition-[width]"
             style={{ width: `${state.status === 'running' ? (100 * INSTANCE_SPECS[state.type].relativePrice) / MAX_PRICE : 0}%` }}
           />
         </span>
@@ -257,7 +259,6 @@ export function Ec2Chapter({ initialLens, scheduler }: { initialLens: Lens; sche
 
   return (
     <ChapterShell
-      hook={C.hook[lens]}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="ec2" lens={lens} quiz={C.quiz} sources={C.sources} />}

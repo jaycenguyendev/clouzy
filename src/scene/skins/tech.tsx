@@ -20,7 +20,7 @@ function Box({ w, h, className, dashed, glow }: { w: number; h: number; classNam
       width={w}
       height={h}
       rx={12}
-      fill="#16203d"
+      fill="var(--tech-surface)"
       className={className}
       strokeWidth={2.5}
       strokeDasharray={dashed ? '6 6' : undefined}
@@ -77,7 +77,7 @@ function Instance({ node, L }: { node: SceneNode; L: NodeLabels }) {
       <text x={-8} y={8} fontSize={11} fontFamily={MONO} className="fill-muted">
         {node.id}
       </text>
-      <rect x={-34} y={16} width={68} height={4} rx={2} fill="#26304f" />
+      <rect x={-34} y={16} width={68} height={4} rx={2} fill="var(--tech-line)" />
       <rect x={-34} y={16} width={barWidth} height={4} rx={2} className={cls.fill} />
       <text y={44} textAnchor="middle" fontSize={11} fontFamily={MONO} className={node.status === 'overloaded' ? 'fill-danger' : 'fill-muted'}>
         {caption}

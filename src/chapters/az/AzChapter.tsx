@@ -122,6 +122,8 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
 
   const play = (
     <ChapterFrame
+      slug="az"
+      hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
       stepText={stepText}
@@ -136,7 +138,7 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
               type="button"
               disabled={!isOffered({ kind })}
               onClick={() => run({ kind })}
-              className={`rounded-2xl px-4 py-2 text-sm font-semibold text-bg motion-safe:transition-opacity disabled:cursor-not-allowed disabled:opacity-35 ${
+              className={`rounded-full px-5 py-2 text-sm font-semibold text-bg motion-safe:transition-opacity disabled:cursor-not-allowed disabled:opacity-35 ${
                 kind === 'fail' ? 'bg-danger' : accentBg
               }`}
             >
@@ -165,7 +167,7 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
         data-zones-up={ZONES.filter((z) => sim.zonesUp[z]).join(',')}
         data-instances={sim.instances.map((i) => `${i.id}:${i.zone}`).join(',')}
         data-served={sim.flow.served}
-        className="relative mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-white/5 bg-surface sm:max-w-2xl"
+        className="stage mx-auto w-full max-w-sm sm:max-w-2xl"
       >
         <Scene
           model={model}
@@ -203,7 +205,7 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
         <button
           type="button"
           onClick={() => run({ kind: 'acknowledge' })}
-          className={`self-start rounded-2xl px-5 py-2 text-sm font-semibold text-bg ${accentBg}`}
+          className={`self-start rounded-full px-5 py-2 text-sm font-semibold text-bg ${accentBg}`}
         >
           {C.ui.acknowledge[lens]}
         </button>
@@ -213,7 +215,6 @@ export function AzChapter({ initialLens }: { initialLens: Lens }) {
 
   return (
     <ChapterShell
-      hook={C.hook[lens]}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="az" lens={lens} quiz={C.quiz} sources={C.sources} />}

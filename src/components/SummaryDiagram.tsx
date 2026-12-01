@@ -140,18 +140,18 @@ function UsersArt({ lens }: { lens: Lens }) {
   if (lens === "tech") {
     return (
       <g>
-        <rect x={-30} y={-22} width={60} height={44} rx={10} fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
+        <rect x={-30} y={-22} width={60} height={44} rx={10} fill="var(--tech-surface)" className="stroke-tech" strokeWidth={2.5} />
         <circle r={12} className="fill-none stroke-tech" strokeWidth={2} />
         <path d="M-12 0 H12 M0 -12 C 7 -5 7 5 0 12 C -7 5 -7 -5 0 -12" className="fill-none stroke-tech" strokeWidth={2} />
       </g>
     );
   }
-  const shirts = ["#ff8f6b", "#ffb454", "#f6d365"];
+  const shirts = ["var(--shirt-1)", "var(--shirt-2)", "var(--shirt-3)"];
   return (
     <g>
       {[-18, 0, 18].map((dx, i) => (
         <g key={dx} transform={`translate(${dx},${i === 1 ? -4 : 4})`}>
-          <circle r={8} cy={-14} fill="#ffd9a0" />
+          <circle r={8} cy={-14} fill="var(--skin)" />
           <rect x={-9} y={-5} width={18} height={24} rx={8} fill={shirts[i]} />
         </g>
       ))}
@@ -163,14 +163,14 @@ function LoadBalancerArt({ lens }: { lens: Lens }) {
   if (lens === "tech") {
     return (
       <g>
-        <rect x={-30} y={-22} width={60} height={44} rx={10} fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
+        <rect x={-30} y={-22} width={60} height={44} rx={10} fill="var(--tech-surface)" className="stroke-tech" strokeWidth={2.5} />
         <path d="M-14 0 H2 M2 0 L14 -11 M2 0 L14 0 M2 0 L14 11" className="fill-none stroke-tech" strokeWidth={2.5} strokeLinecap="round" />
       </g>
     );
   }
   return (
     <g>
-      <circle cy={-12} r={10} fill="#ffd9a0" />
+      <circle cy={-12} r={10} fill="var(--skin)" />
       <path d="M-11 -14 A11 11 0 0 1 11 -14" className="fill-none stroke-nontech" strokeWidth={3} />
       <rect x={-14} y={0} width={28} height={20} rx={9} className="fill-nontech" />
     </g>
@@ -181,7 +181,7 @@ function InstanceArt({ lens }: { lens: Lens }) {
   if (lens === "tech") {
     return (
       <g>
-        <rect x={-32} y={-22} width={64} height={44} rx={8} fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
+        <rect x={-32} y={-22} width={64} height={44} rx={8} fill="var(--tech-surface)" className="stroke-tech" strokeWidth={2.5} />
         <g className="fill-none stroke-tech" strokeWidth={2}>
           <rect x={-22} y={-13} width={44} height={10} rx={2} />
           <rect x={-22} y={3} width={44} height={10} rx={2} />
@@ -192,7 +192,7 @@ function InstanceArt({ lens }: { lens: Lens }) {
   return (
     <g>
       <path d="M-34 -10 L0 -28 L34 -10 Z" className="fill-nontech" />
-      <rect x={-30} y={-10} width={60} height={32} rx={7} fill="#2a1f17" className="stroke-nontech" strokeWidth={2.5} />
+      <rect x={-30} y={-10} width={60} height={32} rx={7} fill="var(--kitchen)" className="stroke-nontech" strokeWidth={2.5} />
       <circle cx={-10} cy={6} r={4} className="fill-nontech" />
       <circle cx={10} cy={6} r={4} className="fill-nontech" opacity={0.7} />
     </g>
@@ -204,8 +204,8 @@ function DatabaseArt({ lens, standby }: { lens: Lens; standby?: boolean }) {
   if (lens === "tech") {
     return (
       <g strokeDasharray={dash}>
-        <path d="M-24 -14 V14 A24 8 0 0 0 24 14 V-14" fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
-        <ellipse cy={-14} rx={24} ry={8} fill="#1c2a52" className="stroke-tech" strokeWidth={2.5} />
+        <path d="M-24 -14 V14 A24 8 0 0 0 24 14 V-14" fill="var(--tech-surface)" className="stroke-tech" strokeWidth={2.5} />
+        <ellipse cy={-14} rx={24} ry={8} fill="var(--tech-surface-2)" className="stroke-tech" strokeWidth={2.5} />
         <path d="M-24 0 A24 8 0 0 0 24 0" className="fill-none stroke-tech" strokeWidth={1.5} />
       </g>
     );
@@ -214,7 +214,7 @@ function DatabaseArt({ lens, standby }: { lens: Lens; standby?: boolean }) {
     <g strokeDasharray={dash}>
       <path
         d="M0 -14 C -9 -19 -21 -19 -28 -14 V14 C -21 9 -9 9 0 14 C 9 9 21 9 28 14 V-14 C 21 -19 9 -19 0 -14 Z"
-        fill={standby ? "#2a1f17" : "#fff3d6"}
+        fill={standby ? "var(--kitchen)" : "var(--paper)"}
         className="stroke-nontech"
         strokeWidth={2}
       />
@@ -227,15 +227,15 @@ function StorageArt({ lens }: { lens: Lens }) {
   if (lens === "tech") {
     return (
       <g>
-        <path d="M-34 -18 H34 L26 24 H-26 Z" fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
-        <ellipse cy={-18} rx={34} ry={8} fill="#1c2a52" className="stroke-tech" strokeWidth={2.5} />
+        <path d="M-34 -18 H34 L26 24 H-26 Z" fill="var(--tech-surface)" className="stroke-tech" strokeWidth={2.5} />
+        <ellipse cy={-18} rx={34} ry={8} fill="var(--tech-surface-2)" className="stroke-tech" strokeWidth={2.5} />
       </g>
     );
   }
   return (
     <g>
       <path d="M-42 -8 L0 -32 L42 -8 Z" className="fill-nontech" />
-      <rect x={-36} y={-8} width={72} height={34} rx={7} fill="#2a1f17" className="stroke-nontech" strokeWidth={2.5} />
+      <rect x={-36} y={-8} width={72} height={34} rx={7} fill="var(--kitchen)" className="stroke-nontech" strokeWidth={2.5} />
       <line x1={-26} x2={26} y1={9} y2={9} className="stroke-nontech" strokeOpacity={0.45} strokeWidth={3} />
     </g>
   );
@@ -362,19 +362,19 @@ function SummaryBody({ initialLens, completed }: { initialLens: Lens; completed:
   const allDone = CHAPTER_SLUGS.every((slug) => completed.includes(slug));
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-extrabold tracking-tight">{C.heading[lens]}</h1>
-        <LensToggle lens={lens} onChange={setLens} label={site.chapter.lensSwitch} />
+    <main data-lens={lens} className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="font-display text-[clamp(1.875rem,3.4vw,2.875rem)] font-medium leading-[1.1]">{C.heading[lens]}</h1>
+        <LensToggle lens={lens} onChange={setLens} label={site.chapter.lensSwitch} names={site.chapter.lensNames} />
       </div>
-      <p className="text-muted">{C.intro[lens]}</p>
+      <p className="max-w-2xl text-[15px] leading-[1.7] text-muted">{C.intro[lens]}</p>
       {allDone && (
-        <p className="rounded-2xl border border-glow/40 bg-surface px-4 py-3 font-semibold text-glow">{C.congrats[lens]}</p>
+        <p className="card-line border-glow px-4 py-3 font-display text-lg italic text-glow shadow-[0_0_0_1px_var(--glow),0_20px_40px_-20px_color-mix(in_srgb,var(--glow)_45%,transparent)]">{C.congrats[lens]}</p>
       )}
-      <div className="rounded-3xl bg-surface p-2 sm:p-4">
+      <div className="stage p-2 sm:p-4">
         <Diagram lens={lens} completed={completed} orientation={orientation} />
       </div>
-      <p className="text-center text-sm text-muted">{C.hostingLine}</p>
+      <p className="eyebrow text-center text-muted">{C.hostingLine}</p>
     </main>
   );
 }
@@ -387,7 +387,7 @@ export function SummaryDiagram() {
       <main data-state="loading" aria-busy className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
         <span className="sr-only">{C.loading}</span>
         <span aria-hidden className="h-9 w-72 max-w-full rounded-full bg-surface-2 motion-safe:animate-pulse" />
-        <span aria-hidden className="aspect-[340/720] w-full rounded-3xl bg-surface motion-safe:animate-pulse sm:aspect-[820/470]" />
+        <span aria-hidden className="aspect-[340/720] w-full rounded-[1.75rem] border border-line bg-surface motion-safe:animate-pulse sm:aspect-[820/470]" />
       </main>
     );
   }

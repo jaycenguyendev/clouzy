@@ -127,6 +127,8 @@ export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; sc
 
   const play = (
     <ChapterFrame
+      slug="cloud"
+      hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
       stepText={C.steps[lens][step]}
@@ -140,7 +142,7 @@ export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; sc
         data-cost-onprem={Math.round(state.cost.onprem)}
         data-cost-cloud={Math.round(state.cost.cloud)}
         data-adjusting={adjusting}
-        className="relative mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-white/5 bg-surface sm:max-w-none"
+        className="stage mx-auto w-full max-w-sm sm:max-w-none"
       >
         <Scene model={model} lens={lens} skins={skins} slotLabels={{}} viewBox={viewBox} />
         <FlowOverlay model={model} state={state} lens={lens} viewBox={viewBox} orientation={orientation} />
@@ -169,14 +171,14 @@ export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; sc
         <p className="text-xs text-muted">{C.ui.costLabel[lens]}</p>
         <div className="grid grid-cols-2 gap-3">
           {SIDES.map((side) => (
-            <div key={side} data-testid={`cost-${side}`} className="flex flex-col gap-2 rounded-2xl bg-surface px-3 py-2">
-              <span className="flex items-baseline justify-between gap-2 text-xs text-muted">
+            <div key={side} data-testid={`cost-${side}`} className="flex min-w-0 flex-col gap-2 rounded-2xl border border-line bg-bg/60 px-3.5 py-3">
+              <span className="flex flex-wrap items-baseline justify-between gap-x-2 text-xs text-muted">
                 <span>{C.ui.sideTitle[lens][side]}</span>
-                <AnimatedNumber value={state.cost[side]} locale={locale} className="text-base font-semibold text-text" />
+                <AnimatedNumber value={state.cost[side]} locale={locale} className="font-display text-2xl lining-nums text-text" />
               </span>
-              <span className="block h-2 overflow-hidden rounded-full bg-surface-2">
+              <span className="block h-1.5 overflow-hidden rounded-full bg-line">
                 <span
-                  className="block h-full rounded-full bg-warn motion-safe:transition-[width] motion-safe:duration-500 motion-safe:ease-out"
+                  className="block h-full rounded-full bg-linear-to-r from-glow to-accent-2 motion-safe:transition-[width] motion-safe:duration-500 motion-safe:ease-out"
                   style={{ width: `${(100 * state.cost[side]) / maxCost}%` }}
                 />
               </span>
@@ -192,7 +194,6 @@ export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; sc
 
   return (
     <ChapterShell
-      hook={C.hook[lens]}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="cloud" lens={lens} quiz={C.quiz} sources={C.sources} />}

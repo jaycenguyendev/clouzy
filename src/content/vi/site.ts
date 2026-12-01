@@ -40,6 +40,8 @@ export const siteContent: SiteContent = {
   chapter: {
     chooseTrack: 'Chọn lối vào của bạn',
     lensSwitch: 'Kiểu kỹ thuật',
+    lensNames: { nontech: 'Đời thường', tech: 'Kỹ thuật' },
+    eyebrow: 'Chương',
     next: 'Chương tiếp theo',
   },
   viBanner: {

@@ -29,7 +29,7 @@ function Warehouse({ ui, orientation }: { ui: S3Content['ui']; orientation: Orie
   return (
     <g data-part="warehouse">
       <path d={`M${left - 10} ${top + 20} L0 ${top - 22} L${right + 10} ${top + 20} Z`} className="fill-nontech" />
-      <rect x={left} y={top + 20} width={w} height={bottom - top - 20} rx={10} fill="#2a1f17" className="stroke-nontech" strokeWidth={3} />
+      <rect x={left} y={top + 20} width={w} height={bottom - top - 20} rx={10} fill="var(--kitchen)" className="stroke-nontech" strokeWidth={3} />
       {[0.42, 0.78].map((f) => (
         <line
           key={f}
@@ -56,11 +56,11 @@ function Bucket({ ui, orientation }: { ui: S3Content['ui']; orientation: Orienta
     <g data-part="bucket">
       <path
         d={`M${left} ${top} L${right} ${top} L${right - 22} ${bottom} L${left + 22} ${bottom} Z`}
-        fill="#16203d"
+        fill="var(--tech-surface)"
         className="stroke-tech"
         strokeWidth={2.5}
       />
-      <ellipse cy={top} rx={rim} ry={12} fill="#1c2a52" className="stroke-tech" strokeWidth={2.5} />
+      <ellipse cy={top} rx={rim} ry={12} fill="var(--tech-surface-2)" className="stroke-tech" strokeWidth={2.5} />
       <text y={bottom + 22} textAnchor="middle" fontSize={13} fontFamily={MONO} className="fill-text font-semibold">
         {ui.bucketName.tech}
       </text>
@@ -72,9 +72,9 @@ function Parcel({ ui, object }: { ui: S3Content['ui']; object: S3Object | undefi
   const name = object ? ui.fileName.nontech[object.fileId] : '';
   return (
     <g data-part="parcel">
-      <rect x={-26} y={-30} width={52} height={40} rx={6} fill="#c98a4b" className="stroke-nontech" strokeWidth={2} />
-      <line x1={0} x2={0} y1={-30} y2={10} stroke="#2a1f17" strokeOpacity={0.4} strokeWidth={4} />
-      <rect x={10} y={-6} width={18} height={12} rx={2} fill="#fff3d6" />
+      <rect x={-26} y={-30} width={52} height={40} rx={6} fill="var(--crate)" className="stroke-nontech" strokeWidth={2} />
+      <line x1={0} x2={0} y1={-30} y2={10} stroke="var(--kitchen)" strokeOpacity={0.4} strokeWidth={4} />
+      <rect x={10} y={-6} width={18} height={12} rx={2} fill="var(--paper)" />
       <text y={28} textAnchor="middle" fontSize={11} className="fill-text">
         {name}
       </text>
@@ -87,7 +87,7 @@ function ObjectIcon({ node, object }: { node: SceneNode; object: S3Object | unde
   const [prefix, name] = splitKey(node.label ?? '');
   return (
     <g data-part="object">
-      <path d="M-20 -32 H10 L22 -20 V12 H-20 Z" fill="#1c2a52" className="stroke-tech" strokeWidth={2} />
+      <path d="M-20 -32 H10 L22 -20 V12 H-20 Z" fill="var(--tech-surface-2)" className="stroke-tech" strokeWidth={2} />
       <path d="M10 -32 V-20 H22" fill="none" className="stroke-tech" strokeWidth={2} />
       {prefix && (
         <text y={27} textAnchor="middle" fontSize={11} fontFamily={MONO} className="fill-muted">

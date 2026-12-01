@@ -31,7 +31,7 @@ export interface SiteContent {
   };
   journey: { heading: string; comingSoon: string };
   header: { changeTrack: string };
-  chapter: { chooseTrack: string; lensSwitch: string; next: string };
+  chapter: { chooseTrack: string; lensSwitch: string; lensNames: Record<Lens, string>; eyebrow: string; next: string };
   viBanner: { text: string; dismiss: string };
   notFound: { title: string; body: string; home: string; vietnamese: string };
 }
@@ -72,6 +72,7 @@ export interface ChapterMeta {
   slug: ChapterSlug;
   order: number;
   title: PerLens<string>;
+  titleAccent?: PerLens<string>;
   available: boolean;
 }
 

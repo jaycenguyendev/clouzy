@@ -43,11 +43,11 @@ export function ViBanner() {
 
   const { viBanner } = bundles.vi.site;
   return (
-    <div lang="vi" className="flex items-center justify-center gap-3 bg-surface px-4 py-2 text-sm">
+    <div lang="vi" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-b border-line bg-surface px-4 py-2 text-sm">
       <Link href={switchLocalePath(pathname, 'vi')} className="text-glow underline decoration-dotted underline-offset-4">
         {viBanner.text}
       </Link>
-      <button type="button" onClick={dismiss} className="rounded-full px-2 py-0.5 text-muted hover:text-text">
+      <button type="button" onClick={dismiss} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted hover:border-glow hover:text-text">
         {viBanner.dismiss}
       </button>
     </div>

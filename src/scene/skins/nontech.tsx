@@ -20,12 +20,12 @@ function Caption({ y, text, danger }: { y: number; text: string; danger?: boolea
 }
 
 function Customers({ L }: { L: NodeLabels }) {
-  const shirts = ['#ff8f6b', '#ffb454', '#f6d365'];
+  const shirts = ['var(--shirt-1)', 'var(--shirt-2)', 'var(--shirt-3)'];
   return (
     <g>
       {[-22, 0, 22].map((dx, i) => (
         <g key={dx} transform={`translate(${dx},${i === 1 ? -6 : 4})`}>
-          <circle r={10} cy={-18} fill="#ffd9a0" />
+          <circle r={10} cy={-18} fill="var(--skin)" />
           <rect x={-11} y={-6} width={22} height={30} rx={10} fill={shirts[i]} />
         </g>
       ))}
@@ -37,8 +37,8 @@ function Customers({ L }: { L: NodeLabels }) {
 function Doorman({ L }: { L: NodeLabels }) {
   return (
     <g>
-      <rect x={-28} y={-40} width={56} height={80} rx={10} fill="#2a1f17" className="stroke-nontech" strokeWidth={3} />
-      <circle cy={-12} r={10} fill="#ffd9a0" />
+      <rect x={-28} y={-40} width={56} height={80} rx={10} fill="var(--kitchen)" className="stroke-nontech" strokeWidth={3} />
+      <circle cy={-12} r={10} fill="var(--skin)" />
       <rect x={-13} y={-25} width={26} height={7} rx={3} className="fill-nontech" />
       <rect x={-12} y={0} width={24} height={28} rx={9} className="fill-nontech" />
       <Caption y={58} text={L.loadBalancer} />
@@ -55,8 +55,8 @@ function Kitchen({ node, L }: { node: SceneNode; L: NodeLabels }) {
     <g>
       <g opacity={setUp || closing ? 0.5 : 1} strokeDasharray={setUp ? '6 6' : undefined}>
         <path d="M-42 -20 L0 -42 L42 -20 Z" className={setUp ? 'fill-none stroke-nontech' : 'fill-nontech stroke-nontech'} strokeWidth={2} />
-        <rect x={-38} y={-20} width={76} height={44} rx={9} fill="#2a1f17" className={stroke} strokeWidth={3} />
-        <rect x={-24} y={-8} width={48} height={18} rx={4} fill="#3b2a1f" />
+        <rect x={-38} y={-20} width={76} height={44} rx={9} fill="var(--kitchen)" className={stroke} strokeWidth={3} />
+        <rect x={-24} y={-8} width={48} height={18} rx={4} fill="var(--kitchen-inner)" />
         <circle cx={-11} cy={1} r={5} className={stroke.replace('stroke-', 'fill-')} />
         <circle cx={11} cy={1} r={5} className={stroke.replace('stroke-', 'fill-')} opacity={0.6} />
       </g>

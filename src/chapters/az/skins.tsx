@@ -118,12 +118,12 @@ function Dispatcher({ ui, lens }: { ui: AzContent['ui']; lens: Lens }) {
     <g data-part="lb">
       {lens === 'tech' ? (
         <>
-          <rect x={-34} y={-20} width={68} height={40} rx={10} fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
+          <rect x={-34} y={-20} width={68} height={40} rx={10} fill="var(--tech-surface)" className="stroke-tech" strokeWidth={2.5} />
           <path d="M-18 0 H18 M8 -9 L18 0 L8 9" className="fill-none stroke-tech" strokeWidth={2.5} strokeLinecap="round" />
         </>
       ) : (
         <>
-          <circle cy={-10} r={11} fill="#ffd9a0" />
+          <circle cy={-10} r={11} fill="var(--skin)" />
           <path d="M-12 -12 A12 12 0 0 1 12 -12" className="fill-none stroke-nontech" strokeWidth={3} />
           <rect x={-15} y={2} width={30} height={20} rx={9} className="fill-nontech" />
         </>
@@ -140,7 +140,7 @@ function Server({ ui, node, lens }: { ui: AzContent['ui']; node: SceneNode; lens
       <g opacity={down ? 0.4 : 1}>
         {lens === 'tech' ? (
           <>
-            <rect x={-30} y={-20} width={60} height={40} rx={8} fill="#16203d" className={node.load > 0 ? 'stroke-ok' : 'stroke-tech'} strokeWidth={2.5} />
+            <rect x={-30} y={-20} width={60} height={40} rx={8} fill="var(--tech-surface)" className={node.load > 0 ? 'stroke-ok' : 'stroke-tech'} strokeWidth={2.5} />
             <g className="fill-none stroke-tech" strokeWidth={2}>
               <rect x={-20} y={-12} width={40} height={9} rx={2} />
               <rect x={-20} y={3} width={40} height={9} rx={2} />
@@ -149,7 +149,7 @@ function Server({ ui, node, lens }: { ui: AzContent['ui']; node: SceneNode; lens
         ) : (
           <>
             <path d="M-32 -12 L0 -28 L32 -12 Z" className="fill-nontech" />
-            <rect x={-28} y={-12} width={56} height={32} rx={7} fill="#2a1f17" className={node.load > 0 ? 'stroke-ok' : 'stroke-nontech'} strokeWidth={2.5} />
+            <rect x={-28} y={-12} width={56} height={32} rx={7} fill="var(--kitchen)" className={node.load > 0 ? 'stroke-ok' : 'stroke-nontech'} strokeWidth={2.5} />
             <circle cx={-9} cy={4} r={4} className="fill-nontech" />
             <circle cx={9} cy={4} r={4} className="fill-nontech" opacity={0.7} />
           </>

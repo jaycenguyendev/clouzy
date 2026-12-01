@@ -3,11 +3,25 @@
 import { motion, useReducedMotion } from 'motion/react';
 import type { ReactNode } from 'react';
 import { useContent } from '@/lib/LocaleProvider';
-import type { Lens } from '@/lib/types';
+import type { ChapterSlug, Lens } from '@/lib/types';
 import { LensToggle } from './LensToggle';
 import { SpeedBadge } from './SpeedBadge';
 
+function AccentTitle({ title, accent }: { title: string; accent?: string }) {
+  const at = accent ? title.indexOf(accent) : -1;
+  if (!accent || at < 0) return <>{title}</>;
+  return (
+    <>
+      {title.slice(0, at)}
+      <em className="text-glow">{accent}</em>
+      {title.slice(at + accent.length)}
+    </>
+  );
+}
+
 export function ChapterFrame({
+  slug,
+  hook,
   lens,
   onLensChange,
   stepText,
@@ -16,6 +30,8 @@ export function ChapterFrame({
   showSpeed = false,
   children,
 }: {
+  slug: ChapterSlug;
+  hook?: string;
   lens: Lens;
   onLensChange(l: Lens): void;
   stepText: string;
@@ -24,12 +40,23 @@ export function ChapterFrame({
   showSpeed?: boolean;
   children: ReactNode;
 }) {
-  const { site } = useContent();
+  const { site, chapters } = useContent();
   const reduced = useReducedMotion();
+  const meta = chapters.find((c) => c.slug === slug);
   return (
-    <section className="flex flex-col gap-4">
+    <section data-lens={lens} className="flex flex-col gap-5">
+      {meta && (
+        <header className="flex flex-col gap-3">
+          <p className="eyebrow">{`${site.chapter.eyebrow} ${String(meta.order).padStart(2, '0')}`}</p>
+          <h1 className="font-display text-[clamp(1.875rem,3.4vw,2.875rem)] font-medium leading-[1.1] text-balance">
+            <AccentTitle title={meta.title[lens]} accent={meta.titleAccent?.[lens]} />
+          </h1>
+          {hook && <p className="max-w-2xl text-[15px] leading-[1.7] text-muted">{hook}</p>}
+        </header>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <LensToggle lens={lens} onChange={onLensChange} label={site.chapter.lensSwitch} />
+        <LensToggle lens={lens} onChange={onLensChange} label={site.chapter.lensSwitch} names={site.chapter.lensNames} />
         {showSpeed && <SpeedBadge />}
       </div>
 

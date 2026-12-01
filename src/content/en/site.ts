@@ -40,6 +40,8 @@ export const siteContent: SiteContent = {
   chapter: {
     chooseTrack: 'Pick your door',
     lensSwitch: 'Technical view',
+    lensNames: { nontech: 'Everyday', tech: 'Technical' },
+    eyebrow: 'Chapter',
     next: 'Next chapter',
   },
   viBanner: {

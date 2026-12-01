@@ -25,7 +25,7 @@ export function RegionMap({ lens }: { lens: Lens }) {
   const accent = lens === 'tech' ? 'fill-tech' : 'fill-nontech';
   const mono = lens === 'tech' ? 'font-mono' : '';
   return (
-    <figure data-testid="region-map" className="flex flex-col gap-3 rounded-3xl border border-white/5 bg-surface p-4">
+    <figure data-testid="region-map" className="flex flex-col gap-3 card-line p-4">
       <figcaption className="font-semibold">{MAP.title[lens]}</figcaption>
       <svg viewBox="0 0 360 180" className="mx-auto block h-auto w-full max-w-md" aria-hidden>
         {LAND.map((d) => (

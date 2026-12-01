@@ -35,12 +35,12 @@ function Caption({ y, text, lens, tone = 'muted' }: { y: number; text: string; l
 }
 
 function Customers({ ui, lens }: { ui: Ec2Content['ui']; lens: Lens }) {
-  const shirts = ['#ff8f6b', '#ffb454', '#f6d365'];
+  const shirts = ['var(--shirt-1)', 'var(--shirt-2)', 'var(--shirt-3)'];
   return (
     <g>
       {[-22, 0, 22].map((dx, i) => (
         <g key={dx} transform={`translate(${dx},${i === 1 ? -6 : 4})`}>
-          <circle r={10} cy={-18} fill="#ffd9a0" />
+          <circle r={10} cy={-18} fill="var(--skin)" />
           <rect x={-11} y={-6} width={22} height={30} rx={10} fill={shirts[i]} />
         </g>
       ))}
@@ -52,7 +52,7 @@ function Customers({ ui, lens }: { ui: Ec2Content['ui']; lens: Lens }) {
 function Users({ ui, lens }: { ui: Ec2Content['ui']; lens: Lens }) {
   return (
     <g>
-      <rect x={-38} y={-28} width={76} height={56} rx={12} fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
+      <rect x={-38} y={-28} width={76} height={56} rx={12} fill="var(--tech-surface)" className="stroke-tech" strokeWidth={2.5} />
       <circle r={14} className="fill-none stroke-tech" strokeWidth={2} />
       <path d="M-14 0 H14 M0 -14 C 8 -6 8 6 0 14 C -8 6 -8 -6 0 -14" className="fill-none stroke-tech" strokeWidth={2} />
       <Caption y={46} text={ui.clients[lens]} lens={lens} />
@@ -102,7 +102,7 @@ function Kitchen({ ui, node, input }: { ui: Ec2Content['ui']; node: SceneNode; i
         animate={{ x: -w / 2, y: -h / 2, width: w, height: h }}
         transition={transition}
         rx={9}
-        fill="#2a1f17"
+        fill="var(--kitchen)"
         className={stroke}
         strokeWidth={3}
         strokeDasharray={input.status === 'pending' || input.status === 'stopping' ? '7 6' : undefined}
@@ -141,7 +141,7 @@ function InstanceBox({ ui, node, input }: { ui: Ec2Content['ui']; node: SceneNod
         animate={{ x: -w / 2, y: -h / 2, width: w, height: h }}
         transition={{ duration: reduced ? 0 : 0.6, ease: 'easeOut' }}
         rx={10}
-        fill="#16203d"
+        fill="var(--tech-surface)"
         className={overloaded ? 'stroke-danger' : 'stroke-tech'}
         strokeWidth={2.5}
         strokeDasharray={input.status === 'pending' || input.status === 'stopping' ? '7 6' : undefined}

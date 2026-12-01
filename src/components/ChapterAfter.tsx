@@ -29,9 +29,9 @@ export function ChapterAfter({
       {chapterDone && (
         <Link
           href={localePath(locale, '/journey/')}
-          className="self-start rounded-2xl bg-glow px-5 py-3 font-semibold text-bg motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+          className="btn-outline self-start"
         >
-          {site.chapter.next}
+          {site.chapter.next} <span aria-hidden>→</span>
         </Link>
       )}
       {lens === 'tech' && (

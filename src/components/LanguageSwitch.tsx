@@ -14,13 +14,13 @@ export function LanguageSwitch() {
   const current = useLocale();
   const pathname = usePathname();
   return (
-    <nav className="flex items-center gap-1 text-sm">
+    <nav className="flex items-center gap-0.5 rounded-full border border-line p-0.5 text-xs">
       {LOCALES.map(({ locale, label }) => (
         <Link
           key={locale}
           href={switchLocalePath(pathname, locale)}
           aria-current={locale === current ? 'page' : undefined}
-          className="rounded-full px-2.5 py-1 text-muted hover:text-text aria-[current=page]:bg-surface-2 aria-[current=page]:font-semibold aria-[current=page]:text-text"
+          className="rounded-full px-2.5 py-1 text-muted hover:text-text aria-[current=page]:font-semibold aria-[current=page]:text-glow"
         >
           {label}
         </Link>

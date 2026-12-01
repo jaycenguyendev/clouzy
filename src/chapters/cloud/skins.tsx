@@ -34,12 +34,12 @@ function Caption({ y, text, lens, danger }: { y: number; text: string; lens: Len
 }
 
 function Customers({ ui, lens }: { ui: CloudContent['ui']; lens: Lens }) {
-  const shirts = ['#ff8f6b', '#ffb454', '#f6d365'];
+  const shirts = ['var(--shirt-1)', 'var(--shirt-2)', 'var(--shirt-3)'];
   return (
     <g>
       {[-22, 0, 22].map((dx, i) => (
         <g key={dx} transform={`translate(${dx},${i === 1 ? -6 : 4})`}>
-          <circle r={10} cy={-18} fill="#ffd9a0" />
+          <circle r={10} cy={-18} fill="var(--skin)" />
           <rect x={-11} y={-6} width={22} height={30} rx={10} fill={shirts[i]} />
         </g>
       ))}
@@ -51,7 +51,7 @@ function Customers({ ui, lens }: { ui: CloudContent['ui']; lens: Lens }) {
 function Users({ ui, lens }: { ui: CloudContent['ui']; lens: Lens }) {
   return (
     <g>
-      <rect x={-38} y={-28} width={76} height={56} rx={12} fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
+      <rect x={-38} y={-28} width={76} height={56} rx={12} fill="var(--tech-surface)" className="stroke-tech" strokeWidth={2.5} />
       <circle r={14} className="fill-none stroke-tech" strokeWidth={2} />
       <path d="M-14 0 H14 M0 -14 C 8 -6 8 6 0 14 C -8 6 -8 -6 0 -14" className="fill-none stroke-tech" strokeWidth={2} />
       <Caption y={46} text={ui.clients[lens]} lens={lens} />
@@ -120,7 +120,7 @@ function Kitchen({ ui, node, flow }: { ui: CloudContent['ui']; node: SceneNode; 
         y={-KITCHEN_H / 2}
         height={KITCHEN_H}
         rx={9}
-        fill="#2a1f17"
+        fill="var(--kitchen)"
         className={overloaded ? 'stroke-danger' : 'stroke-nontech'}
         strokeWidth={3}
       />
@@ -154,7 +154,7 @@ function ServerBox({ ui, node, flow }: { ui: CloudContent['ui']; node: SceneNode
         y={-KITCHEN_H / 2}
         height={KITCHEN_H}
         rx={12}
-        fill="#16203d"
+        fill="var(--tech-surface)"
         className={overloaded ? 'stroke-danger' : 'stroke-tech'}
         strokeWidth={2.5}
         style={overloaded ? { filter: 'drop-shadow(0 0 8px var(--danger))' } : undefined}
@@ -183,7 +183,7 @@ function Meter({ ui, node, lens }: { ui: CloudContent['ui']; node: SceneNode; le
   return (
     <g>
       <rect x={-44} y={-16} width={88} height={32} rx={10} className="fill-surface-2" />
-      <rect x={-38} y={-4} width={76} height={8} rx={4} fill="#26304f" />
+      <rect x={-38} y={-4} width={76} height={8} rx={4} fill="var(--tech-line)" />
       <motion.rect
         initial={false}
         animate={{ width: fill }}

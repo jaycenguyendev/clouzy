@@ -165,6 +165,8 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
 
   const play = (
     <ChapterFrame
+      slug="s3"
+      hook={C.hook[lens]}
       lens={lens}
       onLensChange={setLens}
       stepText={C.steps[lens][step]}
@@ -181,7 +183,7 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
       <div
         data-testid="s3-scene"
         data-objects={count}
-        className="relative mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-white/5 bg-surface sm:max-w-xl"
+        className="stage mx-auto w-full max-w-sm sm:max-w-xl"
       >
         <Scene
           model={model}
@@ -261,7 +263,6 @@ export function S3Chapter({ initialLens }: { initialLens: Lens }) {
 
   return (
     <ChapterShell
-      hook={C.hook[lens]}
       play={play}
       explanation={C.explanation[lens]}
       quiz={<ChapterAfter slug="s3" lens={lens} quiz={C.quiz} sources={C.sources} />}

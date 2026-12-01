@@ -70,12 +70,12 @@ function LookupBadge({ node, input }: { node: SceneNode; input: RdsSkinInput }) 
 }
 
 function Customers({ ui }: { ui: RdsContent['ui'] }) {
-  const shirts = ['#ff8f6b', '#ffb454', '#f6d365'];
+  const shirts = ['var(--shirt-1)', 'var(--shirt-2)', 'var(--shirt-3)'];
   return (
     <g>
       {[-22, 0, 22].map((dx, i) => (
         <g key={dx} transform={`translate(${dx},${i === 1 ? -6 : 4})`}>
-          <circle r={10} cy={-18} fill="#ffd9a0" />
+          <circle r={10} cy={-18} fill="var(--skin)" />
           <rect x={-11} y={-6} width={22} height={30} rx={10} fill={shirts[i]} />
         </g>
       ))}
@@ -87,7 +87,7 @@ function Customers({ ui }: { ui: RdsContent['ui'] }) {
 function Users({ ui }: { ui: RdsContent['ui'] }) {
   return (
     <g>
-      <rect x={-38} y={-28} width={76} height={56} rx={12} fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
+      <rect x={-38} y={-28} width={76} height={56} rx={12} fill="var(--tech-surface)" className="stroke-tech" strokeWidth={2.5} />
       <circle r={14} className="fill-none stroke-tech" strokeWidth={2} />
       <path d="M-14 0 H14 M0 -14 C 8 -6 8 6 0 14 C -8 6 -8 -6 0 -14" className="fill-none stroke-tech" strokeWidth={2} />
       <Caption y={46} text={ui.clients.tech} lens="tech" />
@@ -100,7 +100,7 @@ function Book({ x, y, scale = 1, dashed = false }: { x: number; y: number; scale
     <g transform={`translate(${x},${y}) scale(${scale})`} opacity={dashed ? 0.7 : 1}>
       <path
         d="M0 -12 C -8 -16 -18 -16 -24 -12 V12 C -18 8 -8 8 0 12 C 8 8 18 8 24 12 V-12 C 18 -16 8 -16 0 -12 Z"
-        fill={dashed ? 'none' : '#fff3d6'}
+        fill={dashed ? 'none' : 'var(--paper)'}
         className="stroke-nontech"
         strokeWidth={2}
         strokeDasharray={dashed ? '5 4' : undefined}
@@ -117,7 +117,7 @@ function Kitchen({ ui, node, input }: { ui: RdsContent['ui']; node: SceneNode; i
   return (
     <g data-part="kitchen">
       <path d="M-42 -20 L0 -42 L42 -20 Z" className="fill-nontech" />
-      <rect x={-38} y={-20} width={76} height={44} rx={9} fill="#2a1f17" className={orders > 0 ? 'stroke-ok' : 'stroke-nontech'} strokeWidth={3} />
+      <rect x={-38} y={-20} width={76} height={44} rx={9} fill="var(--kitchen)" className={orders > 0 ? 'stroke-ok' : 'stroke-nontech'} strokeWidth={3} />
       <circle cx={-14} cy={2} r={5} className="fill-nontech" />
       <circle cx={0} cy={2} r={5} className="fill-nontech" opacity={0.7} />
       {local && <Book x={24} y={-30} scale={0.6} />}
@@ -131,8 +131,8 @@ function Kitchen({ ui, node, input }: { ui: RdsContent['ui']; node: SceneNode; i
 function Disk({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x},${y})`}>
-      <path d="M-10 -8 V8 A10 4 0 0 0 10 8 V-8" fill="#1c2a52" className="stroke-tech" strokeWidth={1.5} />
-      <ellipse cy={-8} rx={10} ry={4} fill="#1c2a52" className="stroke-tech" strokeWidth={1.5} />
+      <path d="M-10 -8 V8 A10 4 0 0 0 10 8 V-8" fill="var(--tech-surface-2)" className="stroke-tech" strokeWidth={1.5} />
+      <ellipse cy={-8} rx={10} ry={4} fill="var(--tech-surface-2)" className="stroke-tech" strokeWidth={1.5} />
     </g>
   );
 }
@@ -143,7 +143,7 @@ function AppServer({ ui, node, input }: { ui: RdsContent['ui']; node: SceneNode;
   const local = input.mode === 'local';
   return (
     <g data-part="server">
-      <rect x={-38} y={-26} width={76} height={50} rx={10} fill="#16203d" className={orders > 0 ? 'stroke-ok' : 'stroke-tech'} strokeWidth={2.5} />
+      <rect x={-38} y={-26} width={76} height={50} rx={10} fill="var(--tech-surface)" className={orders > 0 ? 'stroke-ok' : 'stroke-tech'} strokeWidth={2.5} />
       <g className="fill-none stroke-tech" strokeWidth={2}>
         <rect x={-28} y={-17} width={40} height={12} rx={2} />
         <rect x={-28} y={1} width={40} height={12} rx={2} />
@@ -189,8 +189,8 @@ function SharedBook({ ui, node, orientation }: { ui: RdsContent['ui']; node: Sce
 function Rds({ ui, node, orientation }: { ui: RdsContent['ui']; node: SceneNode; orientation: Orientation }) {
   return (
     <g data-part="rds">
-      <path d="M-30 -20 V16 A30 10 0 0 0 30 16 V-20" fill="#16203d" className="stroke-tech" strokeWidth={2.5} />
-      <ellipse cy={-20} rx={30} ry={10} fill="#1c2a52" className="stroke-tech" strokeWidth={2.5} />
+      <path d="M-30 -20 V16 A30 10 0 0 0 30 16 V-20" fill="var(--tech-surface)" className="stroke-tech" strokeWidth={2.5} />
+      <ellipse cy={-20} rx={30} ry={10} fill="var(--tech-surface-2)" className="stroke-tech" strokeWidth={2.5} />
       <path d="M-30 -2 A30 10 0 0 0 30 -2" fill="none" className="stroke-tech" strokeWidth={1.5} opacity={0.6} />
       <Caption y={44} text={ui.databaseName.tech} lens="tech" tone="text" />
       <Caption y={61} text={ui.databaseBook.tech(Number(node.label ?? '0'))} lens="tech" />

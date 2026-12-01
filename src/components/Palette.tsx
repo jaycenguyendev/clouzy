@@ -85,8 +85,8 @@ export function Palette({
               if (guard.consumeClick()) return;
               onSelect(active ? null : item.kind);
             }}
-            className={`touch-none cursor-grab rounded-2xl border-2 px-4 py-3 text-sm font-semibold active:cursor-grabbing ${accent} ${
-              active ? 'bg-surface-2 shadow-[0_0_24px_-6px_currentColor]' : 'bg-surface'
+            className={`touch-none cursor-grab rounded-full border px-5 py-3 text-sm font-semibold active:cursor-grabbing ${accent} ${
+              active ? 'bg-surface-2 shadow-[0_0_24px_-6px_currentColor]' : 'bg-surface/80'
             }`}
           >
             <motion.span

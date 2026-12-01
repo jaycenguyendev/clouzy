@@ -130,7 +130,7 @@ export function Scene({
             animate={{ d: edgePath(from, to, model.orientation) }}
             transition={{ duration: reduced ? 0 : 0.5 }}
             fill="none"
-            className={edge.active ? 'stroke-glow' : 'stroke-muted'}
+            className={edge.active ? skin.edgeClassName : 'stroke-muted'}
             strokeOpacity={edge.active ? 0.4 : 0.3}
             strokeWidth={edge.active ? 3 : 2}
             strokeDasharray={edge.active ? undefined : '6 8'}
