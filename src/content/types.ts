@@ -17,9 +17,17 @@ export interface SiteContent {
   landing: {
     titleLead: string;
     titleHighlight: string;
-    subtitle: string;
+    eyebrow: string;
+    lead: string;
+    cta: string;
+    quote: string;
+    quoteSmall: string;
     continueLink: string;
     doors: Record<Track, { title: string; description: string }>;
+    doorsSub: Record<Track, string>;
+    scrollHint: string;
+    footnote: string;
+    ghostWord: string;
   };
   journey: { heading: string; comingSoon: string };
   header: { changeTrack: string };

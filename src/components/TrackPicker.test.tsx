@@ -49,6 +49,38 @@ describe("TrackPicker", () => {
     expect(screen.getByRole("link", { name: siteContent.landing.continueLink })).toHaveAttribute("href", expect.stringMatching(/^\/vi\/journey\/?$/));
   });
 
+  it("CTA without a saved track picks nontech and goes to the journey", async () => {
+    const user = userEvent.setup();
+    render(<TrackPicker />, { wrapper: ViLocale });
+    await user.click(screen.getByRole("button", { name: new RegExp(siteContent.landing.cta) }));
+    expect(setTrack).toHaveBeenCalledWith("nontech");
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/vi/journey/"));
+  });
+
+  it("CTA with a saved track keeps it and goes to the journey", async () => {
+    track = "tech";
+    const user = userEvent.setup();
+    render(<TrackPicker />, { wrapper: ViLocale });
+    await user.click(screen.getByRole("button", { name: new RegExp(siteContent.landing.cta) }));
+    expect(setTrack).not.toHaveBeenCalled();
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/vi/journey/"));
+  });
+
+  it("CTA before hydration never overwrites a stored track", async () => {
+    hydrated = false;
+    const user = userEvent.setup();
+    render(<TrackPicker />, { wrapper: ViLocale });
+    await user.click(screen.getByRole("button", { name: new RegExp(siteContent.landing.cta) }));
+    expect(setTrack).not.toHaveBeenCalled();
+  });
+
+  it("marks the saved track's door as selected", () => {
+    track = "tech";
+    render(<TrackPicker />, { wrapper: ViLocale });
+    expect(screen.getByRole("button", { name: new RegExp(siteContent.landing.doors.tech.title) })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: new RegExp(siteContent.landing.doors.nontech.title) })).toHaveAttribute("aria-pressed", "false");
+  });
+
   it("hides the continue link before hydration", () => {
     track = "tech";
     hydrated = false;

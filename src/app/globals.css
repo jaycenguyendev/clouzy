@@ -15,6 +15,61 @@
   --nontech-accent: #e2a54a;
   --tech-accent: #7cc4ff;
   --hero-glow: #2a1c12;
+  --bread-filling: #5b3a22;
+  --bread-herb: #7fae5a;
+  --bread-score: #fde3b0;
+}
+
+@theme {
+  --animate-bob: bob 7s ease-in-out infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  --animate-drift: drift 8s linear infinite;
+  --animate-ghost: ghost-pan 24s ease-in-out infinite alternate;
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+      transform: translateY(-14px) rotate(-1deg);
+    }
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.6;
+    }
+    to {
+      transform: translateY(-260px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ghost-pan {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-3%);
+    }
+  }
 }
 
 @theme inline {

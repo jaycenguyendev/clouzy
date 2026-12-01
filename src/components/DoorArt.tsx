@@ -1,33 +1,32 @@
+const ART_CLASS = "block h-[70px] w-full";
+
 export function NontechDoorArt() {
   return (
-    <svg viewBox="0 0 240 200" aria-hidden="true" className="mb-4 block h-[120px] w-full sm:h-[170px]">
-      <rect x="40" y="70" width="160" height="110" rx="18" fill="#2a1f17" stroke="#ffb454" strokeWidth="3" />
-      <path d="M28 76 L120 22 L212 76 Z" fill="#ffb454" />
-      <rect x="66" y="104" width="108" height="40" rx="8" fill="#3b2a1f" />
-      <circle cx="94" cy="124" r="9" fill="#ffb454" />
-      <circle cx="146" cy="124" r="9" fill="#ffb454" opacity=".6" />
-      <path d="M120 150 c-14 0 -22 10 -22 22 h44 c0 -12 -8 -22 -22 -22z" fill="#ffd9a0" />
+    <svg viewBox="0 0 120 70" aria-hidden="true" className={ART_CLASS}>
+      <path d="M20 30 L60 10 L100 30Z" fill="var(--glow)" />
+      <rect x="26" y="30" width="68" height="34" rx="8" fill="none" stroke="var(--glow)" strokeWidth="2.5" />
+      <circle cx="48" cy="47" r="5" fill="var(--glow)" />
+      <circle cx="72" cy="47" r="5" fill="var(--glow)" opacity=".5" />
     </svg>
   );
 }
 
 export function TechDoorArt() {
   return (
-    <svg viewBox="0 0 240 200" aria-hidden="true" className="mb-4 block h-[120px] w-full sm:h-[170px]">
-      <rect x="30" y="40" width="70" height="44" rx="10" fill="none" stroke="#7aa2ff" strokeWidth="3" />
-      <rect x="140" y="20" width="70" height="44" rx="10" fill="none" stroke="#7aa2ff" strokeWidth="3" />
-      <rect x="140" y="80" width="70" height="44" rx="10" fill="none" stroke="#7aa2ff" strokeWidth="3" />
-      <rect x="140" y="140" width="70" height="44" rx="10" fill="none" stroke="#5eead4" strokeWidth="3" />
+    <svg viewBox="0 0 120 70" aria-hidden="true" className={ART_CLASS}>
+      <g fill="none" stroke="var(--accent-2)" strokeWidth="2.5">
+        <rect x="8" y="24" width="34" height="22" rx="5" />
+        <rect x="74" y="6" width="38" height="18" rx="5" />
+        <rect x="74" y="28" width="38" height="18" rx="5" />
+        <rect x="74" y="50" width="38" height="16" rx="5" />
+      </g>
       <path
-        d="M100 62 C 120 62 120 42 140 42 M100 62 C 120 62 120 102 140 102 M100 62 C 120 62 120 162 140 162"
-        stroke="#5eead4"
-        strokeWidth="2"
+        d="M42 35 C58 35 58 15 74 15 M42 35 L74 37 M42 35 C58 35 58 58 74 58"
         fill="none"
+        stroke="var(--accent-2)"
+        strokeWidth="1.5"
         opacity=".7"
       />
-      <text x="65" y="67" textAnchor="middle" fill="#7aa2ff" fontSize="14" fontWeight="700">
-        ALB
-      </text>
     </svg>
   );
 }

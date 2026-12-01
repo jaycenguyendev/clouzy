@@ -6,7 +6,11 @@ export const siteContent: SiteContent = {
   landing: {
     titleLead: 'Cloud,',
     titleHighlight: 'dễ như bán bánh mì',
-    subtitle: 'Chọn cánh cửa của bạn. Đổi lại lúc nào cũng được.',
+    eyebrow: 'Học AWS bằng cách chơi',
+    lead: 'Sáu màn chơi nhỏ: kéo, thả và nhìn hệ thống phản ứng ngay trước mắt. Không thuộc lòng, chỉ cần tò mò.',
+    cta: 'Bắt đầu hành trình',
+    quote: 'Chơi để hiểu, không phải học thuộc.',
+    quoteSmall: 'Chọn cách kể hợp với bạn. Đổi qua lại lúc nào cũng được, mô phỏng vẫn chạy tiếp.',
     continueLink: 'Tiếp tục hành trình',
     doors: {
       nontech: {
@@ -18,6 +22,13 @@ export const siteContent: SiteContent = {
         description: 'App của bạn đi từ 1 server tới hàng nghìn người dùng.',
       },
     },
+    doorsSub: {
+      nontech: 'Quán bánh mì của bạn',
+      tech: 'App của bạn trên AWS',
+    },
+    scrollHint: 'Cuộn để xem',
+    footnote: '6 chương · 2 cách kể · EN / VI',
+    ghostWord: 'Cloud bánh mì',
   },
   journey: {
     heading: 'Hành trình của bạn',
