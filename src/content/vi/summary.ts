@@ -31,8 +31,7 @@ export const summaryContent: SummaryContent = {
     nontech: 'Chúc mừng! Bạn đã dựng xong cả chuỗi quán, từ bếp thuê tới nhiều toà nhà.',
     tech: 'Chúc mừng! Bạn đã đi hết hành trình, từ một server tới kiến trúc nhiều AZ.',
   },
-  // Phase 3 switches this to present tense ("đang chạy") once the site is deployed.
-  hostingLine: 'Trang này sẽ được chạy trên S3 + CloudFront',
+  hostingLine: 'Trang này là một web tĩnh, đang chạy trên Vercel.',
   journeyLink: 'Xem sơ đồ tổng kết',
   parts: {
     users: { nontech: 'Khách', tech: 'Users' },

@@ -95,7 +95,7 @@ Hai nhánh là **cùng một câu chuyện** nên tương tác chính của mỗ
 ### 4.5 Giữ chân người dùng
 - **Bản đồ hành trình** hiển thị 6 chặng, chặng nào xong thì sáng lên. Tiến độ lưu trên trình duyệt.
 - Không khoá cứng: chương nào cũng mở được, nhưng có gợi ý nên đi theo thứ tự.
-- Xong cả 6 chương thì hiện **màn tổng kết**: một sơ đồ kiến trúc hoàn chỉnh, mỗi phần sáng lên theo chương đã học, kèm câu "Trang này đang chạy trên S3 + CloudFront". *(Đề xuất của người viết: đây là sơ đồ cố định, không ghép từ lựa chọn riêng của từng người. Vì vậy dữ liệu lưu chỉ gồm nhánh đã chọn và cờ "đã xong" của từng chương.)*
+- Xong cả 6 chương thì hiện **màn tổng kết**: một sơ đồ kiến trúc hoàn chỉnh, mỗi phần sáng lên theo chương đã học, kèm một câu cho biết trang đang chạy ở đâu (xem mục Deploy). *(Đề xuất của người viết: đây là sơ đồ cố định, không ghép từ lựa chọn riêng của từng người. Vì vậy dữ liệu lưu chỉ gồm nhánh đã chọn và cờ "đã xong" của từng chương.)*
 
 ## 5. Phong cách hình ảnh (đề xuất, xác nhận bằng mockup trước khi build)
 - Nền tối, các đường dữ liệu và chấm request phát sáng. Hợp với chủ đề cloud và hợp với portfolio.
@@ -117,7 +117,7 @@ Hai nhánh là **cùng một câu chuyện** nên tương tác chính của mỗ
 - **Điện thoại:** mọi tương tác chơi được bằng cảm ứng. Trên màn hình nhỏ, kéo thả có phương án thay thế bằng chạm.
 - **Tôn trọng `prefers-reduced-motion`:** giảm animation nhưng vẫn giữ được ý nghĩa (ví dụ đổi màu thay cho chấm chạy).
 - **Chính xác kiến thức:** mỗi khẳng định về AWS phải đối chiếu với tài liệu chính thức của AWS. Ẩn dụ được phép đơn giản hoá, nhưng phần giải thích của nhánh tech không được sai.
-- **Deploy:** S3 + CloudFront (bucket private, truy cập qua CloudFront OAC), nằm trong free tier.
+- **Deploy:** ~~S3 + CloudFront~~ → **Vercel** (chủ dự án đổi ngày 2026-12-01 để đưa lên nhanh; trang vẫn là static export).
 
 ## 7. Để cho người build quyết
 - Cấu trúc thư mục và component, cách tổ chức state.
@@ -131,4 +131,4 @@ Hai nhánh là **cùng một câu chuyện** nên tương tác chính của mỗ
 2. Chương 5 (Load Balancer + Auto Scaling) làm trước, vì đây là màn khó và đáng khoe nhất. Làm xong sẽ kiểm chứng được cả hệ thống mô phỏng lẫn công tắc biến hình.
 3. Các chương 1, 2, 3, 4, 6.
 4. Màn tổng kết, kiểm tra trên điện thoại, kiểm tra reduced-motion.
-5. Deploy lên S3 + CloudFront.
+5. Deploy lên Vercel.
