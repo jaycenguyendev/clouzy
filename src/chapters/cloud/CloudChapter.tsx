@@ -2,11 +2,12 @@
 
 import { useReducedMotion } from 'motion/react';
 import { useMemo, useState } from 'react';
+import { AnimatedNumber } from '@/components/AnimatedNumber';
 import { ChapterAfter } from '@/components/ChapterAfter';
 import { ChapterFrame } from '@/components/ChapterFrame';
 import { ChapterShell } from '@/components/ChapterShell';
 import type { CloudSide, CloudStep } from '@/content/types';
-import { useContent } from '@/lib/LocaleProvider';
+import { useContent, useLocale } from '@/lib/LocaleProvider';
 import type { Scheduler } from '@/lib/scheduler';
 import type { Lens } from '@/lib/types';
 import { useMediaQuery } from '@/lib/useMediaQuery';
@@ -99,6 +100,7 @@ function FlowOverlay({
 
 export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; scheduler?: Scheduler }) {
   const C = useContent().cloud;
+  const locale = useLocale();
   const [lens, setLens] = useState<Lens>(initialLens);
   const [finished, setFinished] = useState(false);
   const [movedInStep, setMovedInStep] = useState<CloudStep | null>(null);
@@ -170,11 +172,11 @@ export function CloudChapter({ initialLens, scheduler }: { initialLens: Lens; sc
             <div key={side} data-testid={`cost-${side}`} className="flex flex-col gap-2 rounded-2xl bg-surface px-3 py-2">
               <span className="flex items-baseline justify-between gap-2 text-xs text-muted">
                 <span>{C.ui.sideTitle[lens][side]}</span>
-                <span className="text-base font-semibold tabular-nums text-text">{Math.round(state.cost[side])}</span>
+                <AnimatedNumber value={state.cost[side]} locale={locale} className="text-base font-semibold text-text" />
               </span>
               <span className="block h-2 overflow-hidden rounded-full bg-surface-2">
                 <span
-                  className="block h-full rounded-full bg-warn"
+                  className="block h-full rounded-full bg-warn motion-safe:transition-[width] motion-safe:duration-500 motion-safe:ease-out"
                   style={{ width: `${(100 * state.cost[side]) / maxCost}%` }}
                 />
               </span>
